@@ -1,1 +1,3 @@
-Welcome to the SE-ModScript-Examples wiki!
+Welcome :}
+
+See the right-side bar for guides.
