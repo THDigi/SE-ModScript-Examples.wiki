@@ -40,9 +40,7 @@ Once done, click Create.
 
 4. Optional: Open the References in the solution explorers and select all of them (except Analyzers), right click > Properties then click the down arrow for Copy Local and set it to False.
 
-5. Optional: Since SE mods only allow C# 6 features you should set project to use C# 6, however VS2019 no longer allows easily setting language version and has a link pointing to: https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version
-
-If you use VS2017 or older: https://www.codeproject.com/Tips/865579/How-to-change-targeted-Csharp-version-in-Visual-St
+5. Optional: Since SE mods only allow C# 6 features you should set project to use C# 6, however VS2019 no longer allows easily setting language version and has a link pointing to: https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version or if you use VS2017 or older: https://www.codeproject.com/Tips/865579/How-to-change-targeted-Csharp-version-in-Visual-St
 
 ***
 
