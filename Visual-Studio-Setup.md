@@ -40,22 +40,10 @@ Once done, click Create.
 
 4. Optional: Open the References in the solution explorers and select all of them (except Analyzers), right click > Properties then click the down arrow for Copy Local and set it to False.
 
-# Whitelist and checking it outside of the game
-
-The mod scripts obey a whitelist of types (and in some cases specific methods in types) so that they cannot access things outside of the game context or mess around with too many game internals...
-
-The list is pretty complicated: [from SEWhitelistDiagnostic's source](https://github.com/WhitePhoera/SEWhitelistDiagnostic/blob/master/SEWhitelistChecker/SEWhitelistChecker/ModData.cs)
-
-There's an analyzer for Visual Studio: https://github.com/WhitePhoera/SEWhitelistDiagnostic
-
-Or you can use PhoBot in the Keen discord with **?wcheck TypeNameHere**. It's only for types, do not ask it to check methods/fields/etc.
-
-You can also private-message **PhoBot#4124** with the command to not spam the public chat.
-
 # Next steps
 
 [Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession)
 
-And in the same repo there's various other examples, explore away :}
+And in the same github repo there's various other examples, explore away!
 
 For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
