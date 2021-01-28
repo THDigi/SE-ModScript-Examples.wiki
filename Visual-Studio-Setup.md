@@ -40,7 +40,7 @@ Once done, click Create.
 
 4. Optional: Open the References in the solution explorers and select all of them (except Analyzers), right click > Properties then click the down arrow for Copy Local and set it to False.
 
-And you can now pretty much start programming your mod!
+And now you can pretty much start programming your mod!
 
 You can also make this project a template so you can speed up future projects creations, in Project -> Export Template.
 
