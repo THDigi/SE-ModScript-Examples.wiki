@@ -2,7 +2,7 @@ First, get the tool from: [visualstudio.microsoft.com](https://visualstudio.micr
 
 The community edition is **free**, which requires a (also free) Microsoft account login to continue to work after 30 days, tiny price to pay for the huge amount of help this tool provides.
 
-**NOTE:** "Visual Studio Code" is a completely different tool, this guide is for Visual Studio, 2019 community edition in particular.
+**NOTE:** "Visual Studio Code" is a completely different tool, this guide is for Visual Studio, 2019 community edition in particular but it should work for slightly older or newer versions aswell.
 
 # Installation
 
@@ -39,6 +39,12 @@ Once done, click Create.
     - VRage.Render11.dll
 
 4. Optional: Open the References in the solution explorers and select all of them (except Analyzers), right click > Properties then click the down arrow for Copy Local and set it to False.
+
+5. Optional: Since SE mods only allow C# 6 features you should set project to use C# 6, however VS2019 no longer allows easily setting language version and has a link pointing to: https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version
+
+If you use VS2017 or older: https://www.codeproject.com/Tips/865579/How-to-change-targeted-Csharp-version-in-Visual-St
+
+***
 
 And now you can pretty much start programming your mod!
 
