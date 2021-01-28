@@ -23,13 +23,8 @@ Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* an
 
 
 # Asset design (models, audio, textures, etc)
-Game has a SDK available on Steam/Tools which contain the original .fbx files for models.
-
-The SDK also has some commandline tools:
-- *Tools/VRageEditor/Plugins/ModelBuilder/**mwmbuilder.exe*** which is required to pack fbx+xml+hkt into a .mwm file which can then be used in definitions and such.
-- *Tools/TexturePacking/Tools/**texconv.exe*** for converting textures to/from .dds.
-- *Tools/**xWMAEncode.exe*** to convert .wav to .xwm and vice-versa.
-
-And some other ones that are GUIs for some of the above tools as well as other specialized tools.
+Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another.
 
 For modelling/texturing with Blender see the SEUT addon for it: https://space-engineers-modding.github.io/modding-reference/tools/3d-modelling/seut.html
+
+For general help with assets ask in the *#modding-art-sbc* channel in [Keen's discord](https://discord.com/invite/keenswh).
