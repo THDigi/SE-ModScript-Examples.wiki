@@ -46,6 +46,6 @@ Once done, click Create.
 
 And in the same github repo there's various other examples, explore away!
 
-For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
+Check out the other guides in the right-side bar aswell.
 
-Also: [Whitelist and checking it](Whitelist-and-checking-it-outside-of-the-game)
+For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
