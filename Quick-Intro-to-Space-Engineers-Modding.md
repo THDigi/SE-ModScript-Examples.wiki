@@ -19,7 +19,7 @@ If you know at least the basics of C# language you can create scripts that can d
 
 Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.
 
-**Recommended editor**: Visual Studio (community edition is free), see setup guide in the right side bar.
+**Recommended editor**: Visual Studio (community edition is free), see [setup guide in the right-side bar](Visual-Studio-Setup)
 
 
 # Asset design (models, audio, textures, etc)
