@@ -9,10 +9,10 @@ These are text files in XML format that declare stuff like blocks, weapons, ammo
 
 **Recommended editor**: Notepad++ with "XML Tools" addon, but default notepad works too.
 
-In *\<Game\>/Content/Data* you'll find everything the game declares, you can copy any of the files there into your mod's Data folder and from there you can edit them.
-
+In *\<Game\>/Content/Data* you'll find everything the game declares, you can copy any of the files there into your mod's Data folder and from there you can edit them.  
 **Do not edit the original SBC files**.
 
+For a more detailed starting guide, see: [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
 
 # Scripts/Programming (.cs files)
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
