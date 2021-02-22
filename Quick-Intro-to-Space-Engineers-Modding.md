@@ -21,6 +21,7 @@ Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* an
 
 **Recommended editor**: Visual Studio (community edition is free), see [setup guide in the right-side bar](Visual-Studio-Setup)
 
+For next steps also see the setup guide above, at the end.
 
 # Asset design (models, audio, textures, etc)
 Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another.
