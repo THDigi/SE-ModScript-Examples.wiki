@@ -1,7 +1,7 @@
 # Creating a local mod
 Simply create this path: **%appdata%/SpaceEngineers/Mods/\<YourModName\>/Data** (*%appdata%* is a valid path you can enter in folder explorer's address that leads you to your local user's *AppData/Roaming*).
 
-Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop.
+Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop (but don't do that until you've actually tested it locally first).
 
 
 # SBC (definition files)
