@@ -14,6 +14,15 @@ In *\<Game\>/Content/Data* you'll find everything the game declares, you can cop
 
 For a more detailed starting guide, see: [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
 
+
+# Asset design (models, audio, textures, etc)
+Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another.
+
+For modelling/texturing with Blender see the SEUT addon for it: https://space-engineers-modding.github.io/modding-reference/tools/3d-modelling/seut.html
+
+For general help with assets ask in the *#modding-art-sbc* channel in [Keen's discord](https://discord.com/invite/keenswh).
+
+
 # Scripts/Programming (.cs files)
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
@@ -23,9 +32,13 @@ Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* an
 
 For next steps also see the setup guide above, at the end.
 
-# Asset design (models, audio, textures, etc)
-Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another.
 
-For modelling/texturing with Blender see the SEUT addon for it: https://space-engineers-modding.github.io/modding-reference/tools/3d-modelling/seut.html
+# Visual Scripting Tool (VST)
+VST is primarily for scenarios.
+Most of its things are available to modAPI (C#) so I've personally not dealt with VST much.
 
-For general help with assets ask in the *#modding-art-sbc* channel in [Keen's discord](https://discord.com/invite/keenswh).
+For more about it see:  
+https://www.spaceengineersgame.com/virtual-scripting-tool/  
+https://steamcommunity.com/sharedfiles/filedetails/?id=1705051163  
+
+And for questions/help ask in the *#visual-scripting* channel on the [Keen's discord](https://discord.com/invite/keenswh).
