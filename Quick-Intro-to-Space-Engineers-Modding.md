@@ -26,7 +26,8 @@ For general help with assets ask in the *#modding-art-sbc* channel in [Keen's di
 # Scripts/Programming (.cs files)
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
-Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.
+Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
+Mind that there is a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
 
 **Recommended editor**: Visual Studio (community edition is free), see [setup guide in the right-side bar](Visual-Studio-Setup)
 
@@ -42,3 +43,13 @@ https://www.spaceengineersgame.com/virtual-scripting-tool/
 https://steamcommunity.com/sharedfiles/filedetails/?id=1705051163  
 
 And for questions/help ask in the *#visual-scripting* channel on the [Keen's discord](https://discord.com/invite/keenswh).
+
+
+# Plugins (.dll)
+These are basically C# programs attached to the game on launch, they don't obey any whitelist and therefore can do anything a normal program can do, the awesome and malicious things.
+
+Plugins cannot be easily distributed, the player/server must either install them manually or use a manager plugin which also must be installed manually to begin with (dedicated server has a plugin manager built-in the GUI).
+
+To make a plugin, the [VS setup is the same like for mods](Visual-Studio-Setup), then the primary entry point is to make a class and make it implement IPlugin, and then add the methods it asks for.
+
+There's also IConfigurablePlugin which is designed for dedicated servers to show fields in the GUI, never used it so I cannot provide more details.
