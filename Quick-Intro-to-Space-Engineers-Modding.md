@@ -1,7 +1,7 @@
 # Creating a local mod
 Simply create this path: **%appdata%/SpaceEngineers/Mods/\<YourModName\>/Data** (*%appdata%* is a valid path you can enter in folder explorer's address that leads you to your local user's *AppData/Roaming*).
 
-Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop.
+Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop (but don't do that until you've actually tested it locally first).
 
 
 # SBC (definition files)
@@ -14,14 +14,6 @@ In *\<Game\>/Content/Data* you'll find everything the game declares, you can cop
 
 For a more detailed starting guide, see: [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
 
-# Scripts/Programming (.cs files)
-If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
-
-Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.
-
-**Recommended editor**: Visual Studio (community edition is free), see [setup guide in the right-side bar](Visual-Studio-Setup)
-
-For next steps also see the setup guide above, at the end.
 
 # Asset design (models, audio, textures, etc)
 Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another.
@@ -29,3 +21,35 @@ Game has a SDK available on Steam/Tools which contain the original .fbx files fo
 For modelling/texturing with Blender see the SEUT addon for it: https://space-engineers-modding.github.io/modding-reference/tools/3d-modelling/seut.html
 
 For general help with assets ask in the *#modding-art-sbc* channel in [Keen's discord](https://discord.com/invite/keenswh).
+
+
+# Scripts/Programming (.cs files)
+If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
+
+Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
+Mind that there is a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
+
+**Recommended editor**: Visual Studio (community edition is free), see [setup guide in the right-side bar](Visual-Studio-Setup)
+
+For next steps also see the setup guide above, at the end.
+
+
+# Visual Scripting Tool (VST)
+VST is primarily for scenarios.
+Most of its things are available to modAPI (C#) so I've personally not dealt with VST much.
+
+For more about it see:  
+https://www.spaceengineersgame.com/virtual-scripting-tool/  
+https://steamcommunity.com/sharedfiles/filedetails/?id=1705051163  
+
+And for questions/help ask in the *#visual-scripting* channel on the [Keen's discord](https://discord.com/invite/keenswh).
+
+
+# Plugins (.dll)
+These are basically C# programs attached to the game on launch, they don't obey any whitelist and therefore can do anything a normal program can do, the awesome and malicious things.
+
+Plugins cannot be easily distributed, the player/server must either install them manually or use a manager plugin which also must be installed manually to begin with (dedicated server has a plugin manager built-in the GUI).
+
+To make a plugin, the [VS setup is the same like for mods](Visual-Studio-Setup), then the primary entry point is to make a class and make it implement IPlugin, and then add the methods it asks for.
+
+There's also IConfigurablePlugin which is designed for dedicated servers to show fields in the GUI, never used it so I cannot provide more details.
