@@ -43,7 +43,17 @@ Once done, click Create.
 ![Copy Local in VS](Assets/CopyLocal.jpg)
 
 
-5. Optional: Since SE mods only allow C# 6 features you should set project to use C# 6, however VS2019 no longer allows easily setting language version and has a link pointing to: https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version or if you use VS2017 or older: https://www.codeproject.com/Tips/865579/How-to-change-targeted-Csharp-version-in-Visual-St
+5. Optional: Since SE mods only allow C# 6 features you should set project to use C# 6.
+
+For VS 2017 (and probably older) you can go in project settings, build, advanced (button bottom-right) and pick the version there. [Random guide with pictures.](https://www.codeproject.com/Tips/865579/How-to-change-targeted-Csharp-version-in-Visual-St).
+
+For VS 2019 and newer, it no longer has a setting in the GUI, you can however add to the .csproj file:
+```xml
+<PropertyGroup>
+    <LangVersion>6</LangVersion>
+</PropertyGroup>
+```
+[A more in-depth MS guide.](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version).
 
 ***
 
@@ -53,10 +63,4 @@ You can also make this project a template so you can speed up future projects cr
 
 # Next steps
 
-[Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession)
-
-And in the same github repo there's various other examples, explore away!
-
-Check out the other guides in the right-side bar aswell.
-
-For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
+Go back to the quick intro guide to see what to do next in regards to scripting.
