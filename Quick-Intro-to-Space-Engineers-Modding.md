@@ -29,9 +29,13 @@ If you know at least the basics of C# language you can create scripts that can d
 Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
 Mind that there is a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
 
-**Recommended editor**: Visual Studio (community edition is free), see [setup guide in the right-side bar](Visual-Studio-Setup)
+**Recommended editor**: Visual Studio (community edition is free), see [Visual Studio setup guide](Visual-Studio-Setup) in the right-side bar.
 
-For next steps also see the setup guide above, at the end.
+After you've picked and set up some editor, see [Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession), read comments from both.
+
+In the same github repo there's various other examples, and check out the other guides in the right-side bar in this wiki aswell.
+
+For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
 
 
 # Visual Scripting Tool (VST)
