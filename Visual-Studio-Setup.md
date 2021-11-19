@@ -1,3 +1,7 @@
+If you landed here without first seeing [Quick Intro to SE Modding](https://github.com/THDigi/SE-ModScript-Examples/wiki/Quick-Intro-to-Space-Engineers-Modding) then I highly recommend first reading that, there's important information on the scripting section.
+
+***
+
 First, get the tool from: [visualstudio.microsoft.com](https://visualstudio.microsoft.com).
 
 The community edition is **free**, which requires a (also free) Microsoft account login to continue to work after 30 days, tiny price to pay for the huge amount of help this tool provides.
