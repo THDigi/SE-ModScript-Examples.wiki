@@ -26,6 +26,9 @@ For general help with assets ask in the *#modding-art-sbc* channel in [Keen's di
 # Scripts/Programming (.cs files)
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
+NOTE: Programmable Block is not modding, this is mod scripts which have control over the entire game world.  
+If you are looking to make PB scripts then refer to a different wiki: [Quick Introduction to Ingame Scripts](https://github.com/malware-dev/MDK-SE/wiki/Quick-Introduction-to-Space-Engineers-Ingame-Scripts)
+
 Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
 Mind that there is a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
 
