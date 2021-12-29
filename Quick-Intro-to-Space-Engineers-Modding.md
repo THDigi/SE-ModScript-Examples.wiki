@@ -4,6 +4,7 @@ Simply create this path: **%appdata%/SpaceEngineers/Mods/\<YourModName\>/Data** 
 Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop (but don't do that until you've actually tested it locally first).
 
 
+
 # SBC (definition files)
 These are text files in XML format that declare stuff like blocks, weapons, ammo, items, etc.
 
@@ -12,15 +13,40 @@ These are text files in XML format that declare stuff like blocks, weapons, ammo
 In *\<Game\>/Content/Data* you'll find everything the game declares, you can copy any of the files there into your mod's Data folder and from there you can edit them.  
 **Do not edit the original SBC files**.
 
-For a more detailed starting guide, see: [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
+Some other things to know:
+* Definition's Id (type&subtype) is what determines if you overwrite an existing one or add a new one. You can only use predefined TypeId but the SubtypeId can be made up and msut be unique per type, as you can also overwrite other mod's things.
+
+* Overwriting things is a very mixed bag depending on the definition:
+  * Vast majority of definitions are going to act as if you removed the original one then added yours, therefore nothing is merged from the original.
+  * Some definitions are partially additive, like blueprint classes, block categories, where you can append to a list of things.
+  * Environment.sbc is the only one that is fully mergeable, the tags that you declare will be appended, so you can only declare skybox if you so wish without including anything else.
+  * Some definitions are not meant to be modded at all, like ones from AssetModifiers folder as they don't have support for reading assets from mod folders and are also not mergeable, so avoid modding the existing ones. Adding new ones is not a problem (except for the fact that the game won't detect them in the color picker or wardrobe windows).
+
+* The names of the .sbc files do not matter, what matters is the content, you can have all of the definitions in a single file if you so wish or you can have each definition in its own file aswell. (Warning: don't close and re-open the first 2-level tags in the same file, like \<Definitions\>, \<CubeBlocks\>, \<Blueprints\>, etc).
+
+For more detailed guides see the steam workshop. Here's a few of them:
+* [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
+* [Planets](https://steamcommunity.com/sharedfiles/filedetails/?id=566387835)
+* [Weather](https://steamcommunity.com/sharedfiles/filedetails/?id=2139821766) + has links to modding weather at the bottom.
+* [Progression](https://steamcommunity.com/sharedfiles/filedetails/?id=1649148662)
+
 
 
 # Asset design (models, audio, textures, etc)
-Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another.
+Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another for textures, audio, fonts as well as their custom tool platform, VRageEditor, which can be started with the .bat files in its folder.
 
-For modelling/texturing with Blender see the SEUT addon for it: https://space-engineers-modding.github.io/modding-reference/tools/3d-modelling/seut.html
+The game requires SBC definitions to point to assets. Adding a model/sound/texture to a relative folder won't do anything.
+* Models are referenced by SBC of the blocks/components/items/etc that use them.
+* Sounds are referenced by audio SBC which are then referenced by blocks/tools/weapons/etc.
+* Textures, model LODs, subparts, interactive areas, conveyor ports (and a few other specific things) are referenced by the model itself.
 
-For general help with assets ask in the *#modding-art-sbc* channel in [Keen's discord](https://discord.com/invite/keenswh).
+To make models with Blender, a big workflow help would be the [SEUT addon](https://semref.atlassian.net/wiki/spaces/tools/pages/33261/Space+Engineers+Utilities).
+
+The game supports .wav and .xwm for audio. SDK/Tools/xWMAencode.exe allows you to convert between these two formats.  
+Perfect-loop sounds should be .wav, because the .xwm compression leaves gaps at the end.
+
+For general help with assets, SBC or SEUT, ask in the *#modding-art-sbc* channel in [Keen's discord](https://discord.com/invite/keenswh).
+
 
 
 # Scripts/Programming (.cs files)
@@ -41,6 +67,7 @@ In the same github repo there's various other examples, and check out the other 
 For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
 
 
+
 # Visual Scripting Tool (VST)
 VST is primarily for scenarios.
 Most of its things are available to modAPI (C#) so I've personally not dealt with VST much.
@@ -50,6 +77,7 @@ https://www.spaceengineersgame.com/virtual-scripting-tool/
 https://steamcommunity.com/sharedfiles/filedetails/?id=1705051163  
 
 And for questions/help ask in the *#visual-scripting* channel on the [Keen's discord](https://discord.com/invite/keenswh).
+
 
 
 # Plugins (.dll)
