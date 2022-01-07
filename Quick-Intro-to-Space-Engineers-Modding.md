@@ -14,7 +14,7 @@ In *\<Game\>/Content/Data* you'll find everything the game declares, you can cop
 **Do not edit the original SBC files**.
 
 Some other things to know:
-* Definition's Id (type&subtype) is what determines if you overwrite an existing one or add a new one. You can only use predefined TypeId but the SubtypeId can be made up and msut be unique per type, as you can also overwrite other mod's things.
+* Definition's Id (type&subtype) is what determines if you overwrite an existing one or add a new one. You can only use predefined TypeId but the SubtypeId can be made up and must be unique per type, as you can also overwrite other mod's things.
 
 * Overwriting things is a very mixed bag depending on the definition:
   * Vast majority of definitions are going to act as if you removed the original one then added yours, therefore nothing is merged from the original.
@@ -22,7 +22,7 @@ Some other things to know:
   * Environment.sbc is the only one that is fully mergeable, the tags that you declare will be appended, so you can only declare skybox if you so wish without including anything else.
   * Some definitions are not meant to be modded at all, like ones from AssetModifiers folder as they don't have support for reading assets from mod folders and are also not mergeable, so avoid modding the existing ones. Adding new ones is not a problem (except for the fact that the game won't detect them in the color picker or wardrobe windows).
 
-* The names of the .sbc files do not matter, what matters is the content, you can have all of the definitions in a single file if you so wish or you can have each definition in its own file aswell. (Warning: don't close and re-open the first 2-level tags in the same file, like \<Definitions\>, \<CubeBlocks\>, \<Blueprints\>, etc).
+* The names of the .sbc files do not matter, what matters is ending in .sbc and its content. You can have all of the definitions in a single file if you so wish or you can have each definition in its own file aswell. (Warning: don't close and re-open the first 2-level tags in the same file, like \<Definitions\>, \<CubeBlocks\>, \<Blueprints\>, etc).
 
 For more detailed guides see the steam workshop. Here's a few of them:
 * [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
