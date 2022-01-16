@@ -29,6 +29,7 @@ Once done, click Create.
 3. Project > Add Referrence, Browse, navigate to Space Engineers' Bin64 folder and add:
     - netstandard.dll
     - ProtoBuf.Net.Core.dll
+    - System.Collections.Immutable.dll
     - Sandbox.Common.dll
     - Sandbox.Game.dll
     - Sandbox.Graphics.dll
