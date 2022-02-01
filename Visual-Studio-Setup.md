@@ -20,6 +20,8 @@ Everything else is up to you.
 
 1. Create a new project, **Class Library (.NET Framework)** for C#, click Next, then pick Framework: **.NET Framework 4.6.1**
 
+**NOTE:** When creating project make sure you pick .NET **framework** type, there's also .NET core and .NET standard which are different things.
+
 What folder you pick is up to you, it can go in the mod's root folder just fine as long as you don't publish that particular folder and copy to a clean one instead.
 
 Once done, click Create.
