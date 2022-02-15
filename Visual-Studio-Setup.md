@@ -10,15 +10,15 @@ The community edition is **free**, which requires a (also free) Microsoft accoun
 
 # Installation
 
-Workloads: **.NET Desktop development**
+Workloads: **.NET desktop development**
 
-Optional components must contain **.NET Framework 4 - 4.6 development tools**
+In *Individual Components* tab above, have either **.NET framework 4.6.1 targetting pack** or **.NET framework 4.8 targetting pack**.
 
 Everything else is up to you.
 
 # Creating solution/project
 
-1. Create a new project, **Class Library (.NET Framework)** for C#, click Next, then pick Framework: **.NET Framework 4.6.1**
+1. Create a new project, **Class Library (.NET Framework)** for C#, click Next, then pick Framework: **.NET Framework 4.6.1** or **4.8** depending on which one you have installed for VS.
 
 **NOTE:** When creating project make sure you pick .NET **framework** type, there's also .NET core and .NET standard which are different things.
 
