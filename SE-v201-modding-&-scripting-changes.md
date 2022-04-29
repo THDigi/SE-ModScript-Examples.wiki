@@ -19,7 +19,7 @@
 
 
 # ModAPI:
-- IMyEntityCapacitorComponent was added (used by railguns, get using: block.Components.GetAs<IMyEntityCapacitorComponent>() )
+- IMyEntityCapacitorComponent was added (used by railguns, get using: block.Components.GetAs\<IMyEntityCapacitorComponent\>() )
 - MyCubeGrid got:
     GetOwnerLoginTimeSeconds(), GetOwnerLogoutTimeSeconds()
     JumpWithWheels(), SendAbortJump(), RequestJump()
