@@ -1,7 +1,7 @@
 I compared the decompiled Space Engineers' game code for v201 against v200 and this is what I found that is relevant to modding and scripting (including PB).
 
 
-# SBC modding/modelling (affects modAPI too)
+## SBC modding/modelling (affects modAPI too)
 - Ammo got ExplosiveDamageMultiplier tag in its BasicProperties (not in the magazine)
 - All blocks got MirroringCenter (integer vector just like Center, default (Size-1)/2 ) and DestroyEffectScale (float, default 1)
 - All physical items got DestroySound (string, default empty)
@@ -21,7 +21,7 @@ I compared the decompiled Space Engineers' game code for v201 against v200 and t
 
 
 
-# ModAPI:
+## ModAPI:
 - IMyEntityCapacitorComponent was added (used by railguns, get using: block.Components.GetAs\<IMyEntityCapacitorComponent\>() )
 - MyCubeGrid got:
     GetOwnerLoginTimeSeconds(), GetOwnerLogoutTimeSeconds()
