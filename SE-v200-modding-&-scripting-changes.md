@@ -1,4 +1,4 @@
-I compared the decompiled Space Engineers' game code for v201 against v200 and this is what I found that is relevant to modding and scripting (including PB).
+I compared the decompiled Space Engineers' game code for v200 against v199 and this is what I found that is relevant to modding and scripting (including PB).
 
 ## SBC modding/modelling (affects modAPI too)
  - New block types: TurretControlBlock (CubeBlocks_Automation.sbc), Searchlight & HeatVentBlock (CubeBlocks_Warfare2.sbc)
