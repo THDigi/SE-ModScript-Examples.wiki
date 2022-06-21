@@ -1,0 +1,1 @@
+You can see page changes in [Wiki History](https://github.com/THDigi/SE-ModScript-Examples/wiki/_history).
