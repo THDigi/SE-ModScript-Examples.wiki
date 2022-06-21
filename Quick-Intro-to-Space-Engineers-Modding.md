@@ -64,7 +64,7 @@ Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* an
 
 After you've picked and set up some editor, see [Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession), read comments from both.
 
-In the same github repo there's (various other examples](https://github.com/THDigi/SE-ModScript-Examples)! I sometimes add new stuff, you can see changes in the [commits page](https://github.com/THDigi/SE-ModScript-Examples/commits/master).  
+In the same github repo there's [various other examples](https://github.com/THDigi/SE-ModScript-Examples)! I sometimes add new stuff, you can see changes in the [commits page](https://github.com/THDigi/SE-ModScript-Examples/commits/master).  
 And check out the other guides in the right-side bar in this wiki aswell.
 
 For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
