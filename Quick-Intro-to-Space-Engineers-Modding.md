@@ -24,7 +24,8 @@ Some other things to know:
 
 * The names of the .sbc files do not matter, what matters is ending in .sbc and its content. You can have all of the definitions in a single file if you so wish or you can have each definition in its own file aswell. (Warning: don't close and re-open the first 2-level tags in the same file, like \<Definitions\>, \<CubeBlocks\>, \<Blueprints\>, etc).
 
-For more detailed guides see the steam workshop. Here's a few of them:
+For more detailed guides you can look at guides on Steam hub for this game or SEMREF wiki, here's a few:
+* [(SEMREF) Modding introduction](https://semref.atlassian.net/wiki/spaces/tutorials/pages/6161108/Modding+Introduction)
 * [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
 * [Planets](https://steamcommunity.com/sharedfiles/filedetails/?id=566387835)
 * [Weather](https://steamcommunity.com/sharedfiles/filedetails/?id=2139821766) + has links to modding weather at the bottom.
@@ -52,13 +53,13 @@ For general help with assets, SBC or SEUT, ask in the *#modding-art-sbc* channel
 # Scripts/Programming (.cs files)
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
-NOTE: This does not cover Programmable Block as that is not modding. Mod scripts have control over the entire game world while PB is just an ingame computer, as well as significant difference in how they're "installed".  
-If you are looking to make PB scripts then refer to a different wiki: [Quick Introduction to Ingame Scripts](https://github.com/malware-dev/MDK-SE/wiki/Quick-Introduction-to-Space-Engineers-Ingame-Scripts)
+This does not cover Programmable Block as that is not modding. Mod scripts have control over the entire game world while PB is just an ingame computer, as well as significant difference in how they're "installed".  
+If you are looking to make PB scripts then refer to a different wiki: [Quick Introduction to Ingame Scripts](https://github.com/malware-dev/MDK-SE/wiki/Quick-Introduction-to-Space-Engineers-Ingame-Scripts).
 
 Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
 **NOTE:** The subfolder in Scripts is important because each file/folder there is compiled as an individual assembly, also that subfolder name decides the Storage folder name (`<WorkshopId>.sbm_<FolderFromScripts>`) when using Write/ReadToLocalStorage().  
 
-**NOTE:** There is also a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
+There is also a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
 
 **Recommended editor**: Visual Studio (community edition is free), see [Visual Studio setup guide](Visual-Studio-Setup) in the right-side bar.
 
@@ -76,8 +77,8 @@ VST is primarily for scenarios.
 Most of its things are available to modAPI (C#) so I've personally not dealt with VST much.
 
 For more about it see:  
-https://www.spaceengineersgame.com/virtual-scripting-tool/  
-https://steamcommunity.com/sharedfiles/filedetails/?id=1705051163  
+[Visual Scripting Tool (SpaceEngineersGame.com)](https://www.spaceengineersgame.com/visual-scripting-tool/)  
+[Visual Scripting guide collection (Steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=1705051163)  
 
 And for questions/help ask in the *#visual-scripting* channel on the [Keen's discord](https://discord.com/invite/keenswh).
 
