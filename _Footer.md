@@ -1,1 +1,1 @@
-You can see page changes in [Wiki History](https://github.com/THDigi/SE-ModScript-Examples/wiki/_history).
+You can see changes in [History](_history) for this page or [Wiki History](https://github.com/THDigi/SE-ModScript-Examples/wiki/_history) for all changes.
