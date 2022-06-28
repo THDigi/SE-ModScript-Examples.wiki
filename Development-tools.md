@@ -22,5 +22,8 @@ A program that can publish mods/pbscripts/blueprints/etc to steam workshop and c
 * (Program) [SEToolbox](https://github.com/mmusu3/SEToolbox)  
 A save editor with various features for converting blocks to other kinds, converting 3D models and images to shapes usable ingame.
 
+* (Mod) [Reload Definitions](https://steamcommunity.com/sharedfiles/filedetails/?id=2366234777)  
+For sbc mod development, allows you to reload definitions in realtime to allow faster experimentation.
+
 * (Plugin) [Plugin Reloader](https://github.com/THDigi/PluginReloader)  
 A very simple client plugin loader that can load them again with a hotkey, useful for developing plugins to try new code in realtime.
