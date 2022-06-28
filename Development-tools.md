@@ -27,3 +27,7 @@ For sbc mod development, allows you to reload definitions in realtime to allow f
 
 * (Plugin) [Plugin Reloader](https://github.com/THDigi/PluginReloader)  
 A very simple client plugin loader that can load them again with a hotkey, useful for developing plugins to try new code in realtime.
+
+* (Plugin) [Mod Debug Build](https://github.com/austinvaness/ModDebugBuild)  
+Allows attaching VS or other IDEs to the game to allow breakpoints for local mods.  
+Additionally it unloads model data on world unload to no longer require a full game restart for model empties.
