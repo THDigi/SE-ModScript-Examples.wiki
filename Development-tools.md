@@ -9,6 +9,13 @@ For Programmable Block development, a mod that allows you to draw things in 3D a
 * (Blender addon) [SEUT / SE Utilities](https://semref.atlassian.net/wiki/spaces/tutorials/pages/131411/SEUT+Installation+Guide)  
 Helps with workflow for exporting models from blender to the game, also helps with making colliders, mountpoint design and even planet modding.
 
+* (Program) [ILSpy](https://github.com/icsharpcode/ILSpy)  
+A C# decompiler, very useful for learning more about how something works in the game (because its code is not obfuscated anymore), simply open the game's dlls from Bin64 and search/analyze away!
+
+* (Program) [dnSpy](https://github.com/malware-dev/MDK-SE/wiki/Advanced-debugging-with-dnSpy)  
+Similar to ILSpy above but with more features such as being able to decompile in-memory assemblies (like PBs and mods are in SE).  
+Also has a debugger which is very valuable to debug running code of the PBs, mods and game aswell, can catch exceptions and pause the execution so you can explore the stacktrace, values of things, and can even identify stack overflow causes.
+
 * (Program) [SEWT / SE Workshop Tool](https://github.com/Gwindalmir/SEWorkshopTool)  
 A program that can publish mods/pbscripts/blueprints/etc to steam workshop and can also do it in bulk, amongst other features. It requires SE to be installed.
 
