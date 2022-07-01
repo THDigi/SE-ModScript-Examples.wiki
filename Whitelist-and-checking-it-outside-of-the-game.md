@@ -2,8 +2,8 @@ The mod scripts obey a whitelist of types (and in some cases specific methods in
 
 The list is pretty complicated: [from SEWhitelistDiagnostic's source](https://github.com/WhitePhoera/SEWhitelistDiagnostic/blob/master/SEWhitelistChecker/SEWhitelistChecker/ModData.cs)
 
-There's an analyzer for Visual Studio 2017/2019: https://github.com/WhitePhoera/SEWhitelistDiagnostic - usage explained there.
+There's an analyzer for Visual Studio 2017/2019: https://github.com/WhitePhoera/SEWhitelistDiagnostic - usage explained there, downlaod from its [Releases](https://github.com/WhitePhoera/SEWhitelistDiagnostic/releases) page.
 
-~~Or you can use PhoBot in the Keen discord with **?wcheck TypeNameHere**. It's only for types, do not ask it to check methods/fields/etc. You can also private-message **PhoBot#4124** with the command to not spam the public chat.~~
+Reminder that the dll you get from online sources are blocked by windows, you can unblock them in rightclick -> Properties and check `Unblock`:
 
-Bot has been offline for several months now.
+![Image of rightclick properties on a blocked file](https://i.imgur.com/Xen5GmU.png)
