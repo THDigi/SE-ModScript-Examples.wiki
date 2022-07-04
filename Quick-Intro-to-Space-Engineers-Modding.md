@@ -58,6 +58,7 @@ If you are looking to make PB scripts then refer to a different wiki: [Quick Int
 
 Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
 **NOTE:** The subfolder in Scripts is important because each file/folder there is compiled as an individual assembly, also that subfolder name decides the Storage folder name (`<WorkshopId>.sbm_<FolderFromScripts>`) when using Write/ReadToLocalStorage().  
+Highly recommended to use the mod name for that folder in Scripts, makes it easier to identify the mod in Storage later on.  
 
 There is also a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
 
