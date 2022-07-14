@@ -1,0 +1,125 @@
+Not all SBC tags are declared in vanilla files, this list has the ones I found/remembered.
+
+
+### Multiple Icons (stacked)
+You can stack multiple icons for the same block, item, etc.
+This should work on anything that has the `<Icon>` tag (which is all definitions, but not all of them actually use it).
+To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, example:
+```
+<Icon>Textures\Icons\SomeIcon.dds<\Icon>
+<Icon>Textures\Icons\SomeOverlayedIcon.dds<\Icon>
+```
+
+---
+
+### Random model for a droppable item
+Only works for non-ore item types because ores hardcodedly this feature for their model diversity too.
+Usage example:
+```
+<Models>
+    <Model>Models\SomeModel1.mwm</Model>
+    <Model>Models\SomeModel2.mwm</Model>
+    <Model>Models\SomeModelWhatever.mwm</Model>
+</Models>
+```
+
+---
+
+### Undeclared tags on Ammo (Ammos.sbc)
+Straightforward, here's all the tags available to ammo.
+
+**Projectile ammo:**
+```
+<ProjectileCount> integer = 1
+<ProjectileHealthDamage> float   - damage to characters
+<HeadShot> bool
+<ProjectileHeadShotDamage> float = 120
+<ProjectileMassDamage> float   - damage to grids
+<ProjectileExplosionDamage> float
+<ProjectileExplosionRadius> float
+<ProjectileHitImpulse> float
+<ProjectileOnHitEffectName> string = "Hit_BasicAmmoSmall"  - particle subtypeId
+<ProjectileTrailColor x="1" y="1" z="1" /> Vector3
+<ProjectileTrailMaterial> string
+<ProjectileTrailProbability> float = 1
+<ProjectileTrailScale> float = 0.1
+```
+**Missile ammo:**
+```
+<MissileAcceleration> float
+<MissileExplosionDamage> float
+<MissileExplosionRadius> float
+<MissileGravityEnabled> bool
+<MissileHealthPool> float   - block health it can penetrate
+<MissileInitialSpeed> float
+<MissileMass> float
+<MissileModelName> string
+<MissileSkipAcceleration> bool
+<MissileTrailEffect> string   - particle subtypeId
+```
+
+---
+
+### Undeclared tags on TargetLockingComponent (EntityComponents.sbc)
+This for some unknown reason has no tags declared in the SBC, but the definition actually has 4 tags that one can edit:
+```
+<LockingModifierSmallGrid> float = 2
+<LockingModifierLargeGrid> float = 1
+<LockingTimeMin> float = 1
+<LockingTimeMax> float = 10
+<LockingModifierDistance> float = 10
+```
+The other component, TargetFocusComponent, does have both its tags mentioned in that file.
+
+---
+
+### Undeclared Ratio for reactor
+In reactors' `<FuelInfo>` tag you can also have a `<Ratio>` tag:
+```
+<FuelInfos>
+    <FuelInfo>
+        <Id>
+            <TypeId>Ingot</TypeId>
+            <SubtypeId>Uranium</SubtypeId>
+        </Id>
+        <Ratio>1</Ratio>
+    </FuelInfo>
+</FuelInfos>
+```
+There's also `<FuelProductionToCapacityMultiplier>` that is default 3600 if undeclared (which is not declared for reactor).
+
+And while we're here...
+Reactor fuel formula:
+```
+MaxFuelPerSecond = ((MaxPowerOutput / FuelProductionToCapacityMultiplier * Fuel_Ratio) / Fuel_Mass)
+```
+
+Hydrogen engine fuel formula:
+```
+MaxFuelPerSecond = MaxPowerOutput / FuelProductionToCapacityMultiplier
+```
+
+Both of these scale with current power output percentage.
+
+---
+
+### Thrusters can only use one resource
+For example, hydrogen thrusters *only* consume hydrogen, they do not (and cannot) consume electricity.
+
+Here's the formula used by thrusters:
+```
+FuelPerSec = Thruster_MaxPowerConsumption / (Fuel_EnergyDensity * Thruster_Efficiency)
+```
+The EnergyDensity is in GasProperties.sbc for the chosen fuel.
+
+For electric thrusters, it will just be the Min/MaxPowerConsumption tags in MW.
+
+---
+
+### Inventory size? Railgun charge? EntityComponents.sbc!
+
+EntityComponents.sbc is just a declaration of components, the EntityContainers.sbc is what links entities (blocks, characters, etc) to entity components.
+
+Some vanilla cargo containers have their inventory volume declared there aswell as railguns' charge and capacity.
+
+For inventories the `<Size x="0.4" y="1" z="1" />` tag is simply 3D volume, it will get the final volume from `X * Y * Z` which in this case is 0.4 m3.
