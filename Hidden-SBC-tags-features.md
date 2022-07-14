@@ -6,8 +6,8 @@ You can stack multiple icons for the same block, item, etc.
 This should work on anything that has the `<Icon>` tag (which is all definitions, but not all of them actually use it).
 To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, example:
 ```
-<Icon>Textures\Icons\SomeIcon.dds<\Icon>
-<Icon>Textures\Icons\SomeOverlayedIcon.dds<\Icon>
+<Icon>Textures\Icons\SomeIcon.dds</Icon>
+<Icon>Textures\Icons\SomeOverlayedIcon.dds</Icon>
 ```
 
 ---
