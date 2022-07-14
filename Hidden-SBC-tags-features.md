@@ -39,7 +39,7 @@ Straightforward, here's all the tags available to ammo.
 <ProjectileExplosionRadius> float
 <ProjectileHitImpulse> float
 <ProjectileOnHitEffectName> string = "Hit_BasicAmmoSmall"  - particle subtypeId
-<ProjectileTrailColor x="1" y="1" z="1" /> Vector3
+<ProjectileTrailColor x="1" y="1" z="1" />   - can go past 1 to create glow/bloom
 <ProjectileTrailMaterial> string
 <ProjectileTrailProbability> float = 1
 <ProjectileTrailScale> float = 0.1
