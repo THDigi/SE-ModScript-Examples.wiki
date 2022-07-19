@@ -6,6 +6,9 @@ For Programmable Block development, a VS addon that streamlines project creation
 * (Mod) [Programmable Block DebugAPI](https://steamcommunity.com/sharedfiles/filedetails/?id=2654858862)  
 For Programmable Block development, a mod that allows you to draw things in 3D aswell as print things to chat/HUD, for debugging purposes.
 
+* (Program) [Sprite Builder](https://gitlab.com/whiplash141/spritebuilder/-/wikis/home)  
+For Programmable Block development, a tool to help users design composite sprites and simplify the process of creating the code for displaying them. Using this tool, you can visually layout sprites how you want, then export your layout to C# boilerplate code.
+
 * (Blender addon) [SEUT / SE Utilities](https://semref.atlassian.net/wiki/spaces/tutorials/pages/131411/SEUT+Installation+Guide)  
 Helps with workflow for exporting models from blender to the game, also helps with making colliders, mountpoint design and even planet modding.
 
