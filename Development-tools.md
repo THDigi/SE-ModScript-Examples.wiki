@@ -28,6 +28,10 @@ A save editor with various features for converting blocks to other kinds, conver
 * (Mod) [Reload Definitions](https://steamcommunity.com/sharedfiles/filedetails/?id=2366234777)  
 For sbc mod development, allows you to reload definitions in realtime to allow faster experimentation.
 
+* (Plugin) [Particle Editor](https://github.com/THDigi/ParticleEditor)  
+A plugin that adds a GUI-way of editing particles, ingame with live instant previewing.
+
+
 * (Plugin) [Plugin Reloader](https://github.com/THDigi/PluginReloader)  
 A very simple client plugin loader that can load them again with a hotkey, useful for developing plugins to try new code in realtime.
 
