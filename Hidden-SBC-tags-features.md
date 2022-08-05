@@ -123,3 +123,54 @@ EntityComponents.sbc is just a declaration of components, the EntityContainers.s
 Some vanilla cargo containers have their inventory volume declared there aswell as railguns' charge and capacity.
 
 For inventories the `<Size x="0.4" y="1" z="1" />` tag is simply 3D volume, it will get the final volume from `X * Y * Z` which in this case is 0.4 m3.
+
+---
+
+### Conveyor network support
+
+Only specific block types can connect to conveyor network, as of SE v201 those are:
+<details><summary>Click to see list</summary>
+<p>
+
+```
+AirVent
+Assembler
+CargoContainer
+Cockpit
+Collector
+ContractBlock
+Conveyor
+ConveyorConnector
+ConveyorSorter
+CryoChamber
+Drill
+ExtendedPistonBase
+HydrogenEngine
+LargeGatlingTurret
+LargeMissileTurret
+MedicalRoom
+MotorAdvancedRotor
+MotorAdvancedStator
+MotorStator
+OxygenFarm
+OxygenGenerator
+OxygenTank
+Parachute
+PistonTop
+Reactor
+Refinery
+SafeZoneBlock
+ShipConnector
+ShipGrinder
+ShipWelder
+SmallMissileLauncher
+SmallMissileLauncherReload
+StoreBlock
+SurvivalKit
+TargetDummyBlock
+Thrust
+```
+
+</p>
+</details>
+
