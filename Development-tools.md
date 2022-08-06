@@ -3,6 +3,9 @@ A list of useful tools for the various aspects of SE modding:
 * (Visual Studio addon) [MDK / Malware's Development Kit](https://github.com/malware-dev/MDK-SE/wiki)  
 For Programmable Block development, a VS addon that streamlines project creation, whitelist checking, merging files into one string, a minifier and more! The wiki is also very useful for guides for PB regardless if you use MDK or not.
 
+* (Plugin) [MDK-Debug](https://github.com/malware-dev/MDK-Debug)  
+For Programmable Block development, a plugin that allows debugging using Visual Studio, designed for MDK projects.
+
 * (Mod) [Programmable Block DebugAPI](https://steamcommunity.com/sharedfiles/filedetails/?id=2654858862)  
 For Programmable Block development, a mod that allows you to draw things in 3D aswell as print things to chat/HUD, for debugging purposes.
 
