@@ -5,7 +5,7 @@ Not all SBC tags are declared in vanilla files, this list has the ones I found/r
 You can stack multiple icons for the same block, item, etc.
 This should work on anything that has the `<Icon>` tag (which is all definitions, but not all of them actually use it).
 To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, example:
-```
+```xml
 <Icon>Textures\Icons\SomeIcon.dds</Icon>
 <Icon>Textures\Icons\SomeOverlayedIcon.dds</Icon>
 ```
@@ -15,7 +15,7 @@ To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, e
 ### Random model for a droppable item
 Only works for non-ore item types because ores hardcodedly this feature for their model diversity too.
 Usage example:
-```
+```xml
 <Models>
     <Model>Models\SomeModel1.mwm</Model>
     <Model>Models\SomeModel2.mwm</Model>
@@ -25,11 +25,32 @@ Usage example:
 
 ---
 
+### Undeclared tags on Radio Antenna
+
+```xml
+<MaxBroadcastRadius> float = 50000
+<LightningRodRadiusLarge> float = 10
+<LightningRodRadiusSmall> float = 2
+```
+The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
+
+---
+
+### Undeclared tags on Decoy
+
+```xml
+<LightningRodRadiusLarge> float = 50
+<LightningRodRadiusSmall> float = 10
+```
+The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
+
+---
+
 ### Undeclared tags on Ammo (Ammos.sbc)
 Straightforward, here's all the tags available to ammo.
 
 **Projectile ammo:**
-```
+```xml
 <ProjectileCount> integer = 1
 <ProjectileHealthDamage> float   - damage to characters
 <HeadShot> bool
@@ -45,7 +66,7 @@ Straightforward, here's all the tags available to ammo.
 <ProjectileTrailScale> float = 0.1
 ```
 **Missile ammo:**
-```
+```xml
 <MissileAcceleration> float
 <MissileExplosionDamage> float
 <MissileExplosionRadius> float
@@ -62,7 +83,7 @@ Straightforward, here's all the tags available to ammo.
 
 ### Undeclared tags on TargetLockingComponent (EntityComponents.sbc)
 This for some unknown reason has no tags declared in the SBC, but the definition actually has 4 tags that one can edit:
-```
+```xml
 <LockingModifierSmallGrid> float = 2
 <LockingModifierLargeGrid> float = 1
 <LockingTimeMin> float = 1
@@ -75,7 +96,7 @@ The other component, TargetFocusComponent, does have both its tags mentioned in 
 
 ### Undeclared Ratio for reactor
 In reactors' `<FuelInfo>` tag you can also have a `<Ratio>` tag:
-```
+```xml
 <FuelInfos>
     <FuelInfo>
         <Id>
@@ -90,12 +111,12 @@ There's also `<FuelProductionToCapacityMultiplier>` that is default 3600 if unde
 
 And while we're here...
 Reactor fuel formula:
-```
+```cs
 MaxFuelPerSecond = ((MaxPowerOutput / FuelProductionToCapacityMultiplier * Fuel_Ratio) / Fuel_Mass)
 ```
 
 Hydrogen engine fuel formula:
-```
+```cs
 MaxFuelPerSecond = MaxPowerOutput / FuelProductionToCapacityMultiplier
 ```
 
@@ -107,7 +128,7 @@ Both of these scale with current power output percentage.
 For example, hydrogen thrusters *only* consume hydrogen, they do not (and cannot) consume electricity.
 
 Here's the formula used by thrusters:
-```
+```cs
 FuelPerSec = Thruster_MaxPowerConsumption / (Fuel_EnergyDensity * Thruster_Efficiency)
 ```
 The EnergyDensity is in GasProperties.sbc for the chosen fuel.
