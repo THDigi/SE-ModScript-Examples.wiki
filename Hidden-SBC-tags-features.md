@@ -195,3 +195,30 @@ Thrust
 </p>
 </details>
 
+---
+
+### Hidden tags for Medical Room
+
+The self-explanatory ones along with their defaults:
+```xml
+<RespawnAllowed>true</RespawnAllowed>
+<HealingAllowed>true</HealingAllowed>
+<RefuelAllowed>true</RefuelAllowed>
+<SuitChangeAllowed>true</SuitChangeAllowed>
+<ForceSuitChangeOnRespawn>false</ForceSuitChangeOnRespawn>
+<SpawnWithoutOxygenEnabled>true</SpawnWithoutOxygenEnabled>
+<WardrobeCharacterOffset>
+  <X>-1.35</X>
+  <Y>-0.9</Y>
+  <Z>1.7</Z>
+</WardrobeCharacterOffset>
+```
+
+You can also define what "suits" (characters) can be equipped using this block:
+```xml
+<CustomWardrobesEnabled>true</CustomWardrobesEnabled> <!-- this is default false, true enables the below list filter -->
+<CustomWardRobeNames>
+  <Name>SomeCharSubtypeId</Name>
+  <Name>AndMore...</Name>
+</CustomWardRobeNames>
+```
