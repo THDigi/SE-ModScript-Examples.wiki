@@ -218,7 +218,8 @@ You can also define what "suits" (characters) can be equipped using this block:
 ```xml
 <CustomWardrobesEnabled>true</CustomWardrobesEnabled> <!-- this is default false, true enables the below list filter -->
 <CustomWardRobeNames>
-  <Name>SomeCharSubtypeId</Name>
+  <Name>SomeCharacterName</Name>
   <Name>AndMore...</Name>
 </CustomWardRobeNames>
 ```
+NOTE: This uses the character's `<Name>` tag which it *should not* differ from the subtype but mentioning in case it does so you know which one to input.
