@@ -1,5 +1,9 @@
 A list of useful tools for the various aspects of SE modding:
 
+* (Game build) [Profiler Build](https://github.com/malware-dev/MDK-SE/wiki/Advanced-Profiling-The-Game)  
+An alternative game build of the game with profiling tools and a debug menu (<kbd>F12</kbd>, or <kbd>Alt</kbd>+<kbd>F12</kbd> to avoid steam screenshot) which allows you to see and tweak a lot of various things, like force a specific LOD level (Render -&gt; Lodding), properly edit hand positions on hand items, play around with planet atmosphere, environment light settings, etc.  
+**WARNING:** there are some buttons that allow you to save changes (like hand items), these will overwrite game files, backup your game's Data folder before using those save buttons!
+
 * (Visual Studio addon) [MDK / Malware's Development Kit](https://github.com/malware-dev/MDK-SE/wiki)  
 For Programmable Block development, a VS addon that streamlines project creation, whitelist checking, merging files into one string, a minifier and more! The wiki is also very useful for guides for PB regardless if you use MDK or not.
 
