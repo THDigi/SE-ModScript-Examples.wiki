@@ -234,6 +234,7 @@ To work around this you can declare a disabled mountpoint:
 ```xml
 <MountPoints>
   <MountPoint Side="Back" StartX="0" StartY="0" EndX="0" EndY="0" Enabled="false" />
-</MountPoints>```
+</MountPoints>
+```
 
 Which brings us to another tip, disabling mountpoints like above with `Enabled="False"` allows you to use that mountpoint as a purely airtight-contributing surface, so you can make an entire side that is airtight without it being mountable too.
