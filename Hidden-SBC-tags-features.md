@@ -223,3 +223,17 @@ You can also define what "suits" (characters) can be equipped using this block:
 </CustomWardRobeNames>
 ```
 NOTE: This uses the character's `<Name>` tag which it *should not* differ from the subtype but mentioning in case it does so you know which one to input.
+
+---
+
+### Disabling mountpoints
+
+You cannot disable mountpoints like keen does with an empty list, I've no idea why but they have a special check for it, if it's a modded one and empty tags, it will auto-generate it as if it's not declared at all.
+
+To work around this you can declare a disabled mountpoint:
+```xml
+<MountPoints>
+  <MountPoint Side="Back" StartX="0" StartY="0" EndX="0" EndY="0" Enabled="false" />
+</MountPoints>```
+
+Which brings us to another tip, disabling mountpoints like above with `Enabled="False"` allows you to use that mountpoint as a purely airtight-contributing surface, so you can make an entire side that is airtight without it being mountable too.
