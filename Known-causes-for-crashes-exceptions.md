@@ -1,0 +1,167 @@
+Whenever the game crashes it will log an exception in this format in the SE log:
+
+```
+<date&time> - Thread:   <thread#> ->  Exception occurred: <ExceptionType>: <ExceptionMessage>
+   at Some.NameSpace.SomeMethod(...)
+   at SomeOther.Name.Space.RunThat(...)
+   at DeeperStuff.DoThing(...)
+   etc.
+```
+
+This is often hard to descypher especially if you are not familiar with the game's insides, but regardless these errors are an important part to figuring out why it crashed.
+
+Below I will list some vague crashes that have known causes which is primarily important to modders.   
+If you're a player then first you need to identify if it's a mod causing the crash and then either report the crash (with the SE log or the exception text) to the mod author, or to [Keen's support site](https://support.keenswh.com/) if it's not a mod causing it.
+
+If you are a modder and the error is not in the list, you should ask in [Keen's Discord server](https://discord.com/invite/keenswh) at #modding-programming if you're using C#, or #modding-art-sbc if you're doing only SBC stuff.
+
+## The known crashes/exceptions:
+
+```
+Thread:   1 ->  Exception occurred: System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at VRageMath.Base6Directions.GetDirection(Vector3& vec)
+   at Sandbox.Game.GameSystems.Conveyors.MyConveyorLine.GetBlockLinePositions(MyCubeBlock block)
+   at Sandbox.Game.GameSystems.Conveyors.MyMultilineConveyorEndpoint..ctor(MyCubeBlock myBlock)
+...
+```
+
+Caused by having a conveyor dummy span over multiple directions.
+
+---
+
+```
+Thread:   1 ->  Exception occurred: System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.
+   at System.ThrowHelper.ThrowKeyNotFoundException()
+   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at Sandbox.Game.EntityComponents.MyResourceDistributorComponent.GetTypeIndex(MyDefinitionId& typeId)
+   at Sandbox.Game.EntityComponents.MyResourceDistributorComponent.source_MaxOutputChanged(MyDefinitionId changedResourceTypeId, Single oldOutput, MyResourceSourceComponent obj)
+   at Sandbox.Game.EntityComponents.MyResourceSourceComponent.SetMaxOutputByType(MyDefinitionId resourceTypeId, Single newMaxOutput)
+   at Sandbox.Game.Entities.Blocks.MyGasGenerator.SetRemainingCapacities()
+   at Sandbox.Game.Entities.Blocks.MyGasGenerator.UpdateAfterSimulation()
+...
+```
+
+Caused when all these are true:
+1. EnableOxygen turned off in world settings.
+2. A GasGenerator block that does not have oxygen in its definitions.
+3. Said GasGenerator being placed on a grid that does not have any oxygen-related blocks (placing it in mid-air qualifies).
+
+---
+
+```
+Thread:  11 ->  Exception occured: System.ArgumentNullException: Value cannot be null.
+Parameter name: key
+  at System.Collections.Generic.Dictionary`2.FindEntry(TKey key)
+  at System.Collections.Generic.Dictionary`2.TryGetValue(TKey key, TValue& value)
+  at VRageRender.MyBillboardRenderer.GatherInternal()
+...
+```
+
+A transparent material definition's file doesn't actually exist.
+
+---
+
+```
+Thread:   1 ->  Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
+   at Sandbox.Game.Entities.MyCubeGrid.PasteGridData.Callback()
+   at ParallelTasks.Parallel.RunCallbacks()
+   at Sandbox.Game.World.MySession.Update(MyTimeSpan updateTime)
+...
+```
+
+One cause can be that there's an armor skin id that no longer exists, on the blocks in the pasted grid.
+
+There may be lots of other causes as this code does lots of things and the error is one of the most common kinds of errors.
+
+---
+
+```
+MOD_CRITICAL_ERROR: <ModName>, in file: <FileNameButProbablyALie>
+MOD PARTIALLY SKIPPED, LOADED ONLY 4/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+Sandbox.Game
+   at Sandbox.Definitions.MyCubeBlockDefinition.Init(MyObjectBuilder_DefinitionBase builder)
+   at Sandbox.Definitions.MyDefinitionManager.InitDefinition[T](MyModContext context, MyObjectBuilder_DefinitionBase builder)
+   at Sandbox.Definitions.MyDefinitionManager.ToDefinitions(MyModContext context, DefinitionDictionary`1 outputDefinitions, DefinitionDictionary`1[] outputCubeBlocks, MyObjectBuilder_CubeBlockDefinition[] cubeBlocks, Boolean failOnDebug)
+   at Sandbox.Definitions.MyDefinitionManager.LoadPhase3(MyObjectBuilder_Definitions objBuilder, MyModContext context, DefinitionSet definitionSet, Boolean failOnDebug)
+...
+```
+
+Most common one with this is that a block's component subtype does not exist.
+
+But this `MyCubeBlockDefinition.Init()` in general is from a block definition being initialized, it is also only for the shared tags that are on all blocks, like `<Components>`, `<Mountpoints>`, build stages, etc.
+
+---
+
+```
+MOD_CRITICAL_ERROR: <ModName>, in file: 
+MOD PARTIALLY SKIPPED, LOADED ONLY 1/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+Sandbox.Game
+   at Sandbox.Definitions.MyDefinitionManager.LoadDefinitions(List`1 contexts, List`1 definitionSets, Boolean failOnDebug, Boolean isPreload)
+MOD_CRITICAL_ERROR: <ModName>, in file: 
+MOD PARTIALLY SKIPPED, LOADED ONLY 2/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+Sandbox.Game
+   at Sandbox.Definitions.MyDefinitionManager.LoadDefinitions(List`1 contexts, List`1 definitionSets, Boolean failOnDebug, Boolean isPreload)
+MOD_CRITICAL_ERROR: <ModName>, in file: 
+MOD PARTIALLY SKIPPED, LOADED ONLY 3/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+Sandbox.Game
+   at Sandbox.Definitions.MyDefinitionManager.LoadDefinitions(List`1 contexts, List`1 definitionSets, Boolean failOnDebug, Boolean isPreload)
+MOD_CRITICAL_ERROR: <ModName>, in file: 
+MOD PARTIALLY SKIPPED, LOADED ONLY 4/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+Sandbox.Game
+   at Sandbox.Definitions.MyDefinitionManager.LoadDefinitions(List`1 contexts, List`1 definitionSets, Boolean failOnDebug, Boolean isPreload)
+MOD_CRITICAL_ERROR: <ModName>, in file: 
+MOD PARTIALLY SKIPPED, LOADED ONLY 5/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+Sandbox.Game
+   at Sandbox.Definitions.MyDefinitionManager.LoadDefinitions(List`1 contexts, List`1 definitionSets, Boolean failOnDebug, Boolean isPreload)
+MOD_CRITICAL_ERROR: <ModName>, in file: 
+MOD PARTIALLY SKIPPED, LOADED ONLY 6/6 PHASES, Following Error occured:
+Object reference not set to an instance of an object.
+```
+
+This is caued by too many things, lots unknown, here's some known ones:
+- mod does not contain a Data folder (this also applies to mod.io zips, the Data folder needs to be at the root of the zip, no intermediate folder inside).
+- local mod no longer exists (renamed its folder).
+- download corruption ([Fix to download corruption](https://gist.github.com/THDigi/6314052c53c7bb411eea24ab59522098)).
+- many other unknowns...
+
+---
+
+```
+Exception during loading of type : MyEmoteSwitcher
+...
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at Sandbox.Game.Screens.Helpers.MyGuiControlDPad..ctor(MyObjectBuilder_DPadControlVisualStyle style)
+...
+```
+
+Caused by emote icon missing, apparently it is quite strict about those.
+
+---
+
+```
+Thread:  22 ->  Exception occured: System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at VRage.Render11.Resources.MyHwBuffers.GetVertexBuffer(VertexBufferId id)
+   at VRageRender.MyRenderingPass.BindProxyGeometry(MyRenderableProxy proxy, MyRenderContext rc)
+   at VRageRender.MyGBufferPass.RecordCommandsInternal(MyRenderableProxy proxy)
+...
+```
+
+One cause is model not UV mapped.
+
+---
+
+```
+Thread:  10 ->  Exception occured: System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.
+   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at VRageRender.MyMeshes.CreateSections(MyMeshData meshData, MyMeshPartInfo1[] parts, MyMeshSectionInfo1[]& sections)
+   at VRageRender.MyMeshes.CreatePartInfos(String assetName, String contentPath, MyMeshData meshData, MyLodMeshInfo& lodMeshInfo, MyMeshPartInfo1[]& parts, MyMeshSectionInfo1[]& sections)
+   at VRageRender.MyMeshes.LoadMwm(MyLodMeshInfo& lodMeshInfo, MyMeshPartInfo1[]& parts, MyMeshSectionInfo1[]& sections, MyLODDescriptor[]& lodDescriptors, Single rescale)
+...
+```
+One cause is a model has UV maps but it's improperly unwrapped (zero size UV?)
