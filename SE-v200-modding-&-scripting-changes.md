@@ -1,55 +1,58 @@
 I compared the decompiled Space Engineers' game code for v200 against v199 and this is what I found that is relevant to modding and scripting (including PB).
 
 ## SBC modding/modelling (affects modAPI too)
- - New block types: TurretControlBlock (CubeBlocks_Automation.sbc), Searchlight & HeatVentBlock (CubeBlocks_Warfare2.sbc)
+ - New block types:
+    - TurretControlBlock (CubeBlocks_Automation.sbc)
+    - Searchlight (CubeBlocks_Warfare2.sbc)
+    - HeatVentBlock (CubeBlocks_Warfare2.sbc)
  - ControllerSchemes.sbc now exists (not sure if it's intended to be modded)
  - TargetGroups.sbc now exists (has the groups that turrets can target, including types that automatically get them)
  - Fonts.sbc got Japanese data.
  - Block replaced: Cockpit/PassengerSeatSmall is now hidden and replaced by PassengerSeatSmallNew (CubeBlocks_Interiors.sbc)
  - All blocks that have On/Off in terminal got LCD support (\<ScreenAreas\> tag)
  - All blocks got:
-     \<TargetingGroups\> (string list) (see TargetGroups.sbc for values)
-     \<PriorityModifier\> and \<NotWorkingPriorityMultiplier\> (float) (cannot easily be set by modAPI, private setter)
-     \<DamageEffectOffset\> (vector3)
-     \<AimingOffset\> (vector3) (affects where turrets aim at this block, useful for blocks that have nothing in the center of the boundingbox)
-     \<DamageMultiplierExplosion\> (float)
-     \<DetonateChance\>, \<DamageThreshold\> (float)
-     \<AmmoExplosionEffect\>, \<AmmoExplosionSound\> (string)
+   - \<TargetingGroups\> (string list) (see TargetGroups.sbc for values)
+   - \<PriorityModifier\> and \<NotWorkingPriorityMultiplier\> (float) (cannot easily be set by modAPI, private setter)
+   - \<DamageEffectOffset\> (vector3)
+   - \<AimingOffset\> (vector3) (affects where turrets aim at this block, useful for blocks that have nothing in the center of the boundingbox)
+   - \<DamageMultiplierExplosion\> (float)
+   - \<DetonateChance\>, \<DamageThreshold\> (float)
+   - \<AmmoExplosionEffect\>, \<AmmoExplosionSound\> (string)
  - All turret definitions got:
-     \<HiddenTargetingOptions\> and \<EnabledTargetingOptions\> (space separated tags), values: Players SmallShips LargeShips Stations Asteroids Missiles Neutrals Friends Enemies (mods cannot add to this list)
-     \<UpCameraOffset\> and \<ForwardCameraOffset\> (float)
-     \<SubpartPairing\> (see vanilla definition in CubeBlocks_Weapons.sbc at AutoCannonTurret)
-     \<CameraDummyName\> (string)
+   - \<HiddenTargetingOptions\> and \<EnabledTargetingOptions\> (space separated tags), values: Players SmallShips LargeShips Stations Asteroids Missiles Neutrals Friends Enemies (mods cannot add to this list)
+   - \<UpCameraOffset\> and \<ForwardCameraOffset\> (float)
+   - \<SubpartPairing\> (see vanilla definition in CubeBlocks_Weapons.sbc at AutoCannonTurret)
+   - \<CameraDummyName\> (string)
  - All weapon block definitions got:
-     \<MuzzleProjectileDummyName\>, \<MuzzleMissileDummyName\>, \<HoldingDummyName\> (string)
+   - \<MuzzleProjectileDummyName\>, \<MuzzleMissileDummyName\>, \<HoldingDummyName\> (string)
  - Weapon definitions (Weapon.sbc) got:
-     \<ShotDelay\> (float) (only usable on static missile launcher)
-     FlightSoundName and PreShotSoundName inside \<MissileAmmoData ...\>
-     \<Effects\>'s \<Effect ...\> now has a lot more params inside it + new Action="BeforeShoot" (usable by railguns).
-     \<MinimumTimeBetweenIdleRotationsMs\> (int, default: 3500, likely only usable on turrets)
-     \<MaximumTimeBetweenIdleRotationsMs\> (int, default: 4500, likely only usable on turrets)
+   - \<ShotDelay\> (float) (only usable on static missile launcher)
+   - FlightSoundName and PreShotSoundName inside \<MissileAmmoData ...\>
+   - \<Effects\>'s \<Effect ...\> now has a lot more params inside it + new Action="BeforeShoot" (usable by railguns).
+   - \<MinimumTimeBetweenIdleRotationsMs\> (int, default: 3500, likely only usable on turrets)
+   - \<MaximumTimeBetweenIdleRotationsMs\> (int, default: 4500, likely only usable on turrets)
  - Ammo definition (Ammo.sbc) got:
-     \<MissileHealthPool\> (float) (how much block health it can penetrate through, basically)
-     \<MissileTrailEffect\> (string, particle subtypeId)
-     \<MissileGravityEnabled\> (bool)
-     \<ProjectileExplosionRadius\> and \<ProjectileExplosionDamage\> (float)
+   - \<MissileHealthPool\> (float) (how much block health it can penetrate through, basically)
+   - \<MissileTrailEffect\> (string, particle subtypeId)
+   - \<MissileGravityEnabled\> (bool)
+   - \<ProjectileExplosionRadius\> and \<ProjectileExplosionDamage\> (float)
  - Game.sbc got \<Explosion*\> tags at the bottom for ammo explosion.
  - HUD/Default.sbc got \<TargetingMarkers\> section.
  - EntityComponents.sbc got TargetFocusComponent (character) and EntityCapacitorComponent (static missile launcher).
  - Lighting blocks (interior light and spotlight) got:
-     \<PointLightEmissiveMaterial\>, \<SpotLightEmissiveMaterial\> (string)
-     \<LightDummyName\> (string)
+   - \<PointLightEmissiveMaterial\>, \<SpotLightEmissiveMaterial\> (string)
+   - \<LightDummyName\> (string)
  - JumpDrive definition got:
-     \<PowerEfficiency\> (float, default: 0.8)
-     \<MinJumpDistance\> (double, default: 5000)
+   - \<PowerEfficiency\> (float, default: 0.8)
+   - \<MinJumpDistance\> (double, default: 5000)
  - Bot definition (Bots.sbc) got:
-     \<GridDamage\>, \</CharacterDamage\> (int)
-     \<AttackLength\>, \<AttackRadius\> (float)
-     \<TargetGrids\>, \<TargetCharacters\> (bool)
-     \<AttackSound\> (audio def subtypeId)
+   - \<GridDamage\>, \</CharacterDamage\> (int)
+   - \<AttackLength\>, \<AttackRadius\> (float)
+   - \<TargetGrids\>, \<TargetCharacters\> (bool)
+   - \<AttackSound\> (audio def subtypeId)
  - Planet generator definition got:
-     \<MaxBotCount\> (int, default 16)
-     \<MaxBotsPerPlayer\> (int, default 32)
+   - \<MaxBotCount\> (int, default 16)
+   - \<MaxBotsPerPlayer\> (int, default 32)
  - Character definition got \<HeadServerOffset\> (float)
  - Cockpit/cryo block definition got \<BackpackEnabled\> (bool)
  - Cockpit/RC/cryo block definition got \<TargetLockingEnabled\> (bool, default: false)
