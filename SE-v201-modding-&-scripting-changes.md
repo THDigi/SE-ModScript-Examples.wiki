@@ -6,16 +6,16 @@ I compared the decompiled Space Engineers' game code for v201 against v200 and t
 - All blocks got MirroringCenter (integer vector just like Center, default (Size-1)/2 ) and DestroyEffectScale (float, default 1)
 - All physical items got DestroySound (string, default empty)
 - New cube topology options for deformable armor (physical shapes):
-		RaisedSlopedCorner
-		SlopeTransition
-		SlopeTransitionBase
-		SlopeTransitionBaseMirrored
-		SlopeTransitionMirrored
-		SlopeTransitionTip
-		SlopeTransitionTipMirrored
-		SquareSlopedCornerBase
-		SquareSlopedCornerTip
-		SquareSlopedCornerTipInv
+  - RaisedSlopedCorner
+  - SlopeTransition
+  - SlopeTransitionBase
+  - SlopeTransitionBaseMirrored
+  - SlopeTransitionMirrored
+  - SlopeTransitionTip
+  - SlopeTransitionTipMirrored
+  - SquareSlopedCornerBase
+  - SquareSlopedCornerTip
+  - SquareSlopedCornerTipInv
 - Character got Gender (used by cockpits, see below)
 - Cockpit got CharacterAnimationMale and CharacterAnimationFemale (string, default empty; the old tag is still used when gender or this respective tag is not defined)
 
@@ -24,12 +24,12 @@ I compared the decompiled Space Engineers' game code for v201 against v200 and t
 ## ModAPI:
 - IMyEntityCapacitorComponent was added (used by railguns, get using: block.Components.GetAs\<IMyEntityCapacitorComponent\>() )
 - MyCubeGrid got:
-    GetOwnerLoginTimeSeconds(), GetOwnerLogoutTimeSeconds()
-    JumpWithWheels(), SendAbortJump(), RequestJump()
-    PlayParticleBroadcast(), StopSmoke(), IsSmokeParticleActive getter
-    ContainerOpened(), CompetetiveContainerOpened() (these should probably not be touched)
-    KillAllCharacters() got bool removePilot parameter
-    bool CloseGrid field (which seems unused)
+  - GetOwnerLoginTimeSeconds(), GetOwnerLogoutTimeSeconds()
+  - JumpWithWheels(), SendAbortJump(), RequestJump()
+  - PlayParticleBroadcast(), StopSmoke(), IsSmokeParticleActive getter
+  - ContainerOpened(), CompetetiveContainerOpened() (these should probably not be touched)
+  - KillAllCharacters() got bool removePilot parameter
+  - bool CloseGrid field (which seems unused)
 - My3DEntitySoundEmitter's PlaySound() got bool forcePlaySound parameter (which plays even if entity is not in scene, does nothing for non-entity emitter)
 - MyGunBase got User getter
 - MyAPIGateway.Multiplayer.ReplicateEntityForClient() was removed (it was also empty in previous major so it did nothing anyway)
