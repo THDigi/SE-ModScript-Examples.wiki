@@ -4,6 +4,8 @@
 
 * **[Known causes for crashes/exceptions](Known-causes-for-crashes-exceptions)**
 
+* **[Fix download corruption](https://gist.github.com/THDigi/6314052c53c7bb411eea24ab59522098)**
+
 * **Scripts/Programming**
     * [Visual Studio Setup](Visual-Studio-Setup)
     * [Whitelist and checking it](Whitelist-and-checking-it-outside-of-the-game)
