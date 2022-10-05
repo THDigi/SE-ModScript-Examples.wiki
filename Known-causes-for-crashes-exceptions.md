@@ -165,3 +165,17 @@ Thread:  10 ->  Exception occured: System.Collections.Generic.KeyNotFoundExcepti
 ...
 ```
 One cause is a model has UV maps but it's improperly unwrapped (zero size UV?)
+
+---
+
+```
+Thread:   1 ->  Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
+   at Sandbox.Game.Entities.Cube.MyMotorSuspension.CanPlaceRotor(MyAttachableTopBlockBase rotorBlock, Int64 builtBy)
+   at Sandbox.Game.Entities.Blocks.MyMechanicalConnectionBlockBase.CreateTopPart(MyAttachableTopBlockBase& topBlock, Int64 builtBy, MyCubeBlockDefinitionGroup topGroup, Boolean smallToLarge, Boolean instantBuild)
+   at Sandbox.Game.Entities.Blocks.MyMechanicalConnectionBlockBase.CreateTopPartAndAttach(Int64 builtBy, Boolean smallToLarge, Boolean instantBuild)
+   at Sandbox.Game.Entities.Blocks.MyMechanicalConnectionBlockBase.OnBuildSuccess(Int64 builtBy, Boolean instantBuild)
+   at Sandbox.Game.Entities.MyCubeBuilder.AfterGridBuild(MyEntity builder, MyCubeGrid grid, Boolean instantBuild, UInt64 senderId)
+...
+```
+
+Likely caused by the wheel model not having a collider.
