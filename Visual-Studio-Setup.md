@@ -24,6 +24,8 @@ Everything else is up to you.
 
 What folder you pick is up to you, it can go in the mod's root folder just fine as long as you don't publish that particular folder and copy to a clean one instead.
 
+**NOTE:** VS 2019+ will generate some .cs files with some prohibited types causing it to fail to compile ingame, because of this I recommend not making the project/solution in the Scripts folder, but in the mod's root folder instead.
+
 Once done, click Create.
 
 2. Build > Configuration Manager then click top-right on "Active solution platform" and \<New...\>, then pick x64 platform and OK.
