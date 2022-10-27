@@ -226,6 +226,42 @@ NOTE: This uses the character's `<Name>` tag which it *should not* differ from t
 
 ---
 
+### Hidden SBC tags for Respawn Ships
+
+I'm just gonna post all of them, with their types and default values:
+```xml
+<Prefab> string = null
+<CooldownSeconds> integer = 0
+<SpawnWithDefaultItems> bool = true
+<UseForSpace> bool = false
+<MinimalAirDensity> float = 0.7
+<UseForPlanetsWithAtmosphere> bool = false
+<UseForPlanetsWithoutAtmosphere> bool = false
+<PlanetDeployAltitude> nullable float = 500
+
+<InitialLinearVelocity x="0" y="0" z="0" />
+<InitialAngularVelocity x="0" y="0" z="0" />
+
+<HelpTextLocalizationId> string = null
+<SpawnNearProceduralAsteroids> bool = true
+
+<PlanetTypes> list of <PlanetType> string, example:
+<PlanetTypes>
+  <PlanetType>SomePlanetSubtype</PlanetType>
+  <PlanetType>SomeOtherSubtype</PlanetType>
+  <PlanetType>Etc</PlanetType>
+</PlanetTypes>
+
+<SpawnPosition> nullable Vector3 = null; examples:
+<SpawnPosition xsi:nil="true" /> (same as undeclared)
+<SpawnPosition x="0" y="0" z="0">
+
+<SpawnPositionDispersionMin> float = 0
+<SpawnPositionDispersionMax> float = 10000
+```
+
+---
+
 ### Disabling mountpoints
 
 You cannot disable mountpoints like keen does with an empty list, I've no idea why but they have a special check for it, if it's a modded one and empty tags, it will auto-generate it as if it's not declared at all.
