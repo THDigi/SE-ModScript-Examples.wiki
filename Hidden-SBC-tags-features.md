@@ -1,5 +1,6 @@
 Not all SBC tags are declared in vanilla files, this list has the ones I found/remembered.
 
+NOTE: All numbers are float (can have decimal points) unless otherwise specified in the comment next to it.
 
 ### Multiple Icons (stacked)
 You can stack multiple icons for the same block, item, etc.
@@ -13,7 +14,9 @@ To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, e
 ---
 
 ### Random model for a droppable item
-Only works for non-ore item types because ores hardcodedly this feature for their model diversity too.
+Only works for items.  
+The game itself uses it for ores too (in combination with DebrisModels.sbc), although declaring these manually should override their behavior.  
+
 Usage example:
 ```xml
 <Models>
@@ -23,14 +26,17 @@ Usage example:
 </Models>
 ```
 
+If this list is declared, `<Model>` tag gets ignored.
+
 ---
 
 ### Undeclared tags on Radio Antenna
 
+and their defaults:
 ```xml
-<MaxBroadcastRadius> float = 50000
-<LightningRodRadiusLarge> float = 10
-<LightningRodRadiusSmall> float = 2
+<MaxBroadcastRadius>50000</MaxBroadcastRadius>
+<LightningRodRadiusLarge>10</LightningRodRadiusLarge>
+<LightningRodRadiusSmall>2</LightningRodRadiusSmall>
 ```
 The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
 
@@ -39,8 +45,8 @@ The way LightningRod ones work is it simply chooses the one that matches the gri
 ### Undeclared tags on Decoy
 
 ```xml
-<LightningRodRadiusLarge> float = 50
-<LightningRodRadiusSmall> float = 10
+<LightningRodRadiusLarge>50</LightningRodRadiusLarge>
+<LightningRodRadiusSmall>10</LightningRodRadiusSmall>
 ```
 The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
 
@@ -51,32 +57,32 @@ Straightforward, here's all the tags available to ammo.
 
 **Projectile ammo:**
 ```xml
-<ProjectileCount> integer = 1
-<ProjectileHealthDamage> float   - damage to characters
-<HeadShot> bool
-<ProjectileHeadShotDamage> float = 120
-<ProjectileMassDamage> float   - damage to grids
-<ProjectileExplosionDamage> float
-<ProjectileExplosionRadius> float
-<ProjectileHitImpulse> float
-<ProjectileOnHitEffectName> string = "Hit_BasicAmmoSmall"  - particle subtypeId
-<ProjectileTrailColor x="1" y="1" z="1" />   - can go past 1 to create glow/bloom
-<ProjectileTrailMaterial> string
-<ProjectileTrailProbability> float = 1
-<ProjectileTrailScale> float = 0.1
+<ProjectileCount>1</ProjectileCount> <!-- integer value. amount of projectiles to spawn, each will be subject to gun's DeviateShotAngle allowing for shotguns -->
+<ProjectileHealthDamage>0</ProjectileHealthDamage> <!-- damage to characters -->
+<HeadShot>false</HeadShot>
+<ProjectileHeadShotDamage>120</ProjectileHeadShotDamage> <!-- replaced damage if it hits a character's head, only used if HeadShot is true -->
+<ProjectileMassDamage>0</ProjectileMassDamage> <!-- damage to everything else -->
+<ProjectileExplosionDamage>0</ProjectileExplosionDamage>
+<ProjectileExplosionRadius>0</ProjectileExplosionRadius> <!-- meters -->
+<ProjectileHitImpulse>0</ProjectileHitImpulse> <!-- in newton-seconds; half to everythong except characters which get x50. just keen things -->
+<ProjectileOnHitEffectName>Hit_BasicAmmoSmall</ProjectileOnHitEffectName> <!-- particle subtypeId -->
+<ProjectileTrailColor x="1" y="1" z="1" /> <!-- X/Y/Z == R/G/B, can go past 1 to create glow/bloom -->
+<ProjectileTrailMaterial></ProjectileTrailMaterial> <!-- transparent material subtypeId -->
+<ProjectileTrailProbability>1.0</ProjectileTrailProbability> <!-- 0.0 to 1.0 as chance percentage -->
+<ProjectileTrailScale>0.1</ProjectileTrailScale> <!-- has a small random and scales with FOV a bit too, it does not have a unit, eyeball it -->
 ```
 **Missile ammo:**
 ```xml
-<MissileAcceleration> float
-<MissileExplosionDamage> float
-<MissileExplosionRadius> float
-<MissileGravityEnabled> bool
-<MissileHealthPool> float   - block health it can penetrate
-<MissileInitialSpeed> float
-<MissileMass> float
-<MissileModelName> string
-<MissileSkipAcceleration> bool
-<MissileTrailEffect> string   - particle subtypeId
+<MissileSkipAcceleration>false</MissileSkipAcceleration> <!-- if true, uses ammo's DesiredSpeed as the constant speed -->
+<MissileAcceleration>0</MissileAcceleration> <!-- m/s/s, only works if MissileSkipAcceleration is false; max speed is DesiredSpeed, capped spherically -->
+<MissileExplosionDamage>0</MissileExplosionDamage>
+<MissileExplosionRadius>0</MissileExplosionRadius> <!-- meters -->
+<MissileGravityEnabled>false</MissileGravityEnabled> <!-- whether missile is affected by natural gravity. artificial is always ignored. NOTE: gravity is retrieved only once on missile spawn. -->
+<MissileHealthPool>0</MissileHealthPool> <!-- block health it can penetrate -->
+<MissileInitialSpeed>0</MissileInitialSpeed> <!-- m/s -->
+<MissileMass>0</MissileMass> <!-- in kg like everywhere else -->
+<MissileModelName></MissileModelName> <!-- path to model .mwm, defaults null but should probably not be left as such -->
+<MissileTrailEffect>Smoke_Missile</MissileTrailEffect> <!-- particle subtypeId -->
 ```
 
 ---
@@ -84,13 +90,21 @@ Straightforward, here's all the tags available to ammo.
 ### Undeclared tags on TargetLockingComponent (EntityComponents.sbc)
 This for some unknown reason has no tags declared in the SBC, but the definition actually has 4 tags that one can edit:
 ```xml
-<LockingModifierSmallGrid> float = 2
-<LockingModifierLargeGrid> float = 1
-<LockingTimeMin> float = 1
-<LockingTimeMax> float = 10
-<LockingModifierDistance> float = 10
+<LockingModifierSmallGrid>2</LockingModifierSmallGrid>
+<LockingModifierLargeGrid>1</LockingModifierLargeGrid>
+<LockingTimeMin>1</LockingTimeMin> <!-- seconds -->
+<LockingTimeMax>10</LockingTimeMax>
+<LockingModifierDistance>10</LockingModifierDistance>
 ```
 The other component, TargetFocusComponent, does have both its tags mentioned in that file.
+
+The way these are used, pseudocode:
+```
+DistanceRatio = DistanceBetweenShips / TargetFocusComponent.FocusSearchMaxDistance
+SizeModifier = LockingModifierSmallGrid or LockingModifierSmallGrid depending on target grid size
+
+TimeToLock = (DistanceRatio * LockingModifierDistance * SizeModifier) and limited between LockingTimeMin and LockingTimeMax, inclusive
+```
 
 ---
 
@@ -218,11 +232,10 @@ You can also define what "suits" (characters) can be equipped using this block:
 ```xml
 <CustomWardrobesEnabled>true</CustomWardrobesEnabled> <!-- this is default false, true enables the below list filter -->
 <CustomWardRobeNames>
-  <Name>SomeCharacterName</Name>
+  <Name>SomeCharacterName</Name> <!-- from character's <Name> tag, not SubTypeId -->
   <Name>AndMore...</Name>
 </CustomWardRobeNames>
 ```
-NOTE: This uses the character's `<Name>` tag which it *should not* differ from the subtype but mentioning in case it does so you know which one to input.
 
 ---
 
@@ -230,20 +243,20 @@ NOTE: This uses the character's `<Name>` tag which it *should not* differ from t
 
 I'm just gonna post all of them, with their types and default values:
 ```xml
-<Prefab> string = null
-<CooldownSeconds> integer = 0
-<SpawnWithDefaultItems> bool = true
-<UseForSpace> bool = false
-<MinimalAirDensity> float = 0.7
-<UseForPlanetsWithAtmosphere> bool = false
-<UseForPlanetsWithoutAtmosphere> bool = false
-<PlanetDeployAltitude> nullable float = 500
+<Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null -->
+<CooldownSeconds>0</CooldownSeconds> <!-- integer value -->
+<SpawnWithDefaultItems>true</SpawnWithDefaultItems>
+<UseForSpace>false</UseForSpace>
+<MinimalAirDensity>0.7</MinimalAirDensity>
+<UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
+<UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
+<PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- nullable float, can be set to null like: <PlanetDeployAltitude xsi:nil="true" />  -->
 
 <InitialLinearVelocity x="0" y="0" z="0" />
 <InitialAngularVelocity x="0" y="0" z="0" />
 
-<HelpTextLocalizationId> string = null
-<SpawnNearProceduralAsteroids> bool = true
+<HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null -->
+<SpawnNearProceduralAsteroids>true</SpawnNearProceduralAsteroids>
 
 <PlanetTypes> list of <PlanetType> string, example:
 <PlanetTypes>
@@ -252,12 +265,10 @@ I'm just gonna post all of them, with their types and default values:
   <PlanetType>Etc</PlanetType>
 </PlanetTypes>
 
-<SpawnPosition> nullable Vector3 = null; examples:
-<SpawnPosition xsi:nil="true" /> (same as undeclared)
-<SpawnPosition x="0" y="0" z="0">
+<SpawnPosition x="0" y="0" z="0"> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
 
-<SpawnPositionDispersionMin> float = 0
-<SpawnPositionDispersionMax> float = 10000
+<SpawnPositionDispersionMin>0</SpawnPositionDispersionMin>
+<SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax>
 ```
 
 ---
