@@ -258,11 +258,10 @@ I'm just gonna post all of them, with their types and default values:
 <HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null -->
 <SpawnNearProceduralAsteroids>true</SpawnNearProceduralAsteroids>
 
-<PlanetTypes> list of <PlanetType> string, example:
-<PlanetTypes>
+<PlanetTypes> <!-- only spawns on these planets, defaults to all planets if undeclared -->
   <PlanetType>SomePlanetSubtype</PlanetType>
   <PlanetType>SomeOtherSubtype</PlanetType>
-  <PlanetType>Etc</PlanetType>
+  <PlanetType>etc...</PlanetType>
 </PlanetTypes>
 
 <SpawnPosition x="0" y="0" z="0"> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
