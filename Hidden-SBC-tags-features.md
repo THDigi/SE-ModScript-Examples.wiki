@@ -52,6 +52,14 @@ The way LightningRod ones work is it simply chooses the one that matches the gri
 
 ---
 
+### Undeclared tags on ship welder & grinder
+
+```xml
+<SensorOffset>0</SensorOffset> <!-- shifts center of welding/grinding sphere forwards/backwards; if model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
+```
+
+---
+
 ### Undeclared tags on Ammo (Ammos.sbc)
 Straightforward, here's all the tags available to ammo.
 
