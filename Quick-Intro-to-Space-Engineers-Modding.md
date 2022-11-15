@@ -62,6 +62,8 @@ Highly recommended to use the mod name for that folder in Scripts, makes it easi
 
 There is also a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
 
+The game now also has an official API site at [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html)
+
 **Recommended editor**: Visual Studio (community edition is free), see [Visual Studio setup guide](Visual-Studio-Setup) in the right-side bar.
 
 After you've picked and set up some editor, see [Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession), read comments from both.
