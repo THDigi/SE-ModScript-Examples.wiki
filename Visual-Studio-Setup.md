@@ -62,6 +62,8 @@ For VS 2019 and newer, it no longer has a setting in the GUI, you can however ad
     <LangVersion>6</LangVersion>
 </PropertyGroup>
 ```
+And if there are any other `<LangVersion>` present, either change them to 6 or just remove them entirely.
+
 [A more in-depth MS guide](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version).
 
 ---
