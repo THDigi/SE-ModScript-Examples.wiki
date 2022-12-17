@@ -2,6 +2,8 @@ Not all SBC tags are declared in vanilla files, this list has the ones I found/r
 
 NOTE: All numbers are float (can have decimal points) unless otherwise specified in the comment next to it.
 
+NOTE: Boolean values should always be lower case, a `False` or `True` will throw XML errors.
+
 ### Multiple Icons (stacked)
 You can stack multiple icons for the same block, item, etc.
 This should work on anything that has the `<Icon>` tag (which is all definitions, but not all of them actually use it).
@@ -10,6 +12,26 @@ To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, e
 <Icon>Textures\Icons\SomeIcon.dds</Icon>
 <Icon>Textures\Icons\SomeOverlayedIcon.dds</Icon>
 ```
+
+---
+
+### Remove definition
+Mind that this might not always work or it can cause crashes because other things refer to the definition you've removed.
+It can work in some cases, like respawn ships.
+
+Using it is simply adding `Enabled="false"` inside the opening tag of the definition.
+
+Here's an example:
+```xml
+    <Ship Enabled="false">
+      <Id>
+        <TypeId>RespawnShipDefinition</TypeId>
+        <SubtypeId>RespawnSpacePod</SubtypeId>
+      </Id>
+...
+```
+
+NOTE: do not strip the definition of other tags, they still have to be validly processed and loaded before they're getting removed =) I know, it's weird.
 
 ---
 
