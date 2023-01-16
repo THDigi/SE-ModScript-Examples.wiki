@@ -179,3 +179,16 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 ```
 
 Likely caused by the wheel model not having a collider.
+
+---
+
+```
+Thread:   1 ->  SaveFinished: failed to save the world    at System.Environment.GetStackTrace(Exception e, Boolean needFileInfo)
+   at System.Environment.get_StackTrace()
+   at Sandbox.Game.Screens.Helpers.MyAsyncSaving.SaveFinished(MySessionSnapshot snapshot)
+   at ParallelTasks.Parallel.RunCallbacks()
+   at Sandbox.Game.World.MySession.Update(MyTimeSpan updateTime)
+...
+```
+
+One cause is that the world name has a trailing space, check VRage log to see if it complains about being unable to write the screenshot.
