@@ -251,11 +251,6 @@ The self-explanatory ones along with their defaults:
 <SuitChangeAllowed>true</SuitChangeAllowed>
 <ForceSuitChangeOnRespawn>false</ForceSuitChangeOnRespawn>
 <SpawnWithoutOxygenEnabled>true</SpawnWithoutOxygenEnabled>
-<WardrobeCharacterOffset>
-  <X>-1.35</X>
-  <Y>-0.9</Y>
-  <Z>1.7</Z>
-</WardrobeCharacterOffset>
 ```
 
 You can also define what "suits" (characters) can be equipped using this block:
@@ -266,6 +261,32 @@ You can also define what "suits" (characters) can be equipped using this block:
   <Name>AndMore...</Name>
 </CustomWardRobeNames>
 ```
+
+Now for the mess that is this offset... first this is the tag and defaults:
+```xml
+<WardrobeCharacterOffset>
+  <X>-1.35</X>
+  <Y>-0.9</Y>
+  <Z>1.7</Z>
+</WardrobeCharacterOffset>
+```
+
+If `detector_wardrobe` exists in the model it will be used for the player position, it however needs to be 0.98m above the floor where the character's feet would be.  
+Otherwise without the dummy the `<WardrobeCharacterOffset>` is the position of the character but Z is flipped, it's right/up/forwards instead of right/up/back as everything else is in this engine.  
+
+Then it will calculate this continuously:  
+`dist = Distance(PlayerFeetPosition, BlockCenterPosition) - WardrobeCharacterOffset.Length`  
+Length of WardrobeCharacterOffset is basically distance from 0,0,0 that the vector represents.  
+If this `dist` gets higher than 0.5 for a second or so, it'll kick you off the wardrobe, pretty nasty.  
+
+Then the camera is placed relative to `<WardrobeCharacterOffset>` aswell, again with Z flipped, and they're adding -1.15, 0.7, 1.5 to each axis, then the final Z is multiplied by `70 / ClientFieldOfView`.
+
+Then the problem is with leaving the wardrobe, if `<RespawnAllowed>` is true it will use the same logic as respawning for placing the player, but if that is false it will do bad math and place you, from block center (character's feet are their position, so already we're starting head-first in the ceiling) it offsets towards block's forward by `<Size>` tag's highest number. So for a 1x1x1 largegrid, 1m, for a 5x2x3 smallgrid, 5m.   
+
+TL;DR, the math is all weird and wrong in places, what I suggest is:  
+- Have a `detector_wardrobe` where the player's feet are supposed to be placed, then move it 0.98m upwards.  
+- Set `<WardrobeCharacterOffset>` to the same coordinates as the `detector_wardrobe`, flip Z then add 0.45 to Y, this is so that the camera isn't in the floor (you can freely tweak Z within the regular value and the flipped value, as long as you don't go over those to make the Length larger causing it to kick you off the wardrobe).  
+- If respawn is turned off, unfortunately there's no solution for the bad exit position.
 
 ---
 
