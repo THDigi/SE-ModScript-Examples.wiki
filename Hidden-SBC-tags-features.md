@@ -281,7 +281,7 @@ If this `dist` gets higher than 0.5 for a second or so, it'll kick you off the w
 
 Then the camera is placed relative to `<WardrobeCharacterOffset>` aswell, again with Z flipped, and they're adding -1.15, 0.7, 1.5 to each axis, then the final Z is multiplied by `70 / ClientFieldOfView`.
 
-Then the problem is with leaving the wardrobe, if `<RespawnAllowed>` is true it will use the same logic as respawning for placing the player, but if that is false it will do bad math and place you, from block center (character's feet are their position, so already we're starting head-first in the ceiling) it offsets towards block's forward by `<Size>` tag's highest number. So for a 1x1x1 largegrid, 1m, for a 5x2x3 smallgrid, 5m.   
+Then the problem is with leaving the wardrobe, if `<RespawnAllowed>` is true it will use the same logic as respawning for placing the player, but if that is false it will do bad math and place you, from block center (character's feet are their position, so already we're starting head-first in the ceiling) it offsets towards block's forward by `<Size>` tag's highest number. So for a 1x1x1 largegrid, 1m, for a 5x2x3 smallgrid, 5m (the grid size does not matter, which is the issue with that math).  
 
 TL;DR, the math is all weird and wrong in places, what I suggest is:  
 - Have a `detector_wardrobe` where the player's feet are supposed to be placed, then move it 0.98m upwards.  
