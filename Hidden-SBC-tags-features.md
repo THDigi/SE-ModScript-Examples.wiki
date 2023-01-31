@@ -166,6 +166,8 @@ MaxFuelPerSecond = MaxPowerOutput / FuelProductionToCapacityMultiplier
 
 Both of these scale with current power output percentage.
 
+Also NOTE: even though `<FuelInfos>` supports more than one fuel, hydrogen engine only uses the first declared.
+
 ---
 
 ### Thrusters can only use one resource
