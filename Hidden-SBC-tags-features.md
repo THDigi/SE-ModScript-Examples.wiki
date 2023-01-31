@@ -189,6 +189,30 @@ Some vanilla cargo containers have their inventory volume declared there aswell 
 
 For inventories the `<Size x="0.4" y="1" z="1" />` tag is simply 3D volume, it will get the final volume from `X * Y * Z` which in this case is 0.4 m3.
 
+And here's all the tags supported by MyObjectBuilder_InventoryComponentDefinition:
+```xml
+<Size x="1" y="1" z="1" /> <!-- nullable Vector3, defaults to null -->
+<Volume>3.40282347e+38</Volume> <!-- default is float.MaxValue; if Size is declared then it will override this -->
+<Mass>3.40282347e+38</Mass> <!-- default is float.MaxValue -->
+<RemoveEntityOnEmpty>false</RemoveEntityOnEmpty> <!-- used by temporary inventories like dead character's backpack -->
+<MultiplierEnabled>true</MultiplierEnabled> <!-- turning this off *should* prevent volume and mass from being affected by multiplier (ship or character, depending on which it's applied to) -->
+<MaxItemCount>2147483647</MaxItemCount> <!-- default is int.MaxValue -->
+
+<!-- this defaults to null which means allow all items. instead I'll just show all the possible options: -->
+<InputConstraint Whitelist="true" Description="Tooltip here" Icon="Texture\SomeIcon.dds">
+    <!-- example of all magazines regardless of subtypes -->
+    <Entry Type="AmmoMagazine" />
+
+    <!-- example of a specific type+subtype -->
+    <Entry>
+        <TypeId>Component</TypeId>
+        <SubtypeId>SteelPlate</SubtypeId>
+    </Entry>
+</InputConstraint>
+```
+
+The railgun component (MyObjectBuilder_EntityCapacitorComponentDefinition) already shows both its tags in vanilla sbc.
+
 ---
 
 ### Conveyor network support
