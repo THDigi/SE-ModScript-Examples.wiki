@@ -27,7 +27,7 @@ Some other things to know:
 For more detailed guides you can look at guides on Steam hub for this game or SEMREF wiki, here's a few:
 * [(SEMREF) Modding introduction](https://semref.atlassian.net/wiki/spaces/tutorials/pages/6161108/Modding+Introduction)
 * [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
-* [Planets](https://steamcommunity.com/sharedfiles/filedetails/?id=566387835)
+* [Planets](https://web.archive.org/web/20220805181816/https://steamcommunity.com/sharedfiles/filedetails/?id=566387835)
 * [Weather](https://steamcommunity.com/sharedfiles/filedetails/?id=2139821766) + has links to modding weather at the bottom.
 * [Progression](https://steamcommunity.com/sharedfiles/filedetails/?id=1649148662)
 
