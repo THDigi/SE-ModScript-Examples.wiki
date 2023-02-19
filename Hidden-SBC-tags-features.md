@@ -1,10 +1,33 @@
+<a id="top"></a>
 Not all SBC tags are declared in vanilla files, this list has the ones I found/remembered.
 
 NOTE: All numbers are float (can have decimal points) unless otherwise specified in the comment next to it.
 
 NOTE: Boolean values should always be lower case, a `False` or `True` will throw XML errors.
 
+## Contents
+- [Referencing assets from other mods](#referencing-assets-from-mods)
+- [Multiple Icons (stacked)](#multiple-icons)
+- [Remove definition](#remove-definition)
+- [Random model for droppable item](#random-model-for-item)
+- [Undeclared tags for Radio Antenna](#undeclared-radioantenna)
+- [Undeclared tags on Decoy](#undeclared-decoy)
+- [Undeclared tags on ship welder & grinder](#undeclared-welder-grinder)
+- [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
+- [Undeclared tags on TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
+- [Undeclared Ratio for reactor + reactor&engine fuel formula](#undeclared-reactor)
+- [Thrusters can only use one resource + fuel formula](#thrusters)
+- [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
+- [Conveyor network support](#conveyor-support)
+- [Undeclared tags for Medical Room](#undeclared-medicalroom)
+- [Undeclared tags for Respawn Ships](#undeclared-respawnships)
+- [Disabling all mountpoints](#disabling-mountpoints)
+
+---
+
+<a id="referencing-assets-from-mods"></a>
 ## Referencing assets from other mods
+([Back to top](#top))
 
 Paths inside SBCs that lead to an asset can take advantage of `..\` to go back one folder into the workshop, from there you can go into anoher mod's folder and reference one of its models, icons, sounds, etc, this works because mods are stored there under their workshopId as their folder name.
 
@@ -33,7 +56,10 @@ This of course requires the PaintGun mod to be added as a dependency so it's aut
 
 ---
 
+<a id="multiple-icons"></a>
 ## Multiple Icons (stacked)
+([Back to top](#top))
+
 You can stack multiple icons for the same block, item, etc.
 This should work on anything that has the `<Icon>` tag (which is all definitions, but not all of them actually use it).
 To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, example:
@@ -44,7 +70,10 @@ To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, e
 
 ---
 
+<a id="remove-definition"></a>
 ## Remove definition
+([Back to top](#top))
+
 Mind that this might not always work or it can cause crashes because other things refer to the definition you've removed.
 It can work in some cases, like respawn ships.
 
@@ -64,7 +93,10 @@ NOTE: do not strip the definition of other tags, they still have to be validly p
 
 ---
 
+<a id="random-model-for-item"></a>
 ## Random model for a droppable item
+([Back to top](#top))
+
 Only works for items.  
 The game itself uses it for ores too (in combination with DebrisModels.sbc), although declaring these manually should override their behavior.  
 
@@ -81,7 +113,9 @@ If this list is declared, `<Model>` tag gets ignored.
 
 ---
 
+<a id="undeclared-radioantenna"></a>
 ## Undeclared tags on Radio Antenna
+([Back to top](#top))
 
 and their defaults:
 ```xml
@@ -93,7 +127,9 @@ The way LightningRod ones work is it simply chooses the one that matches the gri
 
 ---
 
+<a id="undeclared-decoy"></a>
 ## Undeclared tags on Decoy
+([Back to top](#top))
 
 ```xml
 <LightningRodRadiusLarge>50</LightningRodRadiusLarge>
@@ -103,7 +139,9 @@ The way LightningRod ones work is it simply chooses the one that matches the gri
 
 ---
 
+<a id="undeclared-welder-grinder"></a>
 ## Undeclared tags on ship welder & grinder
+([Back to top](#top))
 
 ```xml
 <SensorOffset>0</SensorOffset> <!-- shifts center of welding/grinding sphere forwards/backwards; if model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
@@ -111,7 +149,10 @@ The way LightningRod ones work is it simply chooses the one that matches the gri
 
 ---
 
+<a id="undeclared-ammo"></a>
 ## Undeclared tags on Ammo (Ammos.sbc)
+([Back to top](#top))
+
 Straightforward, here's all the tags available to ammo.
 
 **Projectile ammo:**
@@ -146,7 +187,10 @@ Straightforward, here's all the tags available to ammo.
 
 ---
 
+<a id="undeclared-targetlockingcomp"></a>
 ## Undeclared tags on TargetLockingComponent (EntityComponents.sbc)
+([Back to top](#top))
+
 This for some unknown reason has no tags declared in the SBC, but the definition actually has 4 tags that one can edit:
 ```xml
 <LockingModifierSmallGrid>2</LockingModifierSmallGrid>
@@ -167,7 +211,10 @@ TimeToLock = (DistanceRatio * LockingModifierDistance * SizeModifier) and limite
 
 ---
 
+<a id="undeclared-reactor"></a>
 ## Undeclared Ratio for reactor
+([Back to top](#top))
+
 In reactors' `<FuelInfo>` tag you can also have a `<Ratio>` tag:
 ```xml
 <FuelInfos>
@@ -199,7 +246,10 @@ Also NOTE: even though `<FuelInfos>` supports more than one fuel, hydrogen engin
 
 ---
 
+<a id="thrusters"></a>
 ## Thrusters can only use one resource
+([Back to top](#top))
+
 For example, hydrogen thrusters *only* consume hydrogen, they do not (and cannot) consume electricity.
 
 Here's the formula used by thrusters:
@@ -212,7 +262,9 @@ For electric thrusters, it will just be the Min/MaxPowerConsumption tags in MW.
 
 ---
 
+<a id="entity-components"></a>
 ## Inventory size? Railgun charge? EntityComponents.sbc!
+([Back to top](#top))
 
 EntityComponents.sbc is just a declaration of components, the EntityContainers.sbc is what links entities (blocks, characters, etc) to entity components.
 
@@ -246,7 +298,9 @@ The railgun component (MyObjectBuilder_EntityCapacitorComponentDefinition) alrea
 
 ---
 
+<a id="conveyor-support"></a>
 ## Conveyor network support
+([Back to top](#top))
 
 Only specific block types can connect to conveyor network, as of SE v201 those are:
 <details><summary>Click to see list</summary>
@@ -296,7 +350,9 @@ Thrust
 
 ---
 
-## Hidden tags for Medical Room
+<a id="undeclared-medicalroom"></a>
+## Undeclared tags for Medical Room
+([Back to top](#top))
 
 The self-explanatory ones along with their defaults:
 ```xml
@@ -345,7 +401,9 @@ TL;DR, the math is all weird and wrong in places, what I suggest is:
 
 ---
 
-## Hidden SBC tags for Respawn Ships
+<a id="undeclared-respawnships"></a>
+## Undeclared tags for Respawn Ships
+([Back to top](#top))
 
 I'm just gonna post all of them, with their types and default values:
 ```xml
@@ -378,9 +436,11 @@ I'm just gonna post all of them, with their types and default values:
 
 ---
 
-## Disabling mountpoints
+<a id="disabling-mountpoints"></a>
+## Disabling all mountpoints
+([Back to top](#top))
 
-You cannot disable mountpoints like keen does with an empty list, I've no idea why but they have a special check for it, if it's a modded one and empty tags, it will auto-generate it as if it's not declared at all.
+You cannot disable all mountpoints like keen does with an empty list, I've no idea why but they have a special check for it, if it's a modded one and empty tags, it will auto-generate it as if it's not declared at all.
 
 To work around this you can declare a disabled mountpoint:
 ```xml
