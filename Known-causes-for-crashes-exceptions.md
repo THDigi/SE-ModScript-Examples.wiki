@@ -29,7 +29,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [KeyNotFoundException / MyMeshes.CreateSections](#KeyNotFoundException-MyMeshes-CreateSections)
 * [NullReferenceException / MyMotorSuspension.CanPlaceRotor](#NRE-MyMotorSuspension-CanPlaceRotor)
 * [SaveFinished: failed to save the world / at System.Environment.GetStackTrace](#failed-to-save-world-Environment-GetStackTrace)
-
+* [NullReferenceException / MyAutopilotComponent.UpdateGyro](#NullReferenceException-MyAutopilotComponent-UpdateGyro)
 
 # The known crashes/exceptions:
 
@@ -242,3 +242,20 @@ Thread:   1 ->  SaveFinished: failed to save the world    at System.Environment.
 ```
 
 One cause is that the world name has a trailing space, check VRage log to see if it complains about being unable to write the screenshot.
+
+---
+<a id="NullReferenceException-MyAutopilotComponent-UpdateGyro"></a>
+## NullReferenceException / MyAutopilotComponent.UpdateGyro
+([Back to top](#top))
+
+```
+Thread:   1 ->  Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
+   at Sandbox.Game.EntityComponents.MyAutopilotComponent.UpdateGyro(Vector3D deltaPos, Vector3D perpDeltaPos, Boolean& rotating, Boolean& isLabile, Double& angleRadians, Boolean preciseRotation)
+   at Sandbox.Game.EntityComponents.MyAutopilotComponent.UpdateAutopilot()
+   at Sandbox.Game.Entities.MyRemoteControl.UpdateBeforeSimulationParallel()
+...
+```
+
+Since Automatons update the remote control blocks _require_ an entity component or enabling autopilot on them will crash the game.
+
+See EntityComponents.sbc for AutopilotComponent (and reminder that EntityContainers.sbc links components to blocks).
