@@ -15,7 +15,27 @@ If you're a player then first you need to identify if it's a mod causing the cra
 
 If you are a modder and the error is not in the list, you should ask in [Keen's Discord server](https://discord.com/invite/keenswh) at #modding-programming if you're using C#, or #modding-art-sbc if you're doing only SBC stuff.
 
-## The known crashes/exceptions:
+<a id="top"></a>
+## Quick navigation
+
+* [IndexOutOfRangeException / Base6Directions.GetDirection](#IndexOutOfRangeException-Base6Directions-GetDirection)
+* [KeyNotFoundException / MyResourceDistributorComponent.GetTypeIndex](#KeyNotFoundException-MyResourceDistributorComponent-GetTypeIndex)
+* [ArgumentNullException / MyBillboardRenderer.GatherInternal](#ArgumentNullException-MyBillboardRenderer-GatherInternal)
+* [NullReferenceException / PasteGridData.Callback](#NullReferenceException-PasteGridData-Callback)
+* [MOD_CRITICAL_ERROR / MyCubeBlockDefinition.Init](#MOD_CRITICAL_ERROR-MyCubeBlockDefinition-Init)
+* [MOD_CRITICAL_ERROR / LOADED ONLY n/6 PHASES](#MOD_CRITICAL_ERROR-LOADED-ONLY-N-PHASES)
+* [Exception during loading of type : MyEmoteSwitcher](#Exception-loading-type-MyEmoteSwitcher)
+* [IndexOutOfRangeException / MyHwBuffers.GetVertexBuffer](#IndexOutOfRangeException-MyHwBuffers-GetVertexBuffer)
+* [KeyNotFoundException / MyMeshes.CreateSections](#KeyNotFoundException-MyMeshes-CreateSections)
+* [NullReferenceException / MyMotorSuspension.CanPlaceRotor](#NRE-MyMotorSuspension-CanPlaceRotor)
+* [SaveFinished: failed to save the world / at System.Environment.GetStackTrace](#failed-to-save-world-Environment-GetStackTrace)
+
+
+# The known crashes/exceptions:
+
+<a id="IndexOutOfRangeException-Base6Directions-GetDirection"></a>
+## IndexOutOfRangeException / Base6Directions.GetDirection
+([Back to top](#top))
 
 ```
 Thread:   1 ->  Exception occurred: System.IndexOutOfRangeException: Index was outside the bounds of the array.
@@ -28,6 +48,9 @@ Thread:   1 ->  Exception occurred: System.IndexOutOfRangeException: Index was o
 Caused by having a conveyor dummy span over multiple directions.
 
 ---
+<a id="KeyNotFoundException-MyResourceDistributorComponent-GetTypeIndex"></a>
+## KeyNotFoundException / MyResourceDistributorComponent.GetTypeIndex
+([Back to top](#top))
 
 ```
 Thread:   1 ->  Exception occurred: System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.
@@ -47,6 +70,9 @@ Caused when all these are true:
 3. Said GasGenerator being placed on a grid that does not have any oxygen-related blocks (placing it in mid-air qualifies).
 
 ---
+<a id="ArgumentNullException-MyBillboardRenderer-GatherInternal"></a>
+## ArgumentNullException / MyBillboardRenderer.GatherInternal
+([Back to top](#top))
 
 ```
 Thread:  11 ->  Exception occured: System.ArgumentNullException: Value cannot be null.
@@ -60,6 +86,9 @@ Parameter name: key
 A transparent material definition's file doesn't actually exist.
 
 ---
+<a id="NullReferenceException-PasteGridData-Callback"></a>
+## NullReferenceException / PasteGridData.Callback
+([Back to top](#top))
 
 ```
 Thread:   1 ->  Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
@@ -74,6 +103,9 @@ One cause can be that there's an armor skin id that no longer exists, on the blo
 There may be lots of other causes as this code does lots of things and the error is one of the most common kinds of errors.
 
 ---
+<a id="MOD_CRITICAL_ERROR-MyCubeBlockDefinition-Init"></a>
+## MOD_CRITICAL_ERROR / MyCubeBlockDefinition.Init
+([Back to top](#top))
 
 ```
 MOD_CRITICAL_ERROR: <ModName>, in file: <FileNameButProbablyALie>
@@ -92,6 +124,9 @@ Most common one with this is that a block's component subtype does not exist.
 But this `MyCubeBlockDefinition.Init()` in general is from a block definition being initialized, it is also only for the shared tags that are on all blocks, like `<Components>`, `<Mountpoints>`, build stages, etc.
 
 ---
+<a id="MOD_CRITICAL_ERROR-LOADED-ONLY-N-PHASES"></a>
+## MOD_CRITICAL_ERROR / LOADED ONLY n/6 PHASES
+([Back to top](#top))
 
 ```
 MOD_CRITICAL_ERROR: <ModName>, in file: 
@@ -131,6 +166,9 @@ This is caued by too many things, lots unknown, here's some known ones:
 - many other unknowns...
 
 ---
+<a id="Exception-loading-type-MyEmoteSwitcher"></a>
+## Exception during loading of type : MyEmoteSwitcher
+([Back to top](#top))
 
 ```
 Exception during loading of type : MyEmoteSwitcher
@@ -143,6 +181,9 @@ System.NullReferenceException: Object reference not set to an instance of an obj
 Caused by emote icon missing, apparently it is quite strict about those.
 
 ---
+<a id="IndexOutOfRangeException-MyHwBuffers-GetVertexBuffer"></a>
+## IndexOutOfRangeException / MyHwBuffers.GetVertexBuffer
+([Back to top](#top))
 
 ```
 Thread:  22 ->  Exception occured: System.IndexOutOfRangeException: Index was outside the bounds of the array.
@@ -155,6 +196,9 @@ Thread:  22 ->  Exception occured: System.IndexOutOfRangeException: Index was ou
 One cause is model not UV mapped.
 
 ---
+<a id="KeyNotFoundException-MyMeshes-CreateSections"></a>
+## KeyNotFoundException / MyMeshes.CreateSections
+([Back to top](#top))
 
 ```
 Thread:  10 ->  Exception occured: System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.
@@ -167,6 +211,9 @@ Thread:  10 ->  Exception occured: System.Collections.Generic.KeyNotFoundExcepti
 One cause is a model has UV maps but it's improperly unwrapped (zero size UV?)
 
 ---
+<a id="NRE-MyMotorSuspension-CanPlaceRotor"></a>
+## NullReferenceException / MyMotorSuspension.CanPlaceRotor
+([Back to top](#top))
 
 ```
 Thread:   1 ->  Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
@@ -181,6 +228,9 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 Likely caused by the wheel model not having a collider.
 
 ---
+<a id="failed-to-save-world-Environment-GetStackTrace"></a>
+## SaveFinished: failed to save the world / at System.Environment.GetStackTrace
+([Back to top](#top))
 
 ```
 Thread:   1 ->  SaveFinished: failed to save the world    at System.Environment.GetStackTrace(Exception e, Boolean needFileInfo)
