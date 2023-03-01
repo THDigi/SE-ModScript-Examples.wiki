@@ -30,6 +30,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [NullReferenceException / MyMotorSuspension.CanPlaceRotor](#NRE-MyMotorSuspension-CanPlaceRotor)
 * [SaveFinished: failed to save the world / at System.Environment.GetStackTrace](#failed-to-save-world-Environment-GetStackTrace)
 * [NullReferenceException / MyAutopilotComponent.UpdateGyro](#NullReferenceException-MyAutopilotComponent-UpdateGyro)
+* [Value cannot be null / MyObjectFactory.GetProducedType](#ValueCannotBeNull-MyObjectFactory-GetProducedType)
 
 # The known crashes/exceptions:
 
@@ -259,3 +260,21 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 Since Automatons update the remote control blocks _require_ an entity component or enabling autopilot on them will crash the game.
 
 See EntityComponents.sbc for AutopilotComponent (and reminder that EntityContainers.sbc links components to blocks).
+
+---
+<a id="ValueCannotBeNull-MyObjectFactory-GetProducedType"></a>
+## Value cannot be null / MyObjectFactory.GetProducedType
+([Back to top](#top))
+
+```
+Value cannot be null.
+Parameter name: key
+mscorlib
+   at System.ThrowHelper.ThrowArgumentNullException(ExceptionArgument argument)
+   at System.Collections.Generic.Dictionary`2.FindEntry(TKey key)
+   at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+   at VRage.ObjectBuilders.MyObjectFactory`2.GetProducedType(MyObjectBuilderType objectBuilderType)
+```
+
+This one can happen on any definition and it means its `TypeId` does not exist.  
+Mods cannot invent TypeId, only SubTypeId.
