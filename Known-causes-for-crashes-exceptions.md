@@ -31,6 +31,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [SaveFinished: failed to save the world / at System.Environment.GetStackTrace](#failed-to-save-world-Environment-GetStackTrace)
 * [NullReferenceException / MyAutopilotComponent.UpdateGyro](#NullReferenceException-MyAutopilotComponent-UpdateGyro)
 * [Value cannot be null / MyObjectFactory.GetProducedType](#ValueCannotBeNull-MyObjectFactory-GetProducedType)
+* [NullReferenceException / MySession.GatherVicinityInformation](#NullReferenceException-MySession-GatherVicinityInformation)
 
 # The known crashes/exceptions:
 
@@ -257,7 +258,7 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 ...
 ```
 
-Since Automatons update the remote control blocks _require_ an entity component or enabling autopilot on them will crash the game.
+In Automatons Beta update (might not still be an issue later) the remote control blocks _require_ an entity component or enabling autopilot on them will crash the game.
 
 See EntityComponents.sbc for AutopilotComponent (and reminder that EntityContainers.sbc links components to blocks).
 
@@ -278,3 +279,22 @@ mscorlib
 
 This one can happen on any definition and it means its `TypeId` does not exist.  
 Mods cannot invent TypeId, only SubTypeId.
+
+---
+<a id="NullReferenceException-MySession-GatherVicinityInformation"></a>
+## NullReferenceException / MySession.GatherVicinityInformation
+([Back to top](#top))
+
+```
+Thread:   1 ->     Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
+   at Sandbox.Game.World.MySession.<>c__DisplayClass613_1.<GatherVicinityInformation>b__0()
+   at System.DelegateExtensions.InvokeIfNotNull(Action handler)
+   at Sandbox.Game.World.MySession.GatherVicinityInformation(BoundingSphereD bs, HashSet`1 voxelMaterials, HashSet`1 models, HashSet`1 armorModels, Action completion)
+   at Sandbox.Game.World.MySession.GatherVicinityInformation(MyObjectBuilder_Checkpoint checkpoint)
+   at Sandbox.Game.World.MySession.Save(MySessionSnapshot& snapshot, String customSaveName)
+...
+```
+
+One known cause is using a modded character in another world causing its subtype to be saved to *ActiveInventory.sbl* where it attempts to use it in all worlds, and causes this error when the modded character no longer exists.
+
+Workaround is to open ActiveInventory.sbl (it's XML, and it's in the `%appdata%/SpaceEngineers/Saves` folder), then change `<Model>` to be `Default_Astronaut` or `Default_Astronaut_Female`.
