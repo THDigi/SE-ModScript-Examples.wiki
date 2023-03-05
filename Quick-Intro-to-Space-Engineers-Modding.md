@@ -1,11 +1,25 @@
+<a id="top"></a>
+* [Creating a local mod](#create-local-mod)
+* [SBC (definition files)](#sbc)
+* [Assets (models, audio, textures, etc)](#assets)
+* [Scripts/Programming (.cs files)](#programming)
+* [Visual Scripting Tool (VST, for scenarios)](#vst)
+* [Plugins (.dll files)](#plugins)
+
+
+<a id="create-local-mod"></a>
 # Creating a local mod
+([Back to top](#top))
+
 Simply create this path: **%appdata%/SpaceEngineers/Mods/\<YourModName\>/Data** (*%appdata%* is a valid path you can enter in folder explorer's address that leads you to your local user's *AppData/Roaming*).
 
 Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop (but don't do that until you've actually tested it locally first).
 
 
-
+<a id="sbc"></a>
 # SBC (definition files)
+([Back to top](#top))
+
 These are text files in XML format that declare stuff like blocks, weapons, ammo, items, etc.
 
 **Recommended editor**: Notepad++ with "XML Tools" addon, but default notepad works too.
@@ -33,7 +47,10 @@ For more detailed guides you can look at guides on Steam hub for this game or SE
 
 
 
+<a id="assets"></a>
 # Asset design (models, audio, textures, etc)
+([Back to top](#top))
+
 Game has a SDK available on Steam/Tools which contain the original .fbx files for models, as well as some commandline and GUI tools to convert from a format to another for textures, audio, fonts as well as their custom tool platform, VRageEditor, which can be started with the .bat files in its folder.
 
 The game requires SBC definitions to point to assets. Adding a model/sound/texture to a relative folder won't do anything.
@@ -50,7 +67,10 @@ For general help with assets, SBC or SEUT, ask in the *#modding-art-sbc* channel
 
 
 
+<a id="programming"></a>
 # Scripts/Programming (.cs files)
+([Back to top](#top))
+
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
 This does not cover Programmable Block as that is not modding. Mod scripts have control over the entire game world while PB is just an ingame computer, as well as significant difference in how they're "installed".  
@@ -75,7 +95,10 @@ For help finding your way around the API and other questions, ask in *#modding-p
 
 
 
-# Visual Scripting Tool (VST)
+<a id="vst"></a>
+# Visual Scripting Tool (VST, for scenarios)
+([Back to top](#top))
+
 VST is primarily for scenarios.
 Most of its things are available to modAPI (C#) so I've personally not dealt with VST much.
 
@@ -87,10 +110,13 @@ And for questions/help ask in the *#visual-scripting* channel on the [Keen's dis
 
 
 
-# Plugins (.dll)
-These are basically C# programs attached to the game on launch, they don't obey any whitelist and therefore can do anything a normal program can do, the awesome and malicious things.
+<a id="plugins"></a>
+# Plugins (.dll files)
+([Back to top](#top))
 
-Plugins cannot be easily distributed, the player/server must either install them manually or use a manager plugin which also must be installed manually to begin with (dedicated server has a plugin manager built-in the GUI).
+These are basically C# programs attached to the game on launch, they don't obey any whitelist and therefore can do anything a normal program can do, both the awesome and the malicious things, so be weary what you run.
+
+Major difference of plugins to mods, aside from having no limits, is that they have to be manually installed (via `-plugin` launch parameter) and can't be distributed using steam workshop or mod.io and such. There is however [Plugin Loader](https://github.com/sepluginloader/PluginLoader) plugin which aims to help with distribution and a bit of safety.
 
 To make a plugin, the [VS setup is the same like for mods](Visual-Studio-Setup), then the primary entry point is to make a class and make it implement IPlugin, and then add the methods it asks for.
 
