@@ -296,6 +296,14 @@ And here's all the tags supported by MyObjectBuilder_InventoryComponentDefinitio
 
 The railgun component (MyObjectBuilder_EntityCapacitorComponentDefinition) already shows both its tags in vanilla sbc.
 
+Speaking of railguns, here's some handy formulas to calculate one of Capacity/RechargeDraw/Time by inputting the other 2:
+```
+Time = (Capacity * 60 * 60) / (RechargeDraw * 0.8)
+Capacity = (RechargeDraw * 0.8) * (Time / 60 / 60)
+RechargeDraw = ((Capacity * 60 * 60) / Time) * (1 / 0.8)
+```
+The 0.8 being the charge loss which is hardcoded.
+
 ---
 
 <a id="conveyor-support"></a>
