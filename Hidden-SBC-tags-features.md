@@ -22,6 +22,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Undeclared tags for Medical Room](#undeclared-medicalroom)
 - [Undeclared tags for Respawn Ships](#undeclared-respawnships)
 - [Disabling all mountpoints](#disabling-mountpoints)
+- [`<TieredUpdateTimes>` explained](#TieredUpdateTimes-explained)
 
 ---
 
@@ -458,3 +459,29 @@ To work around this you can declare a disabled mountpoint:
 ```
 
 Which brings us to another tip, disabling mountpoints like above with `Enabled="False"` allows you to use that mountpoint as a purely airtight-contributing surface, so you can make an entire side that is airtight without it being mountable too.
+
+---
+
+<a id="TieredUpdateTimes-explained"></a>
+## `<TieredUpdateTimes>` explained
+([Back to top](#top))
+
+You might've seen these tags on some blocks:
+```xml
+<TieredUpdateTimes>
+    <unsignedInt>60</unsignedInt>
+    <unsignedInt>120</unsignedInt>
+    <unsignedInt>240</unsignedInt>
+</TieredUpdateTimes>
+```
+
+In short, you should not change them, leave the same ones that vanilla uses for the same block type you're using.
+
+What it affects is how frequent the block updates server-side depending on player-nearby-ness (in case server is also player) and if grid is streamed to any MP client.
+
+Some blocks only support 2 tiers, others 3 (like in the above snippet), and they go like this:
+1. Normal - local player is nearby or grid streamed to at least one player.
+2. Tier1 - local player not nearby and grid is not streamed to anyone.
+3. Tier2 - same as Tier1 but 10 minutes passed since that turned to Tier1.
+
+These are the respective 1st, 2nd and 3rd values of TieredUpdateTimes.
