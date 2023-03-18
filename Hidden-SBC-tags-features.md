@@ -475,13 +475,26 @@ You might've seen these tags on some blocks:
 </TieredUpdateTimes>
 ```
 
-In short, you should not change them, leave the same ones that vanilla uses for the same block type you're using.
+What it affects is how frequent the block updates server-side depending on player-nearby-ness (in case server is also player) and if grid is streamed to any MP client. This of course impacts performance so if you're uncertain then don't change them.
 
-What it affects is how frequent the block updates server-side depending on player-nearby-ness (in case server is also player) and if grid is streamed to any MP client.
+You also don't need to declare them, they have defaults per block type.
 
-Some blocks only support 2 tiers, others 3 (like in the above snippet), and they go like this:
+The `<unsignedInt>` tags in order are the tiers:
 1. Normal - local player is nearby or grid streamed to at least one player.
 2. Tier1 - local player not nearby and grid is not streamed to anyone.
 3. Tier2 - same as Tier1 but 10 minutes passed since that turned to Tier1.
 
-These are the respective 1st, 2nd and 3rd values of TieredUpdateTimes.
+Some block types will also care if any other grid is within 3km of its own grid, a few cases I found (SE v201):
+* Turrets: if a grid is nearby they use Normal instead
+* Thrusts: if they're on Tier2 and a grid is nearby, they'll use Tier1 instead
+* Connector: if a grid is nearby they use Normal instead
+
+The values are ticks between updates (game runs at 60 ticks per game second), and 0 can be used to completely pause the block's update, only if it supports this system of course.
+
+So for the above snippet, the refinery updates once per second if any player is within sync distance.
+
+In SE v201 the following block types use this system:  
+* 3 values: Reactor, Thrust, Refinery, Assembler, SurvivalKit, GasGenerator, Connector  
+* 2 values: All Turrets  
+* 1 value: Searchlight  
+</details>
