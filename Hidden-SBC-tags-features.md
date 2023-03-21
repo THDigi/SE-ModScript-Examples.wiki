@@ -23,6 +23,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Undeclared tags for Respawn Ships](#undeclared-respawnships)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [`<TieredUpdateTimes>` explained](#TieredUpdateTimes-explained)
+- [Different mountpoints on build stages](#buildstage-mountpoints)
 
 ---
 
@@ -498,3 +499,85 @@ In SE v201 the following block types use this system:
 * 2 values: All Turrets  
 * 1 value: Searchlight  
 </details>
+
+---
+
+<a id="buildstage-mountpoints"></a>
+## Different mountpoints on build stages
+([Back to top](#top))
+
+This feature is from Medieval Engineers where they prevent the top part of a block from being mountable until the block is more constructed or even fully built.
+
+It _seems_ to work in SE but as with all features not directly used by Keen in SE, they tend to be buggy(er) or could break in the future.
+
+To use it you have to first open up the Model tag from `<BuildProgressModels>`, as in all definitions it's self-closing.
+
+That is done by changing `/>` to `>` and then add a regular closing tag:
+```xml
+<Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\Armor\SquarePlateConstruction_1.mwm" />
+```
+to
+```xml
+<Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\Armor\SquarePlateConstruction_1.mwm">
+</Model>
+```
+Very important to change the `/>` to `>` !
+
+Then inside that model tag you can add `<MountPointOverrides>` which has the same exact layout as `<MountPoints>`.
+
+However **it works quite differently**:
+* it starts off with a clone of the regular mountpoints.
+* declaring a `Side` in `<MountPointOverrides>` will first remove all mountpoints for that side then it adds yours.
+* any following build progresss models that have `<MountPointOverrides>` will inherit the previous one's changes.
+
+
+Here's what I played around with, I added comments of what the result is:
+```xml
+<!-- for reference, the regular mountpoints -->
+<MountPoints>
+    <MountPoint Side="Back" StartX="0" StartY="0" EndX="2" EndY="4" />
+    <MountPoint Side="Bottom" StartX="0" StartY="1" EndX="2" EndY="2" Default="true" />
+    <MountPoint Side="Top" StartX="0" StartY="0" EndX="2" EndY="1" />
+    <MountPoint Side="Left" StartX="1" StartY="0" EndX="2" EndY="4" />
+    <MountPoint Side="Right" StartX="0" StartY="0" EndX="1" EndY="4" />
+</MountPoints>
+
+<BuildProgressModels>
+    <Model BuildPercentUpperBound="0.16" File="Models\Cubes\Large\RefineryConstruction_1.mwm">
+        <MountPointOverrides>
+            <MountPoint Side="Back" Enabled="false" />
+            <MountPoint Side="Top" Enabled="false" />
+            <MountPoint Side="Left" Enabled="false" />
+            <MountPoint Side="Right" Enabled="false" />
+            <!-- results in only bottom side remaining -->
+        </MountPointOverrides>
+    </Model>
+    
+    <Model BuildPercentUpperBound="0.33" File="Models\Cubes\Large\RefineryConstruction_2.mwm">
+        <MountPointOverrides>
+            <!-- results in identical mountpoints as previous build stage -->
+        </MountPointOverrides>
+    </Model>
+    
+    <Model BuildPercentUpperBound="0.50" File="Models\Cubes\Large\RefineryConstruction_3.mwm">
+        <MountPointOverrides>
+            <MountPoint Side="Back" StartX="0" StartY="0" EndX="2" EndY="4" />
+            <!-- results in bottom + back side -->
+        </MountPointOverrides>
+    </Model>
+    
+    <Model BuildPercentUpperBound="0.83" File="Models\Cubes\Large\RefineryConstruction_4.mwm">
+        <MountPointOverrides>
+            <!-- results in identical mountpoints as previous build stage -->
+        </MountPointOverrides>
+    </Model>
+    
+    <!-- this one has no override so it just uses the regular full mountpoints -->
+    
+    <Model BuildPercentUpperBound="1.00" File="Models\Cubes\Large\RefineryConstruction_5.mwm" />
+</BuildProgressModels>
+```
+
+And here's the mountpoints in visual form, using my BuildInfo mod to show construction stages (<kbd>alt</kbd> <kbd>R</kbd>) and mountpoint overlays (<kbd>ctrl</kbd> <kbd>+</kbd>): 
+
+![](https://i.imgur.com/pMMvFAE.png)
