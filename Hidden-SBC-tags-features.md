@@ -485,8 +485,8 @@ The `<unsignedInt>` tags in order are the tiers:
 2. Tier1 - local player not nearby and grid is not streamed to anyone.
 3. Tier2 - same as Tier1 but 10 minutes passed since that turned to Tier1.
 
-Some block types will also care if any other grid is within 3km of its own grid, a few cases I found (SE v201):
-* Turrets: if a grid is nearby they use Normal instead
+Some block types will also care if any other grid is within 3km of its own grid, a few cases I found (SE v202):
+* Regular turrets: if a grid is nearby they use Normal instead
 * Thrusts: if they're on Tier2 and a grid is nearby, they'll use Tier1 instead
 * Connector: if a grid is nearby they use Normal instead
 
@@ -494,9 +494,9 @@ The values are ticks between updates (game runs at 60 ticks per game second), an
 
 So for the above snippet, the refinery updates once per second if any player is within sync distance.
 
-In SE v201 the following block types use this system:  
-* 3 values: Reactor, Thrust, Refinery, Assembler, SurvivalKit, GasGenerator, Connector  
-* 2 values: All Turrets  
+In SE v202 the following block types use this system:  
+* 3 values: TurretControlBlock, Reactor, Thrust, Refinery, Assembler, SurvivalKit, GasGenerator, Connector  
+* 2 values: All regular turrets  
 * 1 value: Searchlight  
 </details>
 
