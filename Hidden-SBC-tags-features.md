@@ -501,7 +501,7 @@ Here's a practical example from game's usage of it:
 ## Disabling all mountpoints
 ([Back to top](#top))
 
-You cannot disable all mountpoints like keen does with an empty list, I've no idea why but they have a special check for it, if it's a modded one and empty tags, it will auto-generate it as if it's not declared at all.
+You cannot disable all mountpoints like keen does with an empty MountPoints list, I've no idea why but they have a special check for it, if it's a modded one and empty tags, it will auto-generate it as if it's not declared at all.
 
 To work around this you can declare a disabled mountpoint:
 ```xml
@@ -509,8 +509,6 @@ To work around this you can declare a disabled mountpoint:
   <MountPoint Side="Back" StartX="0" StartY="0" EndX="0" EndY="0" Enabled="false" />
 </MountPoints>
 ```
-
-Which brings us to another tip, disabling mountpoints like above with `Enabled="False"` allows you to use that mountpoint as a purely airtight-contributing surface, so you can make an entire side that is airtight without it being mountable too.
 
 ---
 
