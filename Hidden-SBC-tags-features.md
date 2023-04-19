@@ -21,9 +21,10 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Conveyor network support](#conveyor-support)
 - [Undeclared tags for Medical Room](#undeclared-medicalroom)
 - [Undeclared tags for Respawn Ships](#undeclared-respawnships)
+- [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
-- [`<TieredUpdateTimes>` explained](#TieredUpdateTimes-explained)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
+- [`<TieredUpdateTimes>` explained](#TieredUpdateTimes-explained)
 
 ---
 
@@ -446,6 +447,56 @@ I'm just gonna post all of them, with their types and default values:
 
 ---
 
+<a id="mountpoints"></a>
+## Mountpoint features
+([Back to top](#top))
+
+There's a few mountpoint things that aren't immediately obvious, here's all the available attributes one has and their defaults:
+```xml
+<MountPoint Side="Right" StartX="0" StartY="0" EndX="0" EndY="0" Default="false" Enabled="true" PressurizedWhenOpen="true" PropertiesMask="0" ExclusionMask="0" />
+```
+
+The required ones are `Side`, `Start*` and `End*` which define which side of the block it's on and in cell-units how far it spans, for a 1x1x1 block the values are from 0 to 1, for a 2x2x2 block they're from 0 to 2, and so on.
+
+Now onto optional ones:
+
+`Default` specifies this mountpoint's side as the aim-with side for auto-rotate feature when building.
+
+`Enabled` if the mountpoint is used for mounting. Setting this to `false` allows you to specify airtight faces without them being also mountable.
+
+Reminder that block definition's `<IsAirTight>` must not be declared for mountpoints to be used for airtightness.
+
+`PressurizedWhenOpen` only works for openable door blocks, when set to `false` will make the cell-faces covered by this mountpoint into airtight when the door is closed. `true` (or not defined) makes it a regular ole mountpoint.
+
+This exists because Door (and AdvancedDoor too) TypeId have airtight-toggled sides for any side that has zero mountpoints, which was a problem when Keen added the Frostbite gate.
+
+Other doors have hardcoded airtight-toggled sides: AirtightHangarDoor: front and back, AirtightSlideDoor: front.
+
+<br>
+
+`PropertiesMask` = what this mountpoint *is*  
+`ExclusionMask` = what properties to not allow to mount to this mountpoint  
+Both default to 0 which means no properties and no exclusion.  
+
+The values for either mask tags can be one or all of these (by adding the numbers):
+- 1 = Extruding (classic door's side bits go outside of its boundingbox and use this, same for interior lights)
+- 2 = Thin/small (catwalks, lights, etc)
+- 4, 8, 16, 32, 64, 128 = Not used by Keen (up to SE v202).
+
+The way these work is when a block is checked if its mounts overlap another's, they're also checking BlockA's PropertiesMask vs BlockB's ExclusionMask and BlockA's ExclusionMask vs BlockB's PropertiesMask, if either of these checks match then it does not allow the block to mount.  
+Also if BlockA's `<Id>` is the same as BlockB's `<Id>` then these masks are ignored.  
+([source](https://github.com/KeenSoftwareHouse/SpaceEngineers/blob/master/Sources/Sandbox.Game/Definitions/MyCubeBlockDefinition.cs#L196-L216))
+
+Here's a practical example from game's usage of it:  
+- Interior light has its only mountpoint as `ExclusionMask="3"` (1+2) which means it can't be placed on extruding nor thin mountpoints.  
+- It also has `PropertiesMask="3"` (1+2) which means itself is both thin and extruding.  
+- Then classic door has `PropertiesMask="1"` on the sides because they poke outside the block quite significantly.  
+- This means you cannot place interior light on the sides of classic door because 1, because interior lights exclude 1+2 and classic door has 1.  
+- But classic door's side can mount to another classic door's side because they're the same block `<Id>` which ignores these masks.  
+
+
+---
+
 <a id="disabling-mountpoints"></a>
 ## Disabling all mountpoints
 ([Back to top](#top))
@@ -460,45 +511,6 @@ To work around this you can declare a disabled mountpoint:
 ```
 
 Which brings us to another tip, disabling mountpoints like above with `Enabled="False"` allows you to use that mountpoint as a purely airtight-contributing surface, so you can make an entire side that is airtight without it being mountable too.
-
----
-
-<a id="TieredUpdateTimes-explained"></a>
-## `<TieredUpdateTimes>` explained
-([Back to top](#top))
-
-You might've seen these tags on some blocks:
-```xml
-<TieredUpdateTimes>
-    <unsignedInt>60</unsignedInt>
-    <unsignedInt>120</unsignedInt>
-    <unsignedInt>240</unsignedInt>
-</TieredUpdateTimes>
-```
-
-What it affects is how frequent the block updates server-side depending on player-nearby-ness (in case server is also player) and if grid is streamed to any MP client. This of course impacts performance so if you're uncertain then don't change them.
-
-You also don't need to declare them, they have defaults per block type.
-
-The `<unsignedInt>` tags in order are the tiers:
-1. Normal - local player is nearby or grid streamed to at least one player.
-2. Tier1 - local player not nearby and grid is not streamed to anyone.
-3. Tier2 - same as Tier1 but 10 minutes passed since that turned to Tier1.
-
-Some block types will also care if any other grid is within 3km of its own grid, a few cases I found (SE v202):
-* Regular turrets: if a grid is nearby they use Normal instead
-* Thrusts: if they're on Tier2 and a grid is nearby, they'll use Tier1 instead
-* Connector: if a grid is nearby they use Normal instead
-
-The values are ticks between updates (game runs at 60 ticks per game second), and 0 can be used to completely pause the block's update, only if it supports this system of course.
-
-So for the above snippet, the refinery updates once per second if any player is within sync distance.
-
-In SE v202 the following block types use this system:  
-* 3 values: TurretControlBlock, Reactor, Thrust, Refinery, Assembler, SurvivalKit, GasGenerator, Connector  
-* 2 values: All regular turrets  
-* 1 value: Searchlight  
-</details>
 
 ---
 
@@ -581,3 +593,42 @@ Here's what I played around with, I added comments of what the result is:
 And here's the mountpoints in visual form, using my BuildInfo mod to show construction stages (<kbd>alt</kbd> <kbd>R</kbd>) and mountpoint overlays (<kbd>ctrl</kbd> <kbd>+</kbd>): 
 
 ![](https://i.imgur.com/pMMvFAE.png)
+
+---
+
+<a id="TieredUpdateTimes-explained"></a>
+## `<TieredUpdateTimes>` explained
+([Back to top](#top))
+
+You might've seen these tags on some blocks:
+```xml
+<TieredUpdateTimes>
+    <unsignedInt>60</unsignedInt>
+    <unsignedInt>120</unsignedInt>
+    <unsignedInt>240</unsignedInt>
+</TieredUpdateTimes>
+```
+
+What it affects is how frequent the block updates server-side depending on player-nearby-ness (in case server is also player) and if grid is streamed to any MP client. This of course impacts performance so if you're uncertain then don't change them.
+
+You also don't need to declare them, they have defaults per block type.
+
+The `<unsignedInt>` tags in order are the tiers:
+1. Normal - local player is nearby or grid streamed to at least one player.
+2. Tier1 - local player not nearby and grid is not streamed to anyone.
+3. Tier2 - same as Tier1 but 10 minutes passed since that turned to Tier1.
+
+Some block types will also care if any other grid is within 3km of its own grid, a few cases I found (SE v202):
+* Regular turrets: if a grid is nearby they use Normal instead
+* Thrusts: if they're on Tier2 and a grid is nearby, they'll use Tier1 instead
+* Connector: if a grid is nearby they use Normal instead
+
+The values are ticks between updates (game runs at 60 ticks per game second), and 0 can be used to completely pause the block's update, only if it supports this system of course.
+
+So for the above snippet, the refinery updates once per second if any player is within sync distance.
+
+In SE v202 the following block types use this system:  
+* 3 values: TurretControlBlock, Reactor, Thrust, Refinery, Assembler, SurvivalKit, GasGenerator, Connector  
+* 2 values: All regular turrets  
+* 1 value: Searchlight  
+</details>
