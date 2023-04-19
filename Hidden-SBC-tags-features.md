@@ -9,7 +9,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Referencing assets from other mods](#referencing-assets-from-mods)
 - [Multiple Icons (stacked)](#multiple-icons)
 - [Remove definition](#remove-definition)
-- [Random model for droppable item](#random-model-for-item)
+- [Random model for droppable item / change ore model](#random-model-for-item)
 - [Undeclared tags for Radio Antenna](#undeclared-radioantenna)
 - [Undeclared tags on Decoy](#undeclared-decoy)
 - [Undeclared tags on ship welder & grinder](#undeclared-welder-grinder)
@@ -101,7 +101,6 @@ NOTE: do not strip the definition of other tags, they still have to be validly p
 ([Back to top](#top))
 
 Only works for items.  
-The game itself uses it for ores too (in combination with DebrisModels.sbc), although declaring these manually should override their behavior.  
 
 Usage example:
 ```xml
@@ -113,6 +112,12 @@ Usage example:
 ```
 
 If this list is declared, `<Model>` tag gets ignored.
+
+### Changing ore models
+Using this `<Models>` tag on Ore TypeId will replace their dynamic model feature (which uses DebrisModels.sbc, only `<Type>Voxel</Type>` ones).
+
+Also the game will shader crash with a normal model, remove all textures from your material or see RockDebris .fbx and .xml from SDK.  
+The game will assign the textures from the voxel material to these models.
 
 ---
 
