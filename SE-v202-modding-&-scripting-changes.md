@@ -30,6 +30,7 @@ I compared the decompiled Space Engineers' game code for v202.066 against v201.0
     - these are for the new rotating subpart support, which grabs the very first subpart it finds no matter the name.
 
  - Missile ammo definition got \<MissileRicochetAngle\> (float, -1, degrees), \<MissileRicochetDamage\> (float, 0), \<MissileRicochetProbability\> (float, 0)
+   - [Ricochet guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2963715247).
 
  - EntityComponents got a \<RemoveExistingComponentOnNewInsert\> (bool, true), where setting it false allows this component to be used multiple times on the same entity.
 
