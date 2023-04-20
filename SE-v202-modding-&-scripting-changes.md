@@ -36,11 +36,15 @@ I compared the decompiled Space Engineers' game code for v202.066 against v201.0
 
 
 ## PB API (affects ModAPI too):
- - Detailed info got color support (bottom right in terminal): surround with `[` and `]` for yellow, `[color=#AARRGGBB]` for custom colors, `[/color]` closing tag.
+ - Detailed info got color support (bottom right in terminal):
+   - `[color=#AARRGGBB]` for custom colors (in hex format), `[/color]` closing tag.
+   - surround with `[` and `]` for yellow.
+   - to print [ or ] without coloring, use `[[` or `]]`.
+
  - New objects:
    - `IMyEventControllerBlock`
    - `IMyOffensiveCombatBlock`
-   - `IMyDefensiveCombatBlock` (notably has `GetBroadcasters()`)
+   - `IMyDefensiveCombatBlock`
    - `IMyBasicMissionBlock`
    - `IMyFlightMovementBlock`
    - `IMyPathRecorderBlock`
