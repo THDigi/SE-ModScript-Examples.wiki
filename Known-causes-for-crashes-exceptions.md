@@ -8,7 +8,7 @@ Whenever the game crashes it will log an exception in this format in the SE log:
    etc.
 ```
 
-This is often hard to descypher especially if you are not familiar with the game's insides, but regardless these errors are an important part to figuring out why it crashed.
+This is often hard to decipher especially if you are not familiar with the game's insides, but regardless these errors are an important part to figuring out why it crashed.
 
 Below I will list some vague crashes that have known causes which is primarily important to modders.   
 If you're a player then first you need to identify if it's a mod causing the crash and then either report the crash (with the SE log or the exception text) to the mod author, or to [Keen's support site](https://support.keenswh.com/) if it's not a mod causing it.
@@ -161,7 +161,7 @@ MOD PARTIALLY SKIPPED, LOADED ONLY 6/6 PHASES, Following Error occured:
 Object reference not set to an instance of an object.
 ```
 
-This is caued by too many things, lots unknown, here's some known ones:
+This is caused by too many things, lots unknown, here's some known ones:
 - mod does not contain a Data folder (this also applies to mod.io zips, the Data folder needs to be at the root of the zip, no intermediate folder inside).
 - local mod no longer exists (renamed its folder).
 - download corruption ([Fix to download corruption](https://gist.github.com/THDigi/6314052c53c7bb411eea24ab59522098)).
