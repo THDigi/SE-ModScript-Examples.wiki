@@ -9,6 +9,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Referencing assets from other mods](#referencing-assets-from-mods)
 - [Multiple Icons (stacked)](#multiple-icons)
 - [Remove definition](#remove-definition)
+- [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
 - [Undeclared tags for Radio Antenna](#undeclared-radioantenna)
 - [Undeclared tags on Decoy](#undeclared-decoy)
@@ -78,7 +79,8 @@ To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, e
 ([Back to top](#top))
 
 Mind that this might not always work or it can cause crashes because other things refer to the definition you've removed.
-It can work in some cases, like respawn ships.
+It can work in some cases, like respawn ships.  
+For blocks it depends where else it's referenced, like it might crash if they were referenced in radial menu, which is most vanilla blocks. See below in [Make a block unbuildable](#make-block-unbuildable) for hiding blocks efficiently instead.
 
 Using it is simply adding `Enabled="false"` inside the opening tag of the definition.
 
@@ -93,6 +95,41 @@ Here's an example:
 ```
 
 NOTE: do not strip the definition of other tags, they still have to be validly processed and loaded before they're getting removed =) I know, it's weird.
+
+---
+
+<a id="make-block-unbuildable"></a>
+## Make a block unbuildable
+([Back to top](#top))
+
+Blocks can be hidden from build menu by simply `<Public>false</Public>` in its definition.
+
+Existing blocks in world can only be removed manually or by completely removing the block from existance as shown above in [Remove Definition](#remove-definition), but that can have problems with blocks depending on its references, try it though.
+
+However, that does not fully prevent players from building it using projectors or if they have it in toolbar already (which they can also add to by using block picker mods).
+
+To prevent those cases too you need to give it an unobtainable component as the first one and make it deconstruct to scrap (in block's definition).
+
+For unobtainable component just make one up (see Components.sbc) and you also have to create a blueprint for it (Blueprints.sbc) otherwise it crashes, you don't need to add the blueprint to any blueprint class however, meaning it remains uncraftable (See zonechip component in both those files for reference).
+
+For the deconstruction, from battery block definition as an example:
+```xml
+            <Components>
+                <Component Subtype="SteelPlate" Count="20" />
+                <Component Subtype="Construction" Count="10" />
+                <Component Subtype="PowerCell" Count="80">   <!-- mind the ending with > not /> -->
+                    <DeconstructId>
+                        <TypeId>Ore</TypeId>
+                        <SubtypeId>Scrap</SubtypeId>
+                    </DeconstructId>
+                </Component>
+                <Component Subtype="Computer" Count="25" />
+                <Component Subtype="Construction" Count="20" />
+                <Component Subtype="SteelPlate" Count="60" />
+            </Components>
+```
+The tag ending with `/>` means it self-closes, so a `<Tag />` == `<Tag></Tag>`, but in this case `<DeconstructId>` has to go *inside* the `<Component>` tag therefore it should not self-close, like shown above.
+
 
 ---
 
