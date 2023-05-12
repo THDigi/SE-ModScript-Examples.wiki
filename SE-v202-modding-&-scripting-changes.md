@@ -4,6 +4,7 @@ I compared the decompiled Space Engineers' game code for v202.066 against v201.0
 ## For server admins (affects ModAPI too):
  - **v202.112 additions:**
    - Dedicated server config (IMyDedicatedConfig) had `string WorldPlatform` replaced with `bool CrossPlatform`. 
+
  - World settings got (`MyAPIGateway.Session.SessionSettings`):
    - `EnableSpaceSuitRespawn`=true (Enables player to respawn in space suit)
    - `MatchRestartWhenEmptyTime`=0 (Server will restart after specified time [minutes], when it's empty after match started. Works only in PvP scenarios. When 0 feature is disabled.)
@@ -36,6 +37,7 @@ I compared the decompiled Space Engineers' game code for v202.066 against v201.0
     - these are for the new rotating subpart support, which grabs the very first subpart it finds no matter the name.
 
  - Missile ammo definition got \<MissileRicochetAngle\> (float, -1, degrees), \<MissileRicochetDamage\> (float, 0), \<MissileRicochetProbability\> (float, 0)
+   - [Ricochet guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2963715247).
 
  - EntityComponents got a \<RemoveExistingComponentOnNewInsert\> (bool, true), where setting it false allows this component to be used multiple times on the same entity.
 
@@ -45,6 +47,7 @@ I compared the decompiled Space Engineers' game code for v202.066 against v201.0
    - `[color=#AARRGGBB]` for custom colors (in hex format), `[/color]` closing tag.
    - surround with `[` and `]` for yellow.
    - to print [ or ] without coloring, use `[[` or `]]`.
+
  - New objects:
    - `IMyEventControllerBlock`
    - `IMyOffensiveCombatBlock`
