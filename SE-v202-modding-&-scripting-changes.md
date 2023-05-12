@@ -78,7 +78,9 @@ I compared the decompiled Space Engineers' game code for v202.066 against v201.0
 ## ModAPI:
  - **v202.112 additions:**
    - MyEntity got UpdateDuration (get only, overrideable by custom entity classes).
-   - [I]MyEntity.SetTextureChangesForSubparts() changed to use MyStringId dictionary key instead of string.
+   - MyRenderComponentBase.TextureChanges (Entity.Render) changed from `string` key to `MyStringId` key.
+   - [I]MyEntity.SetTextureChangesForSubparts() changed its dictionary parameter from `string` key to `MyStringId` key.  
+   NOTE: the previous method still exists and it allocates a new dictionary!
    - IMyDedicatedConfig had `string WorldPlatform` replaced with `bool CrossPlatform`.
    - MyLog got ReportCodeLine().
    - MyUtils got GetFixedInvalidFileNameChars() and GetFixedInvalidPathChars().
