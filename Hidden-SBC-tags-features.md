@@ -11,17 +11,18 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Remove definition](#remove-definition)
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
+- [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
+- [Undeclared tags on TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
+- [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
 - [Undeclared tags for Radio Antenna](#undeclared-radioantenna)
 - [Undeclared tags on Decoy](#undeclared-decoy)
 - [Undeclared tags on ship welder & grinder](#undeclared-welder-grinder)
-- [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
-- [Undeclared tags on TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
+- [Undeclared tags for Medical Room](#undeclared-medicalroom)
+- [Undeclared tags for Respawn Ships](#undeclared-respawnships)
 - [Undeclared Ratio for reactor + reactor&engine fuel formula](#undeclared-reactor)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Conveyor network support](#conveyor-support)
-- [Undeclared tags for Medical Room](#undeclared-medicalroom)
-- [Undeclared tags for Respawn Ships](#undeclared-respawnships)
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
@@ -256,6 +257,138 @@ TimeToLock = (DistanceRatio * LockingModifierDistance * SizeModifier) and limite
 
 ---
 
+
+<a id="maintenance-panel-component"></a>
+## Animated panels (MaintenancePanelComponent, EntityComponents.sbc)
+([Back to top](#top))
+
+The access panel blocks introduced in v202 brought an animated panel component which can be used on probably any block type (only tested on refinery so far).
+
+This door panel has no physics, it's handled by the GPU and therefore should not impact simspeed.
+
+While the opening/closing is synchronized, it does not offer a way to open/close it from terminal.
+
+Here's all the tags the definition supports with their defaults and comments from testing and digging in game code:
+```xml
+<DetectorName></DetectorName> <!-- if nothing entered it uses the first detector_maintenance empty it finds -->
+<SubpartName></SubpartName> <!-- if nothing entered it uses the first subpart_ empty it finds -->
+<SimpleOpen>false</SimpleOpen> <!-- false is rotation mode, true is translation mode (linear movement); true seems currently broken -->
+
+<!-- Number values on OpenDirection depend on the mode that SimpleOpen is in:
+SimpleOpen=false -> 0=AxisX, 1=AxisY, 2=AxisZ, 3=CustomAxis
+SimpleOpen=true  -> 0=Forward, 1=Backward, 2=Left, 3=Right, 4=Up, 5=Down
+-->
+<OpenDirection>0</OpenDirection>
+
+<CloseSpeed>1</CloseSpeed>
+<OpenSpeed>1</OpenSpeed>
+<SpinUpSpeed>0</SpinUpSpeed> <!-- supposedly accelerating as it opens, seems to actually do nothing. -->
+<MinPosition>0</MinPosition> <!-- degrees in rotation mode, meters in translation mode -->
+<MaxPosition>0</MaxPosition>
+<DefaultOpeningDirectionRevert>false</DefaultOpeningDirectionRevert> <!-- seems to only be used by rotation mode, uncertain what it actually does, seems nothing -->
+<HingePosition> <!-- theoretically used by custom axis in rotation mode, but that mode does not seem to want to open at all -->
+    <X>0</X>
+    <Y>0</Y>
+    <Z>0</Z> <!-- this axis is flipped, positive values go front instead of back -->
+</HingePosition>
+<UseObjectPositionMultipliers> <!-- offset to UseObject's position (the detector empty) -->
+    <X>0</X>
+    <Y>0</Y>
+    <Z>0</Z>
+</UseObjectPositionMultipliers>
+
+<!-- available on all components; setting it to false allows this component to exist multiple times on the same entity -->
+<RemoveExistingComponentOnNewInsert>true</RemoveExistingComponentOnNewInsert>
+```
+
+---
+
+<a id="undeclared-medicalroom"></a>
+## Undeclared tags for Medical Room
+([Back to top](#top))
+
+The self-explanatory ones along with their defaults:
+```xml
+<RespawnAllowed>true</RespawnAllowed>
+<HealingAllowed>true</HealingAllowed>
+<RefuelAllowed>true</RefuelAllowed>
+<SuitChangeAllowed>true</SuitChangeAllowed>
+<ForceSuitChangeOnRespawn>false</ForceSuitChangeOnRespawn>
+<SpawnWithoutOxygenEnabled>true</SpawnWithoutOxygenEnabled>
+```
+
+You can also define what "suits" (characters) can be equipped using this block:
+```xml
+<CustomWardrobesEnabled>true</CustomWardrobesEnabled> <!-- this is default false, true enables the below list filter -->
+<CustomWardRobeNames>
+  <Name>SomeCharacterName</Name> <!-- from character's <Name> tag, not SubTypeId -->
+  <Name>AndMore...</Name>
+</CustomWardRobeNames>
+```
+
+Now for the mess that is this offset... first this is the tag and defaults:
+```xml
+<WardrobeCharacterOffset>
+  <X>-1.35</X>
+  <Y>-0.9</Y>
+  <Z>1.7</Z>
+</WardrobeCharacterOffset>
+```
+
+If `detector_wardrobe` exists in the model it will be used for the player position, it however needs to be 0.98m above the floor where the character's feet would be.  
+Otherwise without the dummy the `<WardrobeCharacterOffset>` is the position of the character but Z is flipped, it's right/up/forwards instead of right/up/back as everything else is in this engine.  
+
+Then it will calculate this continuously:  
+`dist = Distance(PlayerFeetPosition, BlockCenterPosition) - WardrobeCharacterOffset.Length`  
+Length of WardrobeCharacterOffset is basically distance from 0,0,0 that the vector represents.  
+If this `dist` gets higher than 0.5 for a second or so, it'll kick you off the wardrobe, pretty nasty.  
+
+Then the camera is placed relative to `<WardrobeCharacterOffset>` aswell, again with Z flipped, and they're adding -1.15, 0.7, 1.5 to each axis, then the final Z is multiplied by `70 / ClientFieldOfView`.
+
+Then the problem is with leaving the wardrobe, if `<RespawnAllowed>` is true it will use the same logic as respawning for placing the player, but if that is false it will do bad math and place you, from block center (character's feet are their position, so already we're starting head-first in the ceiling) it offsets towards block's forward by `<Size>` tag's highest number. So for a 1x1x1 largegrid, 1m, for a 5x2x3 smallgrid, 5m (the grid size does not matter, which is the issue with that math).  
+
+TL;DR, the math is all weird and wrong in places, what I suggest is:  
+- Have a `detector_wardrobe` where the player's feet are supposed to be placed, then move it 0.98m upwards.  
+- Set `<WardrobeCharacterOffset>` to the same coordinates as the `detector_wardrobe`, flip Z then add 0.45 to Y, this is so that the camera isn't in the floor (you can freely tweak Z within the regular value and the flipped value, as long as you don't go over those to make the Length larger causing it to kick you off the wardrobe).  
+- If respawn is turned off, unfortunately there's no solution for the bad exit position.
+
+---
+
+<a id="undeclared-respawnships"></a>
+## Undeclared tags for Respawn Ships
+([Back to top](#top))
+
+I'm just gonna post all of them, with their types and default values:
+```xml
+<Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null -->
+<CooldownSeconds>0</CooldownSeconds> <!-- integer value -->
+<SpawnWithDefaultItems>true</SpawnWithDefaultItems>
+<UseForSpace>false</UseForSpace>
+<MinimalAirDensity>0.7</MinimalAirDensity>
+<UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
+<UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
+<PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- nullable float, can be set to null like: <PlanetDeployAltitude xsi:nil="true" />  -->
+
+<InitialLinearVelocity x="0" y="0" z="0" />
+<InitialAngularVelocity x="0" y="0" z="0" />
+
+<HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null -->
+<SpawnNearProceduralAsteroids>true</SpawnNearProceduralAsteroids>
+
+<PlanetTypes> <!-- only spawns on these planets, defaults to all planets if undeclared -->
+  <PlanetType>SomePlanetSubtype</PlanetType>
+  <PlanetType>SomeOtherSubtype</PlanetType>
+  <PlanetType>etc...</PlanetType>
+</PlanetTypes>
+
+<SpawnPosition x="0" y="0" z="0"> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
+
+<SpawnPositionDispersionMin>0</SpawnPositionDispersionMin>
+<SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax>
+```
+
+---
+
 <a id="undeclared-reactor"></a>
 ## Undeclared Ratio for reactor
 ([Back to top](#top))
@@ -400,92 +533,6 @@ Thrust
 
 </p>
 </details>
-
----
-
-<a id="undeclared-medicalroom"></a>
-## Undeclared tags for Medical Room
-([Back to top](#top))
-
-The self-explanatory ones along with their defaults:
-```xml
-<RespawnAllowed>true</RespawnAllowed>
-<HealingAllowed>true</HealingAllowed>
-<RefuelAllowed>true</RefuelAllowed>
-<SuitChangeAllowed>true</SuitChangeAllowed>
-<ForceSuitChangeOnRespawn>false</ForceSuitChangeOnRespawn>
-<SpawnWithoutOxygenEnabled>true</SpawnWithoutOxygenEnabled>
-```
-
-You can also define what "suits" (characters) can be equipped using this block:
-```xml
-<CustomWardrobesEnabled>true</CustomWardrobesEnabled> <!-- this is default false, true enables the below list filter -->
-<CustomWardRobeNames>
-  <Name>SomeCharacterName</Name> <!-- from character's <Name> tag, not SubTypeId -->
-  <Name>AndMore...</Name>
-</CustomWardRobeNames>
-```
-
-Now for the mess that is this offset... first this is the tag and defaults:
-```xml
-<WardrobeCharacterOffset>
-  <X>-1.35</X>
-  <Y>-0.9</Y>
-  <Z>1.7</Z>
-</WardrobeCharacterOffset>
-```
-
-If `detector_wardrobe` exists in the model it will be used for the player position, it however needs to be 0.98m above the floor where the character's feet would be.  
-Otherwise without the dummy the `<WardrobeCharacterOffset>` is the position of the character but Z is flipped, it's right/up/forwards instead of right/up/back as everything else is in this engine.  
-
-Then it will calculate this continuously:  
-`dist = Distance(PlayerFeetPosition, BlockCenterPosition) - WardrobeCharacterOffset.Length`  
-Length of WardrobeCharacterOffset is basically distance from 0,0,0 that the vector represents.  
-If this `dist` gets higher than 0.5 for a second or so, it'll kick you off the wardrobe, pretty nasty.  
-
-Then the camera is placed relative to `<WardrobeCharacterOffset>` aswell, again with Z flipped, and they're adding -1.15, 0.7, 1.5 to each axis, then the final Z is multiplied by `70 / ClientFieldOfView`.
-
-Then the problem is with leaving the wardrobe, if `<RespawnAllowed>` is true it will use the same logic as respawning for placing the player, but if that is false it will do bad math and place you, from block center (character's feet are their position, so already we're starting head-first in the ceiling) it offsets towards block's forward by `<Size>` tag's highest number. So for a 1x1x1 largegrid, 1m, for a 5x2x3 smallgrid, 5m (the grid size does not matter, which is the issue with that math).  
-
-TL;DR, the math is all weird and wrong in places, what I suggest is:  
-- Have a `detector_wardrobe` where the player's feet are supposed to be placed, then move it 0.98m upwards.  
-- Set `<WardrobeCharacterOffset>` to the same coordinates as the `detector_wardrobe`, flip Z then add 0.45 to Y, this is so that the camera isn't in the floor (you can freely tweak Z within the regular value and the flipped value, as long as you don't go over those to make the Length larger causing it to kick you off the wardrobe).  
-- If respawn is turned off, unfortunately there's no solution for the bad exit position.
-
----
-
-<a id="undeclared-respawnships"></a>
-## Undeclared tags for Respawn Ships
-([Back to top](#top))
-
-I'm just gonna post all of them, with their types and default values:
-```xml
-<Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null -->
-<CooldownSeconds>0</CooldownSeconds> <!-- integer value -->
-<SpawnWithDefaultItems>true</SpawnWithDefaultItems>
-<UseForSpace>false</UseForSpace>
-<MinimalAirDensity>0.7</MinimalAirDensity>
-<UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
-<UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
-<PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- nullable float, can be set to null like: <PlanetDeployAltitude xsi:nil="true" />  -->
-
-<InitialLinearVelocity x="0" y="0" z="0" />
-<InitialAngularVelocity x="0" y="0" z="0" />
-
-<HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null -->
-<SpawnNearProceduralAsteroids>true</SpawnNearProceduralAsteroids>
-
-<PlanetTypes> <!-- only spawns on these planets, defaults to all planets if undeclared -->
-  <PlanetType>SomePlanetSubtype</PlanetType>
-  <PlanetType>SomeOtherSubtype</PlanetType>
-  <PlanetType>etc...</PlanetType>
-</PlanetTypes>
-
-<SpawnPosition x="0" y="0" z="0"> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
-
-<SpawnPositionDispersionMin>0</SpawnPositionDispersionMin>
-<SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax>
-```
 
 ---
 
