@@ -159,42 +159,6 @@ The game will assign the textures from the voxel material to these models.
 
 ---
 
-<a id="undeclared-radioantenna"></a>
-## Undeclared tags on Radio Antenna
-([Back to top](#top))
-
-and their defaults:
-```xml
-<MaxBroadcastRadius>50000</MaxBroadcastRadius>
-<LightningRodRadiusLarge>10</LightningRodRadiusLarge>
-<LightningRodRadiusSmall>2</LightningRodRadiusSmall>
-```
-The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
-
----
-
-<a id="undeclared-decoy"></a>
-## Undeclared tags on Decoy
-([Back to top](#top))
-
-```xml
-<LightningRodRadiusLarge>50</LightningRodRadiusLarge>
-<LightningRodRadiusSmall>10</LightningRodRadiusSmall>
-```
-The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
-
----
-
-<a id="undeclared-welder-grinder"></a>
-## Undeclared tags on ship welder & grinder
-([Back to top](#top))
-
-```xml
-<SensorOffset>0</SensorOffset> <!-- shifts center of welding/grinding sphere forwards/backwards; if model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
-```
-
----
-
 <a id="undeclared-ammo"></a>
 ## Undeclared tags on Ammo (Ammos.sbc)
 ([Back to top](#top))
@@ -257,7 +221,6 @@ TimeToLock = (DistanceRatio * LockingModifierDistance * SizeModifier) and limite
 
 ---
 
-
 <a id="maintenance-panel-component"></a>
 ## Animated panels (MaintenancePanelComponent, EntityComponents.sbc)
 ([Back to top](#top))
@@ -286,19 +249,55 @@ SimpleOpen=true  -> 0=Forward, 1=Backward, 2=Left, 3=Right, 4=Up, 5=Down
 <MinPosition>0</MinPosition> <!-- degrees in rotation mode, meters in translation mode -->
 <MaxPosition>0</MaxPosition>
 <DefaultOpeningDirectionRevert>false</DefaultOpeningDirectionRevert> <!-- seems to only be used by rotation mode, uncertain what it actually does, seems nothing -->
-<HingePosition> <!-- theoretically used by custom axis in rotation mode, but that mode does not seem to want to open at all -->
+<HingePosition> <!-- supposedly used in rotation mode by CustomAxis (OpenDirection=3), but does not seem to open at all -->
     <X>0</X>
     <Y>0</Y>
-    <Z>0</Z> <!-- this axis is flipped, positive values go front instead of back -->
+    <Z>0</Z>
 </HingePosition>
 <UseObjectPositionMultipliers> <!-- offset to UseObject's position (the detector empty) -->
     <X>0</X>
     <Y>0</Y>
-    <Z>0</Z>
+    <Z>0</Z> <!-- this axis is flipped, positive values go front instead of back -->
 </UseObjectPositionMultipliers>
 
 <!-- available on all components; setting it to false allows this component to exist multiple times on the same entity -->
 <RemoveExistingComponentOnNewInsert>true</RemoveExistingComponentOnNewInsert>
+```
+
+---
+
+<a id="undeclared-radioantenna"></a>
+## Undeclared tags on Radio Antenna
+([Back to top](#top))
+
+and their defaults:
+```xml
+<MaxBroadcastRadius>50000</MaxBroadcastRadius>
+<LightningRodRadiusLarge>10</LightningRodRadiusLarge>
+<LightningRodRadiusSmall>2</LightningRodRadiusSmall>
+```
+The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
+
+---
+
+<a id="undeclared-decoy"></a>
+## Undeclared tags on Decoy
+([Back to top](#top))
+
+```xml
+<LightningRodRadiusLarge>50</LightningRodRadiusLarge>
+<LightningRodRadiusSmall>10</LightningRodRadiusSmall>
+```
+The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
+
+---
+
+<a id="undeclared-welder-grinder"></a>
+## Undeclared tags on ship welder & grinder
+([Back to top](#top))
+
+```xml
+<SensorOffset>0</SensorOffset> <!-- shifts center of welding/grinding sphere forwards/backwards; if model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
 ```
 
 ---
