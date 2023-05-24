@@ -27,6 +27,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
 - [`<TieredUpdateTimes>` explained](#TieredUpdateTimes-explained)
+- [Planet CloudLayers and fake errors](#planet-cloudlayers)
 
 ---
 
@@ -718,3 +719,30 @@ In SE v202 the following block types use this system:
 * 2 values: All regular turrets  
 * 1 value: Searchlight  
 </details>
+
+---
+
+<a id="planet-cloudlayers"></a>
+## Planet CloudLayers and fake errors
+([Back to top](#top))
+
+CloudLayers section from planet definitions is such a nightmare, let me break it down:
+
+- You're supposed to give it a `Path\TextureName.dds` and it automatically looks for `Path\TextureName_cm.dds` and `Path\TextureName_alphamask.dds`.
+- It cares not for your suffixes, if you give it `Texture_cm.dds` it will look for `Texture_cm_cm.dds` and `Texture_cm_alphamask.dds`.
+- It only reads the first `<Texture>` so don't bother listing more than one per CloudLayer.
+- You get an error in F11 menu for the `Path\TextureName.dds` not existing, which you should ignore as long as the texture actually shows up in game.
+- Depending on the definition style at the begining it can have different behaviors:
+  - (Best option) Using the old `<Definition xsi:type="PlanetGeneratorDefinition">`:
+     - does not forcefully append mod folder to CloudLayers
+     - can use textures from game folder
+     - can add a fake texture to get rid of the error (only if you have the real textures in your mod too).
+  - Using the new `<PlanetGeneratorDefinitions>` + `<PlanetGeneratorDefinition>`:
+     - forcefully adds mod folder to CloudLayers textures (regardless of them existing in mod folder or not).
+     - because of the above, cannot use textures from game folder
+     - cannot add a fake texture to get rid of the error because then mod path is added twice, breaking your cloudlayer.
+
+`PlanetGeneratorDefinitions.sbc` has the old definitions style.  
+`Triton.sbc`, `Pertam.sbc` etc have the new definition style.  
+Don't forget that the ending of the file also has to be changed to match.  
+
