@@ -732,17 +732,25 @@ CloudLayers section from planet definitions is such a nightmare, let me break it
 - It cares not for your suffixes, if you give it `Texture_cm.dds` it will look for `Texture_cm_cm.dds` and `Texture_cm_alphamask.dds`.
 - It only reads the first `<Texture>` so don't bother listing more than one per CloudLayer.
 - You get an error in F11 menu for the `Path\TextureName.dds` not existing, which you should ignore as long as the texture actually shows up in game.
-- Depending on the definition style at the begining it can have different behaviors:
-  - (Best option) Using the old `<Definition xsi:type="PlanetGeneratorDefinition">`:
-     - does not forcefully append mod folder to CloudLayers
-     - can use textures from game folder
+- Depending on the definition style at the begining and end, can have different behaviors:
+  - Using the old `<Definition xsi:type="PlanetGeneratorDefinition">`:
+     - does not forcefully append mod folder to CloudLayers (see below for example).
+     - can use textures from game folder.
      - can add a fake texture to get rid of the error (only if you have the real textures in your mod too).
+     - can't read textures from mods unless you add the fake texture to get rid of the error.
   - Using the new `<PlanetGeneratorDefinitions>` + `<PlanetGeneratorDefinition>`:
      - forcefully adds mod folder to CloudLayers textures (regardless of them existing in mod folder or not).
-     - because of the above, cannot use textures from game folder
-     - cannot add a fake texture to get rid of the error because then mod path is added twice, breaking your cloudlayer.
+        - (e.g. `Textures\Things\Texture.dds` becomes `C:\Steam\WorkshopOrWhatever\YourModId\Textures\Things\Texture.dds`)
+     - because of the above, cannot use textures from game folder.
+     - cannot add a fake texture to get rid of the error because then mod path is added twice, breaking it.
+     - textures in mods are automatically found because of the first point, but previous point breaks it.
 
 `PlanetGeneratorDefinitions.sbc` has the old definitions style.  
 `Triton.sbc`, `Pertam.sbc` etc have the new definition style.  
 Don't forget that the ending of the file also has to be changed to match.  
 
+So TL;DR my recomandation for linking CloudLayer textures:
+- Use old style definition (`<Definition xsi:type="PlanetGeneratorDefinition">`)
+- Depending on where you want to use textures from:
+  - Game folder: just have the texture name as normal (without the suffixes), you can't avoid the missing texture error though, just ignore it and test it visually.
+  - Mod folder: you **must** add a fake texture (a renamed empty .txt file works) so that the game finds it and appends the mod folder path to its path internally, otherwise it remains relative and looks in game folder. Bonus that the missing texture error will be gone too.
