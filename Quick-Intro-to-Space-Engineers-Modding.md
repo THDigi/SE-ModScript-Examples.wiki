@@ -56,7 +56,8 @@ Game has a SDK available on Steam/Tools which contain the original .fbx files fo
 The game requires SBC definitions to point to assets. Adding a model/sound/texture to a relative folder won't do anything.
 * Models are referenced by SBC of the blocks/components/items/etc that use them.
 * Sounds are referenced by audio SBC which are then referenced by blocks/tools/weapons/etc.
-* Textures, model LODs, subparts, interactive areas, conveyor ports (and a few other specific things) are referenced by the model itself.
+* Model textures, model LODs, subparts, interactive areas, conveyor ports (and a few other specific things) are referenced by the model itself.
+* Other textures can be linked by its relevant SBC like: icons, camera/turret overlays, spotlight beams, flares, HUD layouts, planetary clouds, etc.
 
 To make models with Blender, a big workflow help would be the [SEUT addon](https://semref.atlassian.net/wiki/spaces/tools/pages/33261/Space+Engineers+Utilities).
 
