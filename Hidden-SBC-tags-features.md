@@ -387,6 +387,11 @@ I'm just gonna post all of them, with their types and default values:
 <SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax>
 ```
 
+Note that planet-supporting respawnships don't show up individually in the respawn screen.  
+The planets themselves show up and when you click Respawn on it will pick a random respawn ship that is eligible for that planet and not currently on cooldown for you.  
+While space respawnships all show up individually.
+
+
 ---
 
 <a id="undeclared-reactor"></a>
