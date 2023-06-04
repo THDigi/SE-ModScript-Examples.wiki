@@ -381,7 +381,7 @@ I'm just gonna post all of them, with their types and default values:
   <PlanetType>etc...</PlanetType>
 </PlanetTypes>
 
-<SpawnPosition x="0" y="0" z="0"> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
+<SpawnPosition x="0" y="0" z="0" /> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
 
 <SpawnPositionDispersionMin>0</SpawnPositionDispersionMin>
 <SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax>
