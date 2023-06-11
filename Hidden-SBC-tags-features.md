@@ -166,7 +166,18 @@ The game will assign the textures from the voxel material to these models.
 
 Straightforward, here's all the tags available to ammo.
 
-**Projectile ammo:**
+**Shared tags (`<BasicProperties>`):**
+```xml
+<DesiredSpeed>0</DesiredSpeed> <!-- (both) max speed -->
+<SpeedVariance>0</SpeedVariance> <!-- (projectiles) acts as +/- random to DesiredSpeed, only positive numbers work. -->
+<MaxTrajectory>0</MaxTrajectory> <!-- (both) max travel distance before it self-detonates/vanishes -->
+<BackkickForce>0</BackkickForce> <!-- (both) newtons applied as impulse to ship/player in opposite direction (can be negative to flip direction) -->
+<PhysicalMaterial></PhysicalMaterial> <!-- (both) subtypeId from PhysicalMaterials.sbc, also see MaterialProperties.sbc for behaviors -->
+<ExplosiveDamageMultiplier>1</ExplosiveDamageMultiplier> <!-- (both) as a magazine in a container, this determines if that container explodes when destroyed -->
+<IsExplosive>false</IsExplosive> <!-- not used by game code -->
+```
+
+**Projectile ammo (`<ProjectileProperties>`):**
 ```xml
 <ProjectileCount>1</ProjectileCount> <!-- integer value. amount of projectiles to spawn, each will be subject to gun's DeviateShotAngle allowing for shotguns -->
 <ProjectileHealthDamage>0</ProjectileHealthDamage> <!-- damage to characters -->
@@ -182,7 +193,7 @@ Straightforward, here's all the tags available to ammo.
 <ProjectileTrailProbability>1.0</ProjectileTrailProbability> <!-- 0.0 to 1.0 as chance percentage -->
 <ProjectileTrailScale>0.1</ProjectileTrailScale> <!-- has a small random and scales with FOV a bit too, it does not have a unit, eyeball it -->
 ```
-**Missile ammo:**
+**Missile ammo (`<MissileProperties>`):**
 ```xml
 <MissileSkipAcceleration>false</MissileSkipAcceleration> <!-- if true, uses ammo's DesiredSpeed as the constant speed -->
 <MissileAcceleration>0</MissileAcceleration> <!-- m/s/s, only works if MissileSkipAcceleration is false; max speed is DesiredSpeed, capped spherically -->
