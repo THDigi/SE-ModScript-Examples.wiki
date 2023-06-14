@@ -371,31 +371,40 @@ TL;DR, the math is all weird and wrong in places, what I suggest is:
 
 I'm just gonna post all of them, with their types and default values:
 ```xml
-<Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null -->
-<CooldownSeconds>0</CooldownSeconds> <!-- integer value -->
-<SpawnWithDefaultItems>true</SpawnWithDefaultItems>
-<UseForSpace>false</UseForSpace>
-<MinimalAirDensity>0.7</MinimalAirDensity>
-<UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
-<UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
-<PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- nullable float, can be set to null like: <PlanetDeployAltitude xsi:nil="true" />  -->
+<Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null. Infinite streaming means it can't find prefab. -->
+<!-- Side Note: prefabs that get spawned will generate a .sbcB5 (in downloaded mods too) and then subsequent loads will read only the sbcB5 -->
 
+<CooldownSeconds>0</CooldownSeconds> <!-- integer value, cooldown is per-player, tracked serverside. -->
+<SpawnWithDefaultItems>true</SpawnWithDefaultItems> <!-- character spawns with welder/grinder/etc; world setting forces this off on all respawnships -->
+
+<PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- float, meters. Used for any kind of planetary spawn (including SpawnPosition). -->
+
+<!-- starting movement and rotational velocities, relative to grid orientation (see pivot in info tab for its orientation) -->
 <InitialLinearVelocity x="0" y="0" z="0" />
 <InitialAngularVelocity x="0" y="0" z="0" />
 
-<HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null -->
-<SpawnNearProceduralAsteroids>true</SpawnNearProceduralAsteroids>
+<HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null; can be language ID or the text directly, shows in a popup when selected. Note that the popup is not visible for planets that have more than 1 respawnship available for them. -->
 
-<PlanetTypes> <!-- only spawns on these planets, defaults to all planets if undeclared -->
+<UseForSpace>false</UseForSpace>
+
+<UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
+
+<UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
+<MinimalAirDensity>0.7</MinimalAirDensity> <!-- only used if above tag is true; this is the required Atmosphere Density at spawn position. -->
+
+<!-- only spawns on these planets and ignores the above UseFor* rules. Defaults to all planets if undeclared -->
+<PlanetTypes>
   <PlanetType>SomePlanetSubtype</PlanetType>
   <PlanetType>SomeOtherSubtype</PlanetType>
   <PlanetType>etc...</PlanetType>
 </PlanetTypes>
 
+<!-- Specific spawn world position, ignores all other rules.
+If a planet is near the position it will spawn on the surface of that planet from the position given, at PlanetDeployAltitude altitude. --->
 <SpawnPosition x="0" y="0" z="0" /> <!-- defaults to null, which you can achieve by removing the tag or using: <SpawnPosition xsi:nil="true" />  -->
-
 <SpawnPositionDispersionMin>0</SpawnPositionDispersionMin>
-<SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax>
+<SpawnPositionDispersionMax>10000</SpawnPositionDispersionMax> <!-- min&max sphere radius where it can randomly spawn at, around the SpawnPosition -->
+<SpawnNearProceduralAsteroids>true</SpawnNearProceduralAsteroids> <!-- only used for SpawnPosition -->
 ```
 
 Note that planet-supporting respawnships don't show up individually in the respawn screen.  
