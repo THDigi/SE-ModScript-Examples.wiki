@@ -11,6 +11,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Remove definition](#remove-definition)
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
+- [Block TypeId conveyor/LCD support](#blocktype-support)
 - [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
 - [Undeclared tags on TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
@@ -22,7 +23,6 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Undeclared Ratio for reactor + reactor&engine fuel formula](#undeclared-reactor)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
-- [Conveyor network support](#conveyor-support)
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
@@ -509,58 +509,6 @@ The 0.8 being the charge loss which is hardcoded.
 
 ---
 
-<a id="conveyor-support"></a>
-## Conveyor network support
-([Back to top](#top))
-
-Only specific block types can connect to conveyor network, as of SE v201 those are:
-<details><summary>Click to see list</summary>
-<p>
-
-```
-AirVent
-Assembler
-CargoContainer
-Cockpit
-Collector
-ContractBlock
-Conveyor
-ConveyorConnector
-ConveyorSorter
-CryoChamber
-Drill
-ExtendedPistonBase
-HydrogenEngine
-LargeGatlingTurret
-LargeMissileTurret
-MedicalRoom
-MotorAdvancedRotor
-MotorAdvancedStator
-MotorStator
-OxygenFarm
-OxygenGenerator
-OxygenTank
-Parachute
-PistonTop
-Reactor
-Refinery
-SafeZoneBlock
-ShipConnector
-ShipGrinder
-ShipWelder
-SmallMissileLauncher
-SmallMissileLauncherReload
-StoreBlock
-SurvivalKit
-TargetDummyBlock
-Thrust
-```
-
-</p>
-</details>
-
----
-
 <a id="mountpoints"></a>
 ## Mountpoint features
 ([Back to top](#top))
@@ -779,3 +727,117 @@ So TL;DR my recomandation for linking CloudLayer textures:
 - Depending on where you want to use textures from:
   - Game folder: just have the texture name as normal (without the suffixes), you can't avoid the missing texture error though, just ignore it and test it visually.
   - Mod folder: you **must** add a fake texture (a renamed empty .txt file works) so that the game finds it and appends the mod folder path to its path internally, otherwise it remains relative and looks in game folder. Bonus that the missing texture error will be gone too.
+
+
+---
+
+<a id="blocktype-support"></a>
+## Block TypeId conveyor/LCD support
+([Back to top](#top))
+
+Only specific block types can connect to conveyor network and can have LCDs.
+
+As of SE v202 those are:  
+
+**Conveyor** = Can connect to conveyor network (if model has conveyor ports).  
+**LCD** = Supports having LCDs.  
+**LCD ModFix** = Can use [Fix LCD support mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2989537125) (and caution part explained there).  
+**-** = Does not have that thing.  
+
+| TypeId | Conveyor | LCD |
+|--------|----------|-----|
+| AdvancedDoor | - | LCD ModFix |
+| AirtightHangarDoor | - | LCD ModFix |
+| AirtightSlideDoor | - | LCD ModFix |
+| AirVent | Conveyor | LCD ModFix+Caution |
+| Assembler | Conveyor | LCD |
+| BasicMissionBlock | - | LCD ModFix |
+| BatteryBlock | - | LCD ModFix |
+| Beacon | - | LCD ModFix |
+| ButtonPanel | - | LCD |
+| CameraBlock | - | LCD ModFix |
+| CargoContainer | Conveyor | - |
+| Cockpit | Conveyor | LCD |
+| Collector | Conveyor | LCD ModFix |
+| ContractBlock | Conveyor | LCD |
+| Conveyor | Conveyor | - |
+| ConveyorConnector | Conveyor | - |
+| ConveyorSorter | Conveyor | LCD ModFix |
+| CryoChamber | Conveyor | LCD |
+| Decoy | - | LCD ModFix |
+| DefensiveCombatBlock | - | LCD ModFix |
+| Door | - | LCD ModFix |
+| Drill | Conveyor | LCD ModFix+Caution |
+| EmissiveBlock | - | - |
+| EmotionControllerBlock | - | LCD |
+| EventControllerBlock | - | LCD ModFix |
+| ExhaustBlock | - | LCD ModFix |
+| ExtendedPistonBase | Conveyor | LCD ModFix |
+| FlightMovementBlock | - | LCD ModFix |
+| FunctionalBlock | - | LCD ModFix |
+| GravityGenerator | - | LCD ModFix |
+| GravityGeneratorSphere | - | LCD ModFix |
+| Gyro | - | LCD ModFix |
+| HeatVentBlock | - | LCD ModFix+Caution |
+| HydrogenEngine | Conveyor | LCD ModFix+Caution |
+| InteriorLight | - | LCD ModFix |
+| InteriorTurret | - | LCD ModFix+Caution |
+| Jukebox | - | LCD |
+| JumpDrive | - | LCD ModFix |
+| Kitchen | - | - |
+| Ladder2 | - | - |
+| LandingGear | - | LCD ModFix |
+| LargeGatlingTurret | Conveyor | LCD ModFix+Caution |
+| LargeMissileTurret | Conveyor | LCD ModFix |
+| LaserAntenna | - | LCD ModFix |
+| LCDPanelsBlock | - | LCD |
+| MedicalRoom | Conveyor | LCD |
+| MergeBlock | - | LCD ModFix |
+| MotorAdvancedRotor | Conveyor | - |
+| MotorAdvancedStator | Conveyor | LCD ModFix |
+| MotorRotor | - | - |
+| MotorStator | Conveyor | LCD ModFix |
+| MotorSuspension | - | LCD ModFix |
+| MyProgrammableBlock | - | LCD |
+| OffensiveCombatBlock | - | LCD ModFix |
+| OreDetector | - | LCD ModFix |
+| OxygenFarm | Conveyor | LCD ModFix |
+| OxygenGenerator | Conveyor | LCD ModFix |
+| OxygenTank | Conveyor | LCD ModFix |
+| Parachute | Conveyor | LCD ModFix |
+| Passage | - | - |
+| PathRecorderBlock | - | LCD ModFix |
+| PistonTop | Conveyor | - |
+| Planter | - | - |
+| Projector | - | LCD |
+| RadioAntenna | - | LCD ModFix |
+| Reactor | Conveyor | LCD ModFix |
+| Refinery | Conveyor | LCD |
+| ReflectorLight | - | LCD ModFix+Caution |
+| RemoteControl | - | - |
+| SafeZoneBlock | Conveyor | LCD |
+| Searchlight | - | LCD ModFix+Caution |
+| SensorBlock | - | LCD ModFix |
+| ShipConnector | Conveyor | LCD ModFix |
+| ShipGrinder | Conveyor | LCD ModFix+Caution |
+| ShipWelder | Conveyor | LCD ModFix |
+| SmallGatlingGun | Conveyor | LCD ModFix+Caution |
+| SmallMissileLauncher | Conveyor | LCD ModFix |
+| SmallMissileLauncherReload | Conveyor | LCD ModFix |
+| SolarPanel | - | LCD ModFix |
+| SoundBlock | - | LCD ModFix |
+| SpaceBall | - | LCD ModFix |
+| StoreBlock | Conveyor | LCD |
+| SurvivalKit | Conveyor | LCD |
+| TargetDummyBlock | Conveyor | LCD ModFix |
+| TerminalBlock | - | - |
+| TextPanel | - | LCD |
+| Thrust | Conveyor | LCD ModFix+Caution |
+| TimerBlock | - | LCD ModFix |
+| TurretControlBlock | - | LCD |
+| UpgradeModule | - | LCD ModFix |
+| VendingMachine | Conveyor | LCD |
+| VirtualMass | - | LCD ModFix |
+| Warhead | - | - |
+| Wheel | - | - |
+| WindTurbine | - | LCD ModFix+Caution |
