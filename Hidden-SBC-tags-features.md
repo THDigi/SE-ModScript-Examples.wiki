@@ -829,7 +829,7 @@ As of SE v202 those are:
 | SpaceBall | - | LCD ModFix |
 | StoreBlock | Conveyor | LCD |
 | SurvivalKit | Conveyor | LCD |
-| TargetDummyBlock | Conveyor | LCD ModFix |
+| TargetDummyBlock | Conveyor | - |
 | TerminalBlock | - | - |
 | TextPanel | - | LCD |
 | Thrust | Conveyor | LCD ModFix+Caution |
