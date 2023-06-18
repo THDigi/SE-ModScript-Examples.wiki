@@ -411,6 +411,15 @@ Note that planet-supporting respawnships don't show up individually in the respa
 The planets themselves show up and when you click Respawn on it will pick a random respawn ship that is eligible for that planet and not currently on cooldown for you.  
 While space respawnships all show up individually.
 
+#### How game picks which seat on the ship
+It picks from a sorted list of functional (built above red line) seats on all grids, the way they sort them:
+1. Main cockpits
+2. Cockpits that can control ship
+3. Any other kind of seat (passenger, cryo, couch, etc)
+
+Picks first seat from the first group it can find, for example if there's 0 main, 2 regular, 2 cryos, it goes with one of the regular ones, likely first declared in sbc (it's up to the sorting algorithm really).
+
+If it fails to find a cockpit, it probably spawns character near the ship.
 
 ---
 
