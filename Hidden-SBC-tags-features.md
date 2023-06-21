@@ -537,7 +537,10 @@ Now onto optional ones:
 
 Reminder that block definition's `<IsAirTight>` must not be declared for mountpoints to be used for airtightness.
 
-`PressurizedWhenOpen` only works for openable door blocks, when set to `false` will make the cell-faces covered by this mountpoint into airtight when the door is closed. `true` (or not defined) makes it a regular ole mountpoint.
+`PressurizedWhenOpen` defaults to `true` which is nothing special with this value.  
+When set to `false` it then depends on the block type it's used on:
+- any kind of door type: it makes the cells covered by this mountpoint airtight only when the door is closed.
+- everything else: cells covered by it are not marked airtight, can be used to have full-side mountpoints that are not airtight.
 
 This exists because Door (and AdvancedDoor too) TypeId have airtight-toggled sides for any side that has zero mountpoints, which was a problem when Keen added the Frostbite gate.
 
