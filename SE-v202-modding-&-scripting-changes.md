@@ -1,7 +1,10 @@
-I compared the decompiled Space Engineers' game code for v202.066 against v201.014 and this is what I found that is relevant to modding and scripting (including PB).
+I compared the decompiled Space Engineers' game code for v202.124 against v201.014 and this is what I found that is relevant to modding and scripting (including PB).
 
 
 ## For server admins (affects ModAPI too):
+ - **v202.124 additions:**
+   - Dedicated server config (IMyDedicatedConfig) got `RemoteApiIP`.
+
  - **v202.112 additions:**
    - Dedicated server config (IMyDedicatedConfig) had `string WorldPlatform` replaced with `bool CrossPlatform`. 
 
