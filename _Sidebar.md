@@ -4,7 +4,7 @@
 
 * **[Known causes for crashes/exceptions](Known-causes-for-crashes-exceptions)**
 
-* **[Fix download corruption](https://gist.github.com/THDigi/6314052c53c7bb411eea24ab59522098)**
+* **[Fix download corruption](Fix-download-corruption)**
 
 * **Scripts/Programming**
     * [Visual Studio Setup](Visual-Studio-Setup)
