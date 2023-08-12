@@ -26,7 +26,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
-- [`<TieredUpdateTimes>` explained](#TieredUpdateTimes-explained)
+- [`<TieredUpdateTimes>` explained](#tieredupdatetimes-explained)
 - [Planet CloudLayers and fake errors](#planet-cloudlayers)
 
 ---
