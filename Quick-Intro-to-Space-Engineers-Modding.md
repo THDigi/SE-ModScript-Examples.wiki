@@ -74,25 +74,42 @@ For general help with assets, SBC or SEUT, ask in the *#modding-art-sbc* channel
 
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
-This does not cover Programmable Block as that is not modding. Mod scripts have control over the entire game world while PB is just an ingame computer, as well as significant difference in how they're "installed".  
-If you are looking to make PB scripts then refer to a different wiki: [Quick Introduction to Ingame Scripts](https://github.com/malware-dev/MDK-SE/wiki/Quick-Introduction-to-Space-Engineers-Ingame-Scripts).
+> This does not cover Programmable Block as that is not modding. Mod scripts have control over the entire game world while PB is just an ingame computer, as well as significant difference in how they're "installed".  
+> If you are looking to make PB scripts then refer to a different wiki: [Quick Introduction to Ingame Scripts](https://github.com/malware-dev/MDK-SE/wiki/Quick-Introduction-to-Space-Engineers-Ingame-Scripts).
 
-Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
-**NOTE:** The subfolder in Scripts is important because each file/folder there is compiled as an individual assembly, also that subfolder name decides the Storage folder name (`<WorkshopId>.sbm_<FolderFromScripts>`) when using Write/ReadToLocalStorage().  
-Highly recommended to use the mod name for that folder in Scripts, makes it easier to identify the mod in Storage later on.  
+### A few key things
+* Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
+The subfolder in Scripts is **important** because each file/folder there is compiled as an individual assembly.  
+Also that subfolder name decides the Storage folder name (`<WorkshopId>.sbm_<FolderFromScripts>`) when using Write/ReadToLocalStorage().  
+Highly recommended to use the mod name for that folder in Scripts, makes it easier to identify the mod in Storage.  
 
-There is also a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against.
+* There's a [whitelist of types](Whitelist-and-checking-it-outside-of-the-game) that mod scripts are checked against, you cannot use everything from C#/.NET and not even everything from SE's codebase either.  
+This is for security reasons, the workshop needs to be safe and not allow modders to do harm to one's computer.  
+There's an official API docs site too [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html) but it's not complete (for example MyGunBase is not there, but it's whitelisted).
 
-The game now also has an official API site at [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html)
+* Highly recommended to use a C# editor (IDE) that can support adding .dll references for context awareness (intellisense).  
+Visual Studio community edition is free, see [Visual Studio setup guide](Visual-Studio-Setup) in the right-side bar.  
+Mind that Visual Studio Code is an entirely different thing and way harder to configure to get intellisense.
 
-**Recommended editor**: Visual Studio (community edition is free), see [Visual Studio setup guide](Visual-Studio-Setup) in the right-side bar.
+### After being set-up
 
-After you've picked and set up some editor, see [Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession), read comments from both.
+See [Gamelogic and Session examples](https://github.com/THDigi/SE-ModScript-Examples/tree/master/Data/Scripts/Examples/BasicExample_GameLogicAndSession), read comments from both.
 
 In the same github repo there's [various other examples](https://github.com/THDigi/SE-ModScript-Examples)! I sometimes add new stuff, you can see changes in the [commits page](https://github.com/THDigi/SE-ModScript-Examples/commits/master).  
 And check out the other guides in the right-side bar in this wiki aswell.
 
 For help finding your way around the API and other questions, ask in *#modding-programming* channel in [Keen's discord](https://discord.com/invite/keenswh).
+
+### A few good-to-know things:
+
+* You'll likely need to dig around the game code to see how things actually function (from the lack of detail in the docs).  
+You can do so by using [ILspy or dnSpy](https://github.com/THDigi/SE-ModScript-Examples/wiki/Development-tools).  
+Using them is just a matter of opening all .dll files from the game's Bin64 then search for something and dig around in it.  
+Can also right-click -> Analyze things to see where they're read/called/assigned from which helps track things.
+
+* Don't have `using` for Ingame namespaces, they'll cause you ambiguity errors and are mostly unnecessary because the modding interfaces already implement the PB ones (Ingame namespaces are used by programmable block).  
+If you need something that's in those namespaces (like an enum returned by something) you can give it an alias like:  
+`using MyShipConnectorStatus = Sandbox.ModAPI.Ingame.MyShipConnectorStatus;` (the left side can be whatever name you want)
 
 
 
