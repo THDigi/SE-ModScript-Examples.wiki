@@ -60,6 +60,8 @@ This of course requires the PaintGun mod to be added as a dependency so it's aut
 
 **NOTE:** this is for Steam workshop, I don't know if this works for mod.io ones, I've been told they're as .zip in `%appdata%/SpaceEngineers/cache/` so it might work, experiment and tell me so I can update this notice.
 
+This technique should work for console aswell (mind the above note), however for PC there's a way to do partial definition edits with this script mod: [Mod Adjuster V2](https://steamcommunity.com/sharedfiles/filedetails/?id=3017795356).
+
 ---
 
 <a id="multiple-icons"></a>
