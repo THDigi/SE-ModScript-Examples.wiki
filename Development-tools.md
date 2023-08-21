@@ -74,7 +74,7 @@ For C#/script mods, an UI framework.
 (not available via PluginLoader).
 
 * [Definition Extension API](https://steamcommunity.com/workshop/filedetails/?id=2756894170)  
-For C#/script mods to support other mods configuration via extra tags in .sbc or even standalone .xml.
+For C#/script mods to be configurable by other mods via extra tags in .sbc or even standalone .xml.
 
 * [Scope framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2754014019)  
 For modders to add zoomable scopes to their weapons.
@@ -109,6 +109,6 @@ For C#/script mods and PB scripts, adds touch screen support for LCDs and a UI s
 * [Pocket Shield Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2739353433)  
 For C#/script mods to add shields to characters.
 
-* [AiEnabled](https://steamcommunity.com/sharedfiles/filedetails/?id=2596208372)
+* [AiEnabled](https://steamcommunity.com/sharedfiles/filedetails/?id=2596208372)  
 It's a player mod but also has a framework for modders and C#/script mods to add new characters and behaviors.
 
