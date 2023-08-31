@@ -215,13 +215,21 @@ Straightforward, here's all the tags available to ammo.
 ## Undeclared tags on TargetLockingComponent (EntityComponents.sbc)
 ([Back to top](#top))
 
+**EDIT:** v203 added all the tags to the sbc alongside adding `Character`-suffixed ones.
+
 This for some unknown reason has no tags declared in the SBC, but the definition actually has 4 tags that one can edit:
 ```xml
 <LockingModifierSmallGrid>2</LockingModifierSmallGrid>
 <LockingModifierLargeGrid>1</LockingModifierLargeGrid>
+<LockingModifierCharacter>2</LockingModifierCharacter>
+
 <LockingTimeMin>1</LockingTimeMin> <!-- seconds -->
 <LockingTimeMax>10</LockingTimeMax>
+<LockingTimeMinCharacter>1</LockingTimeMinCharacter>
+<LockingTimeMaxCharacter>10</LockingTimeMaxCharacter>
+
 <LockingModifierDistance>10</LockingModifierDistance>
+<LockingModifierDistanceCharacter>10</LockingModifierDistanceCharacter>
 ```
 The other component, TargetFocusComponent, does have both its tags mentioned in that file.
 
@@ -232,6 +240,7 @@ SizeModifier = LockingModifierSmallGrid or LockingModifierSmallGrid depending on
 
 TimeToLock = (DistanceRatio * LockingModifierDistance * SizeModifier) and limited between LockingTimeMin and LockingTimeMax, inclusive
 ```
+Use the Character-suffixed ones if the target is not a grid (code does not specifically check for character here, but it probably limits it elsewhere).
 
 ---
 
