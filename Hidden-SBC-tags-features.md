@@ -535,7 +535,7 @@ The 0.8 being the charge loss which is hardcoded.
 
 There's a few mountpoint things that aren't immediately obvious, here's all the available attributes one has and their defaults:
 ```xml
-<MountPoint Side="Right" StartX="0" StartY="0" EndX="0" EndY="0" Default="false" Enabled="true" PressurizedWhenOpen="true" PropertiesMask="0" ExclusionMask="0" />
+<MountPoint Side="Right" StartX="0" StartY="0" EndX="0" EndY="0" Default="false" Enabled="true" PressurizedWhenOpen="true" PropertiesMask="0" ExclusionMask="0" CouplingTag="" AllowCouplingWithItself="false" />
 ```
 
 The required ones are `Side`, `Start*` and `End*` which define which side of the block it's on and in cell-units how far it spans, for a 1x1x1 block the values are from 0 to 1, for a 2x2x2 block they're from 0 to 2, and so on.
@@ -578,6 +578,21 @@ Here's a practical example from game's usage of it:
 - Then classic door has `PropertiesMask="1"` on the sides because they poke outside the block quite significantly.  
 - This means you cannot place interior light on the sides of classic door because 1, because interior lights exclude 1+2 and classic door has 1.  
 - But classic door's side can mount to another classic door's side because they're the same block `<Id>` which ignores these masks.  
+
+<br>
+
+`CouplingTag` and `AllowCouplingWithItself` are new in v203 but I've not yet experimented with them.
+
+They however have code comments provided by Keen which I'll paste here:
+
+`CouplingTag`
+> Tag to enforce coupling constraints.  
+> If at least one of mounts from the pair has non-null tag, then mount A must contain mount B as a substring, or vice versa.  
+> This is intended to make mounts allowing attachment to only specific mount.
+
+`AllowCouplingWithItself`
+> If `CouplingTag` is used, setting to true would allow connection to the same mount  
+> (i.e. to the block of the same type).
 
 
 ---
