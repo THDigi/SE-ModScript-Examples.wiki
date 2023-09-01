@@ -14,6 +14,7 @@
     * [Hidden SBC tags/features](Hidden-SBC-tags-features)
 
 * **Modding-relevant SE changes**
+    * [SE v203](SE-v203-modding-&-scripting-changes)
     * [SE v202](SE-v202-modding-&-scripting-changes)
     * [SE v201](SE-v201-modding-&-scripting-changes)
     * [SE v200](SE-v200-modding-&-scripting-changes)
