@@ -4,15 +4,15 @@ I compared the decompiled Space Engineers' game code for v203.022 b1 against v20
 
 ## For server admins (affects ModAPI too):
  - New session settings (sandbox_config.sbc)
-   - `UpdateRespawnDictionary` = false
+   - `UpdateRespawnDictionary` = false  
         Unknown, but it is set to true in the Space Standoff scenario.
-   - `BlueprintShare` = true
+   - `BlueprintShare` = true  
         Allows players to share blueprints with other online players (players can also turn it off for themselves in game settings).
-   - `BlueprintShareTimeout` = 30
+   - `BlueprintShareTimeout` = 30  
         Timeout between sharing blueprints.
-   - `PrefetchShapeRayLengthLimit` = 15000
+   - `PrefetchShapeRayLengthLimit` = 15000  
         Max distance weapons can interact with voxels.
-   - `EnemyTargetIndicatorDistance` = 20
+   - `EnemyTargetIndicatorDistance` = 20  
         Max distance to show enemy character indicator when aiming at them.
 
 
@@ -24,7 +24,7 @@ I compared the decompiled Space Engineers' game code for v203.022 b1 against v20
  - New Entity Components: `RotatingSubpartComponent`, `RandomMovementSubpartComponent`, `ParticleEntityComponent`, `LcdSurfaceComponent`, `MultiTextPanelComponent`.
  - Weapon definition's `<MissileAmmoData` tag got `RicochetSoundName` attribute.
  - Block definitions got `<WheelPlacementCollider>` tag (see wheel blocks).
- - Block definition's `<MountPoint` tag got `CouplingTag` and `AllowCouplingWithItself` attributes.
+ - Block definition's `<MountPoint` tag got `CouplingTag` and `AllowCouplingWithItself` attributes.  
      See [Hidden SBC tags/features @ Mountpoints features](https://github.com/THDigi/SE-ModScript-Examples/wiki/Hidden-SBC-tags-features#mountpoints)
  - `TextPanel` block definition got `<MaterialNamesToHideWhenOffline>` (see Holo LCD).
  - `TurretControlBlock` block definition got:
