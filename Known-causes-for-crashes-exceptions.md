@@ -327,7 +327,8 @@ Exception occurred: System.AggregateException: One or more errors occurred. --->
 
 The message of "likely not a mod" is generally from adding PB scripts, ship blueprints or worlds as mods, but in this particular exception with `MyBlacklistSyntaxVisitor.VisitAttribute` it's caused by an attribute in C# code syntax.
 
-For example one that triggers this:
+One example that triggers this error:
 ```cs
-[MyEntityComponentDescriptor(typeof(MyObjectBuilder_CargoContainer), false), "SomeSubtype"]```
+[MyEntityComponentDescriptor(typeof(MyObjectBuilder_CargoContainer), false), "SomeSubtype"]
+```
 The MyEntityComponentDescriptor's closing paranthesis closes before the last string, which seems to break the game's script analyzer.
