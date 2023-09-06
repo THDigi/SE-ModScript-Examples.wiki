@@ -32,6 +32,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [NullReferenceException / MyAutopilotComponent.UpdateGyro](#NullReferenceException-MyAutopilotComponent-UpdateGyro)
 * [Value cannot be null / MyObjectFactory.GetProducedType](#ValueCannotBeNull-MyObjectFactory-GetProducedType)
 * [NullReferenceException / MySession.GatherVicinityInformation](#NullReferenceException-MySession-GatherVicinityInformation)
+* [Fatal error compiling / MyBlacklistSyntaxVisitor.VisitAttribute](#MyBlacklistSyntaxVisitor.VisitAttribute)
 
 # The known crashes/exceptions:
 
@@ -298,3 +299,35 @@ Thread:   1 ->     Exception occurred: System.NullReferenceException: Object ref
 One known cause is using a modded character in another world causing its subtype to be saved to *ActiveInventory.sbl* where it attempts to use it in all worlds, and causes this error when the modded character no longer exists.
 
 Workaround is to open ActiveInventory.sbl (it's XML, and it's in the `%appdata%/SpaceEngineers/Saves` folder), then change `<Model>` to be `Default_Astronaut` or `Default_Astronaut_Female`.
+
+
+---
+<a id="MyBlacklistSyntaxVisitor.VisitAttribute"></a>
+## Fatal error compiling / MyBlacklistSyntaxVisitor.VisitAttribute
+([Back to top](#top))
+
+```
+Fatal error compiling Steam:<ModName> - <FolderName>. This item is likely not a mod and should be removed from the mod list.
+Exception occurred: System.AggregateException: One or more errors occurred. ---> System.NullReferenceException: Object reference not set to an instance of an object.
+   at VRage.Scripting.MyBlacklistSyntaxVisitor.VisitAttribute(AttributeSyntax node)
+   at VRage.Scripting.MyBlacklistSyntaxVisitor.Visit(SyntaxNode node)
+...
+   at VRage.Scripting.MyScriptCompiler.<Compile>d__37.MoveNext()
+   --- End of inner exception stack trace ---
+   at System.Threading.Tasks.Task`1.GetResultCore(Boolean waitCompletionNotification)
+   at Sandbox.Game.World.MyScriptManager.Compile(IEnumerable`1 scriptFiles, String assemblyName, Boolean zipped, MyModContext context)
+   at Sandbox.Game.World.MyScriptManager.LoadScripts(String path, MyModContext mod)
+   at Sandbox.Game.World.MyScriptManager.LoadData()
+---> (Inner Exception #0) System.NullReferenceException: Object reference not set to an instance of an object.
+   at VRage.Scripting.MyBlacklistSyntaxVisitor.VisitAttribute(AttributeSyntax node)
+   at VRage.Scripting.MyBlacklistSyntaxVisitor.Visit(SyntaxNode node)
+...
+   at VRage.Scripting.MyScriptCompiler.<Compile>d__37.MoveNext()<---
+```
+
+The message of "likely not a mod" is generally from adding PB scripts, ship blueprints or worlds as mods, but in this particular exception with `MyBlacklistSyntaxVisitor.VisitAttribute` it's caused by an attribute in C# code syntax.
+
+For example one that triggers this:
+```cs
+[MyEntityComponentDescriptor(typeof(MyObjectBuilder_CargoContainer), false), "SomeSubtype"]```
+The MyEntityComponentDescriptor's closing paranthesis closes before the last string, which seems to break the game's script analyzer.
