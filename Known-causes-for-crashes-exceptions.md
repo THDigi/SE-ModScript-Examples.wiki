@@ -15,6 +15,8 @@ If you're a player then first you need to identify if it's a mod causing the cra
 
 If you are a modder and the error is not in the list, you should ask in [Keen's Discord server](https://discord.com/invite/keenswh) at #modding-programming if you're using C#, or #modding-art-sbc if you're doing only SBC stuff.
 
+
+
 <a id="top"></a>
 ## Quick navigation
 
@@ -33,6 +35,9 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [Value cannot be null / MyObjectFactory.GetProducedType](#ValueCannotBeNull-MyObjectFactory-GetProducedType)
 * [NullReferenceException / MySession.GatherVicinityInformation](#NullReferenceException-MySession-GatherVicinityInformation)
 * [Fatal error compiling / MyBlacklistSyntaxVisitor.VisitAttribute](#MyBlacklistSyntaxVisitor.VisitAttribute)
+* [ArgumentNullException at InitBlockGroups](#ArgumentNullException-at-InitBlockGroups)
+
+
 
 # The known crashes/exceptions:
 
@@ -49,6 +54,8 @@ Thread:   1 ->  Exception occurred: System.IndexOutOfRangeException: Index was o
 ```
 
 Caused by having a conveyor dummy span over multiple directions.
+
+
 
 ---
 <a id="KeyNotFoundException-MyResourceDistributorComponent-GetTypeIndex"></a>
@@ -72,6 +79,8 @@ Caused when all these are true:
 2. A GasGenerator block that does not have oxygen in its definitions.
 3. Said GasGenerator being placed on a grid that does not have any oxygen-related blocks (placing it in mid-air qualifies).
 
+
+
 ---
 <a id="ArgumentNullException-MyBillboardRenderer-GatherInternal"></a>
 ## ArgumentNullException / MyBillboardRenderer.GatherInternal
@@ -87,6 +96,8 @@ Parameter name: key
 ```
 
 A transparent material definition's file doesn't actually exist.
+
+
 
 ---
 <a id="NullReferenceException-PasteGridData-Callback"></a>
@@ -104,6 +115,8 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 One cause can be that there's an armor skin id that no longer exists, on the blocks in the pasted grid.
 
 There may be lots of other causes as this code does lots of things and the error is one of the most common kinds of errors.
+
+
 
 ---
 <a id="MOD_CRITICAL_ERROR-MyCubeBlockDefinition-Init"></a>
@@ -125,6 +138,8 @@ Sandbox.Game
 Most common one with this is that a block's component subtype does not exist.
 
 But this `MyCubeBlockDefinition.Init()` in general is from a block definition being initialized, it is also only for the shared tags that are on all blocks, like `<Components>`, `<Mountpoints>`, build stages, etc.
+
+
 
 ---
 <a id="MOD_CRITICAL_ERROR-LOADED-ONLY-N-PHASES"></a>
@@ -168,6 +183,8 @@ This is caused by too many things, lots unknown, here's some known ones:
 - download corruption ([Fix to download corruption](https://gist.github.com/THDigi/6314052c53c7bb411eea24ab59522098)).
 - many other unknowns...
 
+
+
 ---
 <a id="Exception-loading-type-MyEmoteSwitcher"></a>
 ## Exception during loading of type : MyEmoteSwitcher
@@ -182,6 +199,8 @@ System.NullReferenceException: Object reference not set to an instance of an obj
 ```
 
 Caused by emote icon missing, apparently it is quite strict about those.
+
+
 
 ---
 <a id="IndexOutOfRangeException-MyHwBuffers-GetVertexBuffer"></a>
@@ -198,6 +217,8 @@ Thread:  22 ->  Exception occured: System.IndexOutOfRangeException: Index was ou
 
 One cause is model not UV mapped.
 
+
+
 ---
 <a id="KeyNotFoundException-MyMeshes-CreateSections"></a>
 ## KeyNotFoundException / MyMeshes.CreateSections
@@ -212,6 +233,8 @@ Thread:  10 ->  Exception occured: System.Collections.Generic.KeyNotFoundExcepti
 ...
 ```
 One cause is a model has UV maps but it's improperly unwrapped (zero size UV?)
+
+
 
 ---
 <a id="NRE-MyMotorSuspension-CanPlaceRotor"></a>
@@ -230,6 +253,8 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 
 Likely caused by the wheel model not having a collider.
 
+
+
 ---
 <a id="failed-to-save-world-Environment-GetStackTrace"></a>
 ## SaveFinished: failed to save the world / at System.Environment.GetStackTrace
@@ -245,6 +270,8 @@ Thread:   1 ->  SaveFinished: failed to save the world    at System.Environment.
 ```
 
 One cause is that the world name has a trailing space, check VRage log to see if it complains about being unable to write the screenshot.
+
+
 
 ---
 <a id="NullReferenceException-MyAutopilotComponent-UpdateGyro"></a>
@@ -262,6 +289,8 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 In Automatons Beta update (might not still be an issue later) the remote control blocks _require_ an entity component or enabling autopilot on them will crash the game.
 
 See EntityComponents.sbc for AutopilotComponent (and reminder that EntityContainers.sbc links components to blocks).
+
+
 
 ---
 <a id="ValueCannotBeNull-MyObjectFactory-GetProducedType"></a>
@@ -281,6 +310,8 @@ mscorlib
 This one can happen on any definition and it means its `TypeId` does not exist.  
 Mods cannot invent TypeId, only SubTypeId.
 
+
+
 ---
 <a id="NullReferenceException-MySession-GatherVicinityInformation"></a>
 ## NullReferenceException / MySession.GatherVicinityInformation
@@ -299,6 +330,7 @@ Thread:   1 ->     Exception occurred: System.NullReferenceException: Object ref
 One known cause is using a modded character in another world causing its subtype to be saved to *ActiveInventory.sbl* where it attempts to use it in all worlds, and causes this error when the modded character no longer exists.
 
 Workaround is to open ActiveInventory.sbl (it's XML, and it's in the `%appdata%/SpaceEngineers/Saves` folder), then change `<Model>` to be `Default_Astronaut` or `Default_Astronaut_Female`.
+
 
 
 ---
@@ -332,3 +364,24 @@ One example that triggers this error:
 [MyEntityComponentDescriptor(typeof(MyObjectBuilder_CargoContainer), false), "SomeSubtype"]
 ```
 The MyEntityComponentDescriptor's closing paranthesis closes before the last string, which seems to break the game's script analyzer.
+
+
+
+---
+<a id="ArgumentNullException-at-InitBlockGroups"></a>
+## ArgumentNullException at InitBlockGroups
+([Back to top](#top))
+
+```
+Thread:   1 ->  Error: Error during loading session:System.ArgumentNullException: Value cannot be null.
+Parameter name: key
+   at System.ThrowHelper.ThrowArgumentNullException(ExceptionArgument argument)
+   at System.Collections.Generic.Dictionary`2.FindEntry(TKey key)
+   at System.Collections.Generic.Dictionary`2.TryGetValue(TKey key, TValue& value)
+   at Sandbox.Definitions.MyDefinitionManager.InitBlockGroups()
+   at Sandbox.Definitions.MyDefinitionManager.LoadPostProcess()
+   at Sandbox.Definitions.MyDefinitionManager.LoadData(List`1 mods)
+...
+```
+
+Caused by a block definition without a `<BlockPairName>` declared.
