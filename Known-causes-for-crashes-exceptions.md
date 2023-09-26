@@ -35,7 +35,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [Value cannot be null / MyObjectFactory.GetProducedType](#ValueCannotBeNull-MyObjectFactory-GetProducedType)
 * [NullReferenceException / MySession.GatherVicinityInformation](#NullReferenceException-MySession-GatherVicinityInformation)
 * [Fatal error compiling / MyBlacklistSyntaxVisitor.VisitAttribute](#MyBlacklistSyntaxVisitor.VisitAttribute)
-* [ArgumentNullException at InitBlockGroups](#ArgumentNullException-at-InitBlockGroups)
+* [ArgumentNullException / MyDefinitionManager.InitBlockGroups](#ArgumentNullException-MyDefinitionManager.InitBlockGroups)
 
 
 
@@ -368,8 +368,8 @@ The MyEntityComponentDescriptor's closing paranthesis closes before the last str
 
 
 ---
-<a id="ArgumentNullException-at-InitBlockGroups"></a>
-## ArgumentNullException at InitBlockGroups
+<a id="ArgumentNullException-MyDefinitionManager.InitBlockGroups"></a>
+## ArgumentNullException / MyDefinitionManager.InitBlockGroups
 ([Back to top](#top))
 
 ```
