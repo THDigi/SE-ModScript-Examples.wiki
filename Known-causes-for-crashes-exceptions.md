@@ -135,9 +135,12 @@ Sandbox.Game
 ...
 ```
 
-Most common one with this is that a block's component subtype does not exist.
+This `MyCubeBlockDefinition.Init()` in general is from generic block definition being initialized, stuff that all blocks have.
 
-But this `MyCubeBlockDefinition.Init()` in general is from a block definition being initialized, it is also only for the shared tags that are on all blocks, like `<Components>`, `<Mountpoints>`, build stages, etc.
+Most common causes:
+- one or more component subtypes don't exist (if you use a component from another mod, have that mod be loaded before yours, by it being lower in the mods window list)
+- the `<CriticalComponent ... />` tag is not declared or its component also does not exist.
+- any of the other common block tags might be missing or have an unexpected value, ensure you're copying the vanilla counterpart for the block type you want to use, don't transform definitions from one type to another!
 
 
 
