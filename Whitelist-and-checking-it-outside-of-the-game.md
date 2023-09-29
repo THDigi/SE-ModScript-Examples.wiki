@@ -2,29 +2,31 @@
 
 The mod scripts obey a whitelist of types (and in some cases specific methods in types) so that they cannot access things outside of the game context or mess around with too many game internals. This list is pretty complicated.
 
-SE now has an official API docs site: [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html)  (this list is **incomplete**, for example `MyGunBase` doesn't show up there, aside from it not showing any .NET/C# stuff that is whitelisted)
+Official API docs site: [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html)  
+However this list is **incomplete** even in terms of SE's own objects, for example `MyGunBase` does not show up there.  
+It also does not include whitelisted .NET/C# things which there are plenty, like `System.Math` or `System.IO.Path`.
 
-Or alternatively you can see the full whitelist [from SEWhitelistDiagnostic's source](https://github.com/WhitePhoera/SEWhitelistDiagnostic/blob/master/SEWhitelistChecker/SEWhitelistChecker/ModData.cs)
+<br>
 
+To get an idea of how the whitelist looks like, you can take a look at [SEWhitelistDiagnostic's source](https://github.com/WhitePhoera/SEWhitelistDiagnostic/blob/master/SEWhitelistChecker/SEWhitelistChecker/ModData.cs) (which is slightly out-of-date as of SE v203).  
+It's not stored like that in game code.
+<details>
+<summary>If you wish to look at it using a decompiler then it's added to in 3 places:</summary>
 
-## Automated whitelist checking
+- `MyScriptWhitelist.ctor()`
+- `MySpaceGameCustomInitialization.InitIlChecker()`
+- `MySandboxGame.InitIlChecker()`
 
-There's an analyzer for Visual Studio 2017/2019 (also works in Rider, probably other IDEs that support analyzers too):
+</details>
 
-https://github.com/WhitePhoera/SEWhitelistDiagnostic
+## Checking whitelist automatically
 
-Usage explained there, download from its [Releases](https://github.com/WhitePhoera/SEWhitelistDiagnostic/releases) page.
+Analyzers for IDEs can be used to automatically check the current code for whitelist to let you know in realtime if a type/method/prop/etc is prohibited.
 
-##
+There's currently 2 analyzers which can be used in probably any IDE:
 
-DLLs you get from online sources are blocked by Windows, you can unblock them in rightclick -> Properties and check `Unblock`:
+- MDK2 Analyzer  
+The [VS setup guide](Visual-Studio-Setup) already includes this analyzer.  
+To add this to existing or older projects, rightclick project -> Manage NuGet packages then search for `Mal.Mdk2.Analyzers` and install it, done!
 
-![Image of rightclick properties on a blocked file](https://i.imgur.com/Xen5GmU.png)
-
-##
-
-Important: As somewhat mentioned by step 4 in the analyzer's github, you need to set the error level, otherwise it won't show anything.
-
-Configure it like so, you can pick whatever level you wish, I would recommend `Warning` to be less invasive when the analyzer inevitably gets out of date again =)
-
-![](https://i.imgur.com/YjRrnX3.png)
+- [SE Whitelist Diagnostic](https://github.com/WhitePhoera/SEWhitelistDiagnostic#readme)  
