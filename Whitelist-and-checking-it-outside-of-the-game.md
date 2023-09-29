@@ -2,7 +2,7 @@
 
 The mod scripts obey a whitelist of types (and in some cases specific methods in types) so that they cannot access things outside of the game context or mess around with too many game internals. This list is pretty complicated.
 
-SE now has an official API docs site: [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html)  (this list is **incomplete**, for example `MyGunBase` doesn't show up there)
+SE now has an official API docs site: [keensoftwarehouse.github.io](https://keensoftwarehouse.github.io/SpaceEngineersModAPI/api/index.html)  (this list is **incomplete**, for example `MyGunBase` doesn't show up there, aside from it not showing any .NET/C# stuff that is whitelisted)
 
 Or alternatively you can see the full whitelist [from SEWhitelistDiagnostic's source](https://github.com/WhitePhoera/SEWhitelistDiagnostic/blob/master/SEWhitelistChecker/SEWhitelistChecker/ModData.cs)
 
