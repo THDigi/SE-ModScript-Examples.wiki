@@ -6,7 +6,7 @@ Official API docs site: [keensoftwarehouse.github.io](https://keensoftwarehouse.
 However this list is **incomplete** even in terms of SE's own objects, for example `MyGunBase` does not show up there.  
 It also does not include whitelisted .NET/C# things which there are plenty, like `System.Math` or `System.IO.Path`.
 
-The actual whitelist patterns from the game: [Whitelist Overview](Whitelist-Overview) (and [PB API](Whitelist-Overview-PB-API) one too).
+The actual whitelist patterns from the game: [Whitelist Overview](Whitelist-Overview) (there's one for [PB API on MDK wiki](https://github.com/malware-dev/MDK-SE/wiki/Whitelist-Overview) too).
 
 <details>
 <summary>If you wish to look at it using a decompiler then it's added to in 3 places:</summary>
