@@ -9,6 +9,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Referencing assets from other mods](#referencing-assets-from-mods)
 - [Multiple Icons (stacked)](#multiple-icons)
 - [Remove definition](#remove-definition)
+- [Remove Blueprint from BlueprintClass](#remove-blueprints-from-bpclass)
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
 - [Block TypeId conveyor/LCD support](#blocktype-support)
@@ -99,6 +100,29 @@ Here's an example:
 ```
 
 NOTE: do not strip the definition of other tags, they still have to be validly processed and loaded before they're getting removed =) I know, it's weird.
+
+---
+
+<a id="remove-blueprints-from-bpclass"></a>
+## Remove Blueprint from BlueprintClass
+([Back to top](#top))
+
+It seems it is possible to remove an Entry from `<BlueprintClassEntries>` but the Enabled is a normal tag instead of an attribute.
+
+An example removing the gravity generator component blueprint from the assembler:
+
+```xml
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <BlueprintClassEntries>
+        <Entry Class="Components" BlueprintSubtypeId="GravityGeneratorComponent">   <!-- mind the ending with > not /> -->
+            <Enabled>false</Enabled>
+        </Entry>
+    </BlueprintClassEntries>
+</Definitions>
+```
+
+The tag ending with `/>` means it self-closes, so a `<Tag />` == `<Tag></Tag>`, but in this case `<Enabled>` has to go inside the `<Entry>` tag therefore it should not self-close, like shown above.
 
 ---
 
