@@ -116,7 +116,7 @@ I compared the decompiled Space Engineers' game code for v202.124 against v201.0
  - `IMyCubeGrid` got events: `OnGridBlockDamaged`, `OnTargetLocked`, `OnNaturalGravityChanged`, `SpeedChanged`, `OnMaxThrustChanged`, `OnBlockIntegrityChanged`.
 
  - `IMyGridControlSystem` got `CurrentShipController` (accessible from `grid.ControlSystem`).
- - `IMyGridGasSystem` got `ForcePressurize` (accessible from `grid.GasSystem`).
+ - `IMyGridGasSystem` got `ForcePressurize` (accessible from `grid.GasSystem`; **NOTE:** server-side only).
 
  - `IMySlimBlock` got `ComponentStack`, `BlockGeneralDamageModifier`, `IsMovedBySplit`.
  - `MyCubeBlock`'s `ResourceSink` setter is now accessible, got `GetEmissiveStateHashFromComponent`, `OnUpdateBeforenextFrame` events.
