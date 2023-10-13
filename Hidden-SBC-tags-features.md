@@ -479,8 +479,9 @@ There's also `<FuelProductionToCapacityMultiplier>` that is default 3600 if unde
 And while we're here...
 Reactor fuel formula:
 ```cs
-MaxFuelPerSecond = ((MaxPowerOutput / FuelProductionToCapacityMultiplier * Fuel_Ratio) / Fuel_Mass)
+MaxFuelPerSecond = ((MaxPowerOutput / FuelProductionToCapacityMultiplier * Ratio) / FuelItem_Mass)
 ```
+These are all in reactor's definition except for `FuelItem_Mass` which is the physical item's `<Mass>`. Ingots have 1kg and it's best to not mess with that because the game was designed with ores and ingots amounts being equivalent to mass.
 
 Hydrogen engine fuel formula:
 ```cs
