@@ -562,7 +562,8 @@ The 0.8 being the charge loss which is hardcoded.
 For standalone LCD (`<TypeId>TextPanel</TypeId>`) it has the render distance right in the block definition:
 ```xml
 <MaxScreenRenderDistance>180</MaxScreenRenderDistance>
-``` (and that is the default if undeclared)
+```
+(and that is the default if undeclared)
 
 For blocks that have a different purpose and just so happen to support LCDs, they don't have a setting in the block definition, however using EntityComponents one can change it.
 
