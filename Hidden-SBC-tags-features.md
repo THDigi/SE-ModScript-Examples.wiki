@@ -24,6 +24,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Undeclared Ratio for reactor + reactor&engine fuel formula](#undeclared-reactor)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
+- [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
@@ -551,6 +552,51 @@ Capacity = (RechargeDraw * 0.8) * (Time / 60 / 60)
 RechargeDraw = ((Capacity * 60 * 60) / Time) * (1 / 0.8)
 ```
 The 0.8 being the charge loss which is hardcoded.
+
+---
+
+<a id="change-multilcd-renderdistance"></a>
+## Change render distance on multi-LCD blocks
+([Back to top](#top))
+
+For standalone LCD (`<TypeId>TextPanel</TypeId>`) it has the render distance right in the block definition:
+```xml
+<MaxScreenRenderDistance>180</MaxScreenRenderDistance>
+``` (and that is the default if undeclared)
+
+For blocks that have a different purpose and just so happen to support LCDs, they don't have a setting in the block definition, however using EntityComponents one can change it.
+
+Here's an example of doing it to the big-screen cockpit:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <EntityContainers>
+        <Container>
+            <Id>
+                <TypeId>Cockpit</TypeId>
+                <SubtypeId>LargeBlockCockpit</SubtypeId>
+            </Id>
+            <DefaultComponents>
+                <Component BuilderType="MyObjectBuilder_LcdSurfaceComponent" ForceCreate="true"/>
+                <Component BuilderType="MyObjectBuilder_MultiTextPanelComponent" SubtypeId="LCD_500m" ForceCreate="true"/>
+            </DefaultComponents>
+        </Container>
+    </EntityContainers>
+
+    <EntityComponents>
+        <EntityComponent xsi:type="MyObjectBuilder_MultiTextPanelComponentDefinition">
+            <Id>
+                <TypeId>MultiTextPanelComponent</TypeId>
+                <SubtypeId>LCD_500m</SubtypeId>
+            </Id>
+            <MaxRenderDistance>500</MaxRenderDistance>
+        </EntityComponent>
+    </EntityComponents>
+
+</Definitions>
+```
 
 ---
 
