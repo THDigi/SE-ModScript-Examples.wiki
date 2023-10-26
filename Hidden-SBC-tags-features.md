@@ -1,6 +1,8 @@
 <a id="top"></a>
 Not all SBC tags are declared in vanilla files, this list has the ones I found/remembered.
 
+Feel free to ask me in the Keen discord about
+
 NOTE: All numbers are float (can have decimal points) unless otherwise specified in the comment next to it.
 
 NOTE: Boolean values should always be lower case, a `False` or `True` will throw XML errors.
@@ -13,6 +15,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
 - [Block TypeId conveyor/LCD support](#blocktype-support)
+- [Common block tags explained](#common-block-tags)
 - [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
 - [Undeclared tags on TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
@@ -187,6 +190,94 @@ The game will assign the textures from the voxel material to these models.
 
 ---
 
+<a id="common-block-tags"></a>
+## Common block tags explained
+([Back to top](#top))
+
+A few of the tags that are available on all blocks, their defaults and their function.
+
+```xml
+<!-- Any string that you can use on 2 blocks to pair them into being toggled between grid sizes with R/same-number.
+Should not be used on more than 1 block of each grid size and should not be omitted. The subtype without the size indicator is a good one to use.
+Also used by BlockLimits in world settings (usable in DS GUI).
+And also used by mechanical blocks (rotors/pistons/suspensions) as a target for <RotorTop>/etc instead of a subtypeId which is
+  important for "Add small top" from terminal to work.
+-->
+<BlockPairName></BlockPairName>
+
+<!-- decides if the block shows up in All Blocks; NOTE: gets overwritten by BlockVariantGroups.sbc -->
+<GuiVisible>true</GuiVisible>
+
+<!-- Defines the cell where the block is pivoted from when placing.
+If left undefined it will get calculated to a center-enough cell.
+WARNING: It should not be equal or larger than <Size>'s respective X/Y/Z values, or you end up with very weird bugs. -->
+<Center x="0" y="0" z="0" />
+
+<!-- if false, makes the block not have any collision, also does not provide mass to the grid -->
+<HasPhysics>true</HasPhysics>
+
+<IsStandAlone>true</IsStandAlone>
+<!-- if set to false, a grid cannot exist if it only has this block (or multiple blocks that also have this false).
+e.g. Removing an armor block that holds this block (which has IsStandAlone=false) would make this block vanish.
+NOTE: If HasPhysics is false then IsStandAlone should also be false! Otherwise you end up with non-grindable floating blocks. -->
+
+<!--
+This is one of those that has multiple purposes:
+- Damage from other thrusters: if it's <= 0.25 then the block doesn't get damaged by SmallGrid thrusters (LargeGrid ones damage everything).
+- For volumetric explosions: this multiplied by GeneralDamageMultiplier is used to divide block's integrity by it and then checks
+    against some  damage value (unclear if the raw one) before deciding if it gets deleted.
+    Also this is before DamageMultiplierExplosion is applied to the damage (which considering its default value makes it important).
+- For armor deformations: gets used as a multiplier of sorts.
+-->
+<DeformationRatio>1</DeformationRatio>
+
+<!-- A multiplier to grinding time (which is already half the welding time, so here 2 would make it identical) -->
+<DisassembleRatio>1</DisassembleRatio>
+
+<!-- a multiplier to all damage dealt to this block -->
+<GeneralDamageMultiplier>1</GeneralDamageMultiplier>
+
+<!-- a multiplier to explosion damage in some cases, see DeformationRatio's explanation above. -->
+<DamageMultiplierExplosion>7.0</DamageMultiplierExplosion>
+
+<!-- changes how subparts are targetted by using mostly detector area for line intersection... easier to see it in action in game -->
+<EnableUseObjectSimpleTargeting>false</EnableUseObjectSimpleTargeting>
+
+<!-- Another one that affects multiple things:
+- Placing this block: `false` would collide with nearby objects using the boundingbox; `true` would use the visual model which allows tighter fit.
+- Placing on this block: `false` would use a mix of collider+model to determine if you're aiming at it; `true` uses only the visual model.
+Downside of `true` is that you'll have a harder time aiming at some models (e.g. conveyor tube being hollow will require you to aim at the frame).
+Also causes a fake error model error in log/F11 menu =)
+-->
+<UseModelIntersection>false</UseModelIntersection>
+
+<!-- Usable by deformable armor to provide the model set for edges. See Edges.sbc for values (their subtypes). -->
+<EdgeType></EdgeType>
+
+<!-- This defaults to null if it's not declared so here's the non-null syntax instead.
+It offsets where blocks aim at this block.
+For example used by vanilla artillery because it's shorter than the boundingbox center so turrets would miss trying to shoot it.
+-->
+<AimingOffset>
+  <X>0</X>
+  <Y>0</Y>
+  <Z>0</Z>
+</AimingOffset>
+
+<!-- This is a 3-value bool:
+null (undeclared) = uses mount points for airtightness
+true = makes block airtight on all sides
+false = makes block not airtight at all
+-->
+<IsAirTight>false</IsAirTight>
+```
+
+Tags that do absolutely nothing.  
+These exist in game code and might be in some SBCs, just listing them here in case people search:  
+`<DamageThreshold>`, `<DetonateChance>`
+
+---
+
 <a id="undeclared-ammo"></a>
 ## Undeclared tags on Ammo (Ammos.sbc)
 ([Back to top](#top))
@@ -345,7 +436,9 @@ The way LightningRod ones work is it simply chooses the one that matches the gri
 ([Back to top](#top))
 
 ```xml
-<SensorOffset>0</SensorOffset> <!-- shifts center of welding/grinding sphere forwards/backwards; if model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
+<!-- Shifts center of welding/grinding sphere forwards/backwards.
+If model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
+<SensorOffset>0</SensorOffset>
 ```
 
 ---
@@ -419,7 +512,9 @@ I'm just gonna post all of them, with their types and default values:
 <InitialLinearVelocity x="0" y="0" z="0" />
 <InitialAngularVelocity x="0" y="0" z="0" />
 
-<HelpTextLocalizationId></HelpTextLocalizationId> <!-- string value, defaults null; can be language ID or the text directly, shows in a popup when selected. Note that the popup is not visible for planets that have more than 1 respawnship available for them. -->
+<!-- string value, defaults null; can be language ID or the text directly, shows in a popup when selected.
+Note that the popup is not visible for planets that have more than 1 respawnship available for them. -->
+<HelpTextLocalizationId></HelpTextLocalizationId>
 
 <UseForSpace>false</UseForSpace>
 
@@ -527,7 +622,9 @@ And here's all the tags supported by MyObjectBuilder_InventoryComponentDefinitio
 <Volume>3.40282347e+38</Volume> <!-- default is float.MaxValue; if Size is declared then it will override this -->
 <Mass>3.40282347e+38</Mass> <!-- default is float.MaxValue -->
 <RemoveEntityOnEmpty>false</RemoveEntityOnEmpty> <!-- used by temporary inventories like dead character's backpack -->
-<MultiplierEnabled>true</MultiplierEnabled> <!-- turning this off *should* prevent volume and mass from being affected by multiplier (ship or character, depending on which it's applied to) -->
+
+<!-- turning this off *should* prevent volume and mass from being affected by multiplier (ship or character, depending on which it's applied to) -->
+<MultiplierEnabled>true</MultiplierEnabled>
 <MaxItemCount>2147483647</MaxItemCount> <!-- default is int.MaxValue -->
 
 <!-- this defaults to null which means allow all items. instead I'll just show all the possible options: -->
