@@ -453,8 +453,9 @@ The self-explanatory ones along with their defaults:
 <HealingAllowed>true</HealingAllowed>
 <RefuelAllowed>true</RefuelAllowed>
 <SuitChangeAllowed>true</SuitChangeAllowed>
-<ForceSuitChangeOnRespawn>false</ForceSuitChangeOnRespawn>
 <SpawnWithoutOxygenEnabled>true</SpawnWithoutOxygenEnabled>
+<ForceSuitChangeOnRespawn>false</ForceSuitChangeOnRespawn>
+<RespawnSuitName></RespawnSuitName> <!-- character's <Name> not subtypeId -->
 ```
 
 You can also define what "suits" (characters) can be equipped using this block:
