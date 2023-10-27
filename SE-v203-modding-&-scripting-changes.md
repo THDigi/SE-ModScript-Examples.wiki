@@ -5,6 +5,8 @@ I compared the decompiled Space Engineers' game code for v203.505 against v202.1
 ## For server admins (affects ModAPI too):
  - v203.505
    - World settings got `<EnableTrashSettingsPlatformOverride>`, game's description of it: "Enable trash settings to be overriden by console specific settings"
+   - `<SyncDistance>` is capped to 2000 for crossplay dedicated servers.
+   - `<ViewDistance>` gets capped to 7000 for console clients (not sure what that means if it's larger and a PC player joins, they probably don't have it capped?).
 
  - New session settings (sandbox_config.sbc)
    - `UpdateRespawnDictionary` = false  
