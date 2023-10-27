@@ -1,8 +1,11 @@
-I compared the decompiled Space Engineers' game code for v203.022 b1 against v202.124 and this is what I found that is relevant to modding and scripting (including PB).
+I compared the decompiled Space Engineers' game code for v203.505 against v202.124 and this is what I found that is relevant to modding and scripting (including PB).
 
 
 
 ## For server admins (affects ModAPI too):
+ - v203.505
+   - World settings got `<EnableTrashSettingsPlatformOverride>`, game's description of it: "Enable trash settings to be overriden by console specific settings"
+
  - New session settings (sandbox_config.sbc)
    - `UpdateRespawnDictionary` = false  
         Unknown, but it is set to true in the Space Standoff scenario.
@@ -18,6 +21,15 @@ I compared the decompiled Space Engineers' game code for v203.022 b1 against v20
 
 
 ## SBC modding/modelling (affects modAPI too)
+ - v203.505
+    - Ammo BasicProperties got `<EndOfLifeEffect>` and `<EndOfLifeSound>`.
+    - Ammo MissileProperties got `<ExplosionFlags>` (nullable MyExplosionFlags, defaults null).
+        - Values: `CREATE_DEBRIS` `AFFECT_VOXELS` `APPLY_FORCE_AND_DAMAGE` `CREATE_DECALS` `FORCE_DEBRIS` `CREATE_PARTICLE_EFFECT` `CREATE_SHRAPNELS` `APPLY_DEFORMATION` `CREATE_PARTICLE_DEBRIS` `FORCE_CUSTOM_END_OF_LIFE_EFFECT`
+        - Multiple values can be present, separated by space (the above line has spaces so it can be copied to get all values).
+        - NOTE: `CREATE_PARTICLE_EFFECT` seems to be forcely added if the explosion is NOT a self-destruct (from travelling to far or triggered by a mod).
+        - If undefined/null, the missile falls back to: `AFFECT_VOXELS` `APPLY_FORCE_AND_DAMAGE` `CREATE_DECALS` `CREATE_SHRAPNELS` `APPLY_DEFORMATION` `CREATE_PARTICLE_DEBRIS`
+
+
  - Breaking changes:
     - Missile ammo definition's `<MissileRicochetAngle>` was replaced by `<MissileMinRicochetAngle>` and `<MissileMaxRicochetAngle>`.
     - Missile ammo definition's `<MissileRicochetProbability>` was replaced by `<MissileMinRicochetProbability>` and `<MissileMaxRicochetProbability>`.
@@ -59,6 +71,14 @@ I compared the decompiled Space Engineers' game code for v203.022 b1 against v20
 
 
 ## ModAPI:
+ - v203.505
+   - Breaking Change: `MyExplosionFlags` was moved to a different dll and is prohibited because of it.
+   - `MyExplosionFlags` got `FORCE_CUSTOM_END_OF_LIFE_EFFECT`.
+   - `MyParticlesManager.TryCreateParticleEffect()` got a `int keepXFramesAhead = 0` parameter.
+   - `MyExplosionInfo` got `GetCueByExplosionType()` and `GetExplosionEffect()`.
+   - `MyExplosionInfoSimplified` got `CustomSound` field.
+   - `MySoundPair` got `GetCueName()`.
+
  - New objects:
    - `IMyEntityComponentContainer`
    - `IMyResourceSinkComponent`
