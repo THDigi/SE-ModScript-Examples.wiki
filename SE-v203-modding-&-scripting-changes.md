@@ -74,7 +74,6 @@ I compared the decompiled Space Engineers' game code for v203.505 against v202.1
 
 ## ModAPI:
  - v203.505
-   - Breaking Change: `MyExplosionFlags` was moved to a different dll and is prohibited because of it.
    - `MyExplosionFlags` got `FORCE_CUSTOM_END_OF_LIFE_EFFECT`.
    - `MyParticlesManager.TryCreateParticleEffect()` got a `int keepXFramesAhead = 0` parameter.
    - `MyExplosionInfo` got `GetCueByExplosionType()` and `GetExplosionEffect()`.
