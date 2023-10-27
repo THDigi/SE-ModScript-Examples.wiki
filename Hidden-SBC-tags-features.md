@@ -293,6 +293,8 @@ Straightforward, here's all the tags available to ammo.
 <PhysicalMaterial></PhysicalMaterial> <!-- (both) subtypeId from PhysicalMaterials.sbc, also see MaterialProperties.sbc for behaviors -->
 <ExplosiveDamageMultiplier>1</ExplosiveDamageMultiplier> <!-- (both) as a magazine in a container, this determines if that container explodes when destroyed -->
 <IsExplosive>false</IsExplosive> <!-- not used by game code -->
+<EndOfLifeEffect></EndOfLifeEffect> <!-- particle subtypeId that triggers when projectile/missile reaches its end of travel without hitting anything -->
+<EndOfLifeSound></EndOfLifeSound> <!-- same trigger as above but an audio subtypeId instead -->
 ```
 
 **Projectile ammo (`<ProjectileProperties>`):**
@@ -323,6 +325,12 @@ Straightforward, here's all the tags available to ammo.
 <MissileMass>0</MissileMass> <!-- in kg like everywhere else -->
 <MissileModelName></MissileModelName> <!-- path to model .mwm, defaults null but should probably not be left as such -->
 <MissileTrailEffect>Smoke_Missile</MissileTrailEffect> <!-- particle subtypeId -->
+
+<!-- Flags given to the explosion. The listed options are the default if this is null or undeclared. -->
+<ExplosionFlags>AFFECT_VOXELS APPLY_FORCE_AND_DAMAGE CREATE_DECALS CREATE_SHRAPNELS APPLY_DEFORMATION CREATE_PARTICLE_DEBRIS</ExplosionFlags>
+<!-- All possible values: CREATE_DEBRIS AFFECT_VOXELS APPLY_FORCE_AND_DAMAGE CREATE_DECALS FORCE_DEBRIS CREATE_PARTICLE_EFFECT CREATE_SHRAPNELS APPLY_DEFORMATION CREATE_PARTICLE_DEBRIS FORCE_CUSTOM_END_OF_LIFE_EFFECT -->
+<!-- NOTE: CREATE_PARTICLE_EFFECT seems to be forcefully added if the explosion is NOT a self-destruct (from travelling to far or triggered by a mod). -->
+
 ```
 
 ---
