@@ -28,6 +28,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
+- [Audio.sbc tags explained](#audio-sbc)
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
@@ -704,6 +705,170 @@ Here's an example of doing it to the big-screen cockpit:
 
 </Definitions>
 ```
+
+---
+
+<a id="audio-sbc"></a>
+## Audio.sbc tags explained
+([Back to top](#top))
+
+All the tags, their defaults and explanations on the ones I researched... but brace yourself, there's various quirks which is why there's comments galore below.
+
+```xml
+<Sound>
+    <Id>
+        <TypeId>MyObjectBuilder_AudioDefinition</TypeId>
+        <SubtypeId>ArcGreatSoundTM</SubtypeId>
+<!-- Something important about audio subtypes is the Arc or Real prefix, they pair 2 sounds into one!
+
+From the perspective of something that plays sound you can have 2 approaches:
+
+1. Can give it the exact subtypeId and it will use that one sound for both realistic and arcade contexts.
+  The game applies filters to sounds played in realistic mode so it is perfectly fine to have just one sound.
+
+2. Can also have 2 different audio definitions in that one pair.
+To do this you input the sound without the Arc or Real prefix and it will look for the name with those prefixes.
+
+To summarize with an example:
+If a block looks for GreatSoundTM, then the game first looks for that exact ID,
+  if it can't find it then it grabs ArcGreatSoundTM and RealGreatSoundTM (no matter if they exist, so careful there).
+
+NOTE: The sound stored as arcade is still used if realistic sound is enabled in world, when sound needs
+  to be crystal clear (atmosphere, pressurized area, etc).
+-->
+    </Id>
+
+<!-- Can't tell what this affects, aside from 2 specific values: Music (exact case) and HUD (case insensitive).
+Music it will enable <DynamicMusic*> tags from below.
+Then there's 3 internal pools of playback (which probably control how many sounds can be played at the same time?),
+  2 of which are HUD and Music, the 3rd is everything else. -->
+    <Category>BLOCK</Category> <!-- string -->
+
+<!-- Multiplier to the volume provided by the files.
+Can get overwritten by the sound emitter (via CustomVolume). 
+Additive with <VolumeVariation> and it can't be smaller than 0 or larger than 1 after that. -->
+    <Volume>1.0</Volume>
+
+<!-- Random -1 to 1 multiplied by this then multiplied by 0.07.
+Then is added to <Volume> (or custom volume) and capped between 0 and 1. -->
+    <VolumeVariation>0</VolumeVariation>
+
+<!-- Whether the sound can be looped -->
+    <Loopable>true</Loopable>
+
+<!-- Max distance that the sound will be heard from -->
+    <MaxDistance>100</MaxDistance>
+
+<!-- Sound will not start playing if source is further than this -->
+    <UpdateDistance>110</UpdateDistance>
+
+
+<!-- The actual files that are going to be played.
+It's a list so you can add however many <Wave ...> you want. -->
+    <Waves>
+<!-- If there's multiple <Wave> tags then it will pick one at random per playback. To increase chance of some, define it/them multiple times.
+There's only 2 values for Type attribute:
+- "D3" is for sound in 3D space, requires mono.
+- "D2" is for sound that is played in both speakers with no distance, can be stereo. -->
+        <Wave Type="D3">
+
+<!-- The following tags are all optional but you should have at least one.
+For looping sounds: <Start> triggers once when it begins, then <Loop> gets repeated, and when stopped it plays <End>.
+For non-looping just use <Start> only
+
+They're what point to the actual .wav or .xwm files and path starts from the mod's folder (for audio files in the mod itself).
+e.g. <Start>Audio\YourFile.wav</Start> for %appdata%\SpaceEngineers\Mods\YourMod\Audio\YourFile.wav
+
+However if you wish to use an audio file from the game, because of weird design you cannot without tricks, and even then you can only reference .wav files.
+To do that you have to use the same relative path as in their audio SBC (without Audio\ prefix) and simply remove .wav extension from the file.
+This will trigger a warning in F11 menu but there's really no other way to do this short of copying the file which is not ideal. -->
+            <Start></Start>
+            <Loop></Loop>
+            <End></End>
+
+        </Wave>
+    </Waves>
+
+
+<!-- Different audio definitions that play when source is far.
+It's a list so you can add however many <DistantSound ... /> you want.
+NOTE: Defining order is important, smallest distances first! -->
+    <DistantSounds>
+
+<!-- Distance = minimum distance for the sound to be replaced by this entry.
+DistanceCrossfade = minimum distance to play both sounds mixed, volume of each depends on distance ratio.
+  DistanceCrossfade should be smaller than Distance.
+Sound = audio definition subtypeId to play (same rules with Arc/Real prefix as explained in SubtypeId above).
+-->
+        <DistantSound Distance="50" DistanceCrossfade="-1" Sound="" />
+
+    </DistantSounds>
+
+
+<!-- Time (in game ticks) that this same sound cannot be played again within.
+When 2+ sounds play at the same time synchronized their volume increases, this is to mitigate that.
+-1 to disable, 0 to prevent this sound from playing again within 16.667ms of starting, 2 = 33.333ms, etc.
+Because game runs at 60 ticks per game second. -->
+    <PreventSynchronization>-1</PreventSynchronization> <!-- integer -->
+
+<!-- Prevents this sound from having this many active playbacks at once, 0 = infinite. -->
+    <SoundLimit>0</SoundLimit> <!-- integer -->
+
+<!-- Offsets the sound's pitch in semitones, 0 to not change. -->
+    <Pitch>0.0</Pitch>
+
+<!-- A random value from -1 to 1 is multiplied by this value then divided by 100.
+The resulting value is in semitones and added to the same value that <Pitch> is used on. -->
+    <PitchVariation>0.0</PitchVariation>
+
+<!-- If set to true, it ignores both <Pitch> and <PitchVariation> -->
+    <DisablePitchEffects>false</DisablePitchEffects>
+
+<!-- When this sound plays, it adds the amount towards the specified music category.
+Once the <DynamicMusicCategory> reaches some internal counter it triggers a random music from that.
+The values that can be used as music category here are hardcoded: LightFight, HeavyFight, Building, Danger
+Light and heavy fight ones trigger when their respective amount reaches 100, but heavy adds to both light and heavy internal counters.
+Building internal counter needs to reach 7000 to trigger.
+Danger one ignores <DynamicMusicAmount> and seems related to meteor shower.
+For this to be used, <DynamicMusicCategory> needs to be not empty and <DynamicMusicAmount> to be higher than 0 (even if using Danger category).
+-->
+    <DynamicMusicCategory></DynamicMusicCategory> <!-- values: LightFight, HeavyFight, Building, Danger -->
+    <DynamicMusicAmount>0</DynamicMusicAmount> <!-- integer -->
+
+<!-- For these to be used, <Category> needs to be set to Music
+Both of these names can be invented from what I can tell, aside from that I don't know how these work, see Audio_music.sbc for hints. -->
+    <MusicCategory></MusicCategory> <!-- string, inventable -->
+    <TransitionCategory></TransitionCategory> <!-- string, inventable -->
+
+<!-- Likely useful for large sounds to avoid storing them in memory and instead read them live from the drive. -->
+    <StreamSound>false</StreamSound>
+
+<!-- They're pointing to subtypes in AudioEffects.sbc and the Arcade/Realistic part is for the specific sound mode in the world -->
+    <ArcadeFilter></ArcadeFilter> <!-- string, subtypeId -->
+    <RealisticFilter></RealisticFilter> <!-- string, subtypeId -->
+<!-- NOTE: the game automatically adds some filters to sounds in realistic sound mode regardless of these -->
+
+<!-- Makes it always pick the realistic from the sound pair (see subtype description above to understand) -->
+    <AlwaysUseOneMode>false</AlwaysUseOneMode>
+
+<!-- Likely related to the automatic filters provided by realistic sound mode -->
+    <CanBeSilencedByVoid>true</CanBeSilencedByVoid>
+    <ModifiableByHelmetFilters>true</ModifiableByHelmetFilters>
+
+<!-- A multiplier to <Volume> only if the sound itself is realistic (Real prefix)... seems pointless? -->
+    <RealisticVolumeChange>1.0</RealisticVolumeChange>
+
+
+<!-- Seem to not be used at all by the game, they still exist in the definition code so here they are xD -->
+    <VolumeCurve>Custom_1</VolumeCurve> <!-- Available values: Linear, Quadratic, Poly2, Custom_1 -->
+    <UseOcclusion>false</UseOcclusion>
+    <Alternative2D></Alternative2D> <!-- string -->
+</Sound>
+```
+
+A few other things worth mentioning about sounds in SE:  
+- Can use either .wav or .xwm, wav is not compressed while .xwm is but it's not ideal for seamless loops because the compression leaves some empty sound at the end.
+- If you want to use .xwm then use the xWMAencode.exe that comes with SE or SE SDK, don't use Skyrim's or whatever else.
 
 ---
 
