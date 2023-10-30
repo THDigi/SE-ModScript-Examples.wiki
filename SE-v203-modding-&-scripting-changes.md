@@ -26,10 +26,7 @@ I compared the decompiled Space Engineers' game code for v203.505 against v202.1
  - v203.505
     - Ammo BasicProperties got `<EndOfLifeEffect>` and `<EndOfLifeSound>`.
     - Ammo MissileProperties got `<ExplosionFlags>` (nullable MyExplosionFlags, defaults null).
-        - Values: `CREATE_DEBRIS` `AFFECT_VOXELS` `APPLY_FORCE_AND_DAMAGE` `CREATE_DECALS` `FORCE_DEBRIS` `CREATE_PARTICLE_EFFECT` `CREATE_SHRAPNELS` `APPLY_DEFORMATION` `CREATE_PARTICLE_DEBRIS` `FORCE_CUSTOM_END_OF_LIFE_EFFECT`
-        - Multiple values can be present, separated by space (the above line has spaces so it can be copied to get all values).
-        - NOTE: `CREATE_PARTICLE_EFFECT` seems to be added if the missile is not destroyed by other means (impacting safezone, destroyed by other explosions, destroyed by mods).
-        - If undefined/null, the missile falls back to: `AFFECT_VOXELS` `APPLY_FORCE_AND_DAMAGE` `CREATE_DECALS` `CREATE_SHRAPNELS` `APPLY_DEFORMATION` `CREATE_PARTICLE_DEBRIS`
+        - For more info: [Hidden SBC tags/features @ Undeclared tags on Ammo (Ammos.sbc)](https://github.com/THDigi/SE-ModScript-Examples/wiki/Hidden-SBC-tags-features#undeclared-ammo)
 
 
  - Breaking changes:
