@@ -326,13 +326,25 @@ Straightforward, here's all the tags available to ammo.
 <MissileMass>0</MissileMass> <!-- in kg like everywhere else -->
 <MissileModelName></MissileModelName> <!-- path to model .mwm, defaults null but should probably not be left as such -->
 <MissileTrailEffect>Smoke_Missile</MissileTrailEffect> <!-- particle subtypeId -->
-
-<!-- Flags given to the explosion. The listed options are the default if this is null or undeclared. -->
+<!-- these are defaults if null or undeclared; see explanations below. -->
 <ExplosionFlags>AFFECT_VOXELS APPLY_FORCE_AND_DAMAGE CREATE_DECALS CREATE_SHRAPNELS APPLY_DEFORMATION CREATE_PARTICLE_DEBRIS</ExplosionFlags>
-<!-- All possible values: CREATE_DEBRIS AFFECT_VOXELS APPLY_FORCE_AND_DAMAGE CREATE_DECALS FORCE_DEBRIS CREATE_PARTICLE_EFFECT CREATE_SHRAPNELS APPLY_DEFORMATION CREATE_PARTICLE_DEBRIS FORCE_CUSTOM_END_OF_LIFE_EFFECT -->
-<!-- NOTE: CREATE_PARTICLE_EFFECT seems to be forcefully added if the explosion is NOT a self-destruct (from travelling to far or triggered by a mod). -->
-
 ```
+These flags affect the explosion caused by `<MissileExplosionDamage>`. Penetration pool (`<MissileHealthPool>`) is not affected by these flags.  
+
+All possible values: `CREATE_DEBRIS` `AFFECT_VOXELS` `APPLY_FORCE_AND_DAMAGE` `CREATE_DECALS` `FORCE_DEBRIS` `CREATE_PARTICLE_EFFECT` `CREATE_SHRAPNELS` `APPLY_DEFORMATION` `CREATE_PARTICLE_DEBRIS` `FORCE_CUSTOM_END_OF_LIFE_EFFECT`  
+
+Each flag's purpose:
+- `APPLY_FORCE_AND_DAMAGE` determines if the explosion deals any damage.  
+Unsure what "force" means here, it doesn't prevent `<BackkickForce>` nor the physical impact of the missile from pushing things.
+- `AFFECT_VOXELS` damages voxels but only if `APPLY_FORCE_AND_DAMAGE` is also present and voxel destruction is allowed in world.  
+NOTE: `AdaptiveSimulation` world setting can make explosions not damage voxels if CPU is >90%.
+- `CREATE_PARTICLE_EFFECT` decides if the explosion makes a primary particle effect.  
+NOTE: this flag seems to be automatically added if the missile is not destroyed by other means (impacting safezone, destroyed by other explosions, destroyed by mods).  
+- `CREATE_PARTICLE_DEBRIS` spawns a secondary particle effect: `Explosion_Debris` (hardcoded).
+- `CREATE_DEBRIS` spawns some model debris flying randomly outwards, only on hitting an entity. Amount of them depends on the explosion volume.
+- `FORCE_CUSTOM_END_OF_LIFE_EFFECT` allows `<EndOfLifeEffect>` and `<EndOfLifeSound>` to be used.
+- Seem to be not used: `CREATE_DECALS`, `FORCE_DEBRIS`, `CREATE_SHRAPNELS`
+
 
 ---
 
