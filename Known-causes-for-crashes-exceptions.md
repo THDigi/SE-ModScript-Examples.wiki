@@ -36,6 +36,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [NullReferenceException / MySession.GatherVicinityInformation](#NullReferenceException-MySession-GatherVicinityInformation)
 * [Fatal error compiling / MyBlacklistSyntaxVisitor.VisitAttribute](#MyBlacklistSyntaxVisitor.VisitAttribute)
 * [ArgumentNullException / MyDefinitionManager.InitBlockGroups](#ArgumentNullException-MyDefinitionManager.InitBlockGroups)
+* [NullReferenceException / MyBlockBuilderBase.AddFastBuildModelWithSubparts](#NullReferenceException-MyBlockBuilderBase.AddFastBuildModelWithSubparts)
 
 
 
@@ -388,3 +389,20 @@ Parameter name: key
 ```
 
 Caused by a block definition without a `<BlockPairName>` declared.
+
+
+---
+<a id="NullReferenceException-MyBlockBuilderBase.AddFastBuildModelWithSubparts"></a>
+## NullReferenceException / MyBlockBuilderBase.AddFastBuildModelWithSubparts
+([Back to top](#top))
+
+```
+Thread:   1 ->  Exception occurred: System.NullReferenceException: Object reference not set to an instance of an object.
+   at Sandbox.Game.Entities.MyBlockBuilderBase.AddFastBuildModelWithSubparts(MatrixD& matrix, List1 matrices, List1 models, MyCubeBlockDefinition blockDefinition, Single gridScale)
+   at Sandbox.Game.Entities.MyCubeBuilder.AddFastBuildModels(MatrixD baseMatrix, Matrix& localMatrixAdd, List1 matrices, List1 models, MyCubeBlockDefinition definition, Nullable1 startBuild, Nullable1 continueBuild)
+   at Sandbox.Game.Entities.MyCubeBuilder.UpdateGizmo_Grid(MyGizmoSpaceProperties gizmoSpace, Boolean add, Boolean remove, Boolean draw)
+   at Sandbox.Game.Entities.MyCubeBuilder.UpdateGizmos(Boolean addPos, Boolean removePos, Boolean draw)
+...
+```
+
+One known cause for this is `<MirroringBlock>` not being the same type as the held block.
