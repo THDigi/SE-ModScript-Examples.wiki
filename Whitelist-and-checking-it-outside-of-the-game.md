@@ -25,6 +25,7 @@ There's currently 2 analyzers which can be used in probably any IDE:
 
 - MDK2 Analyzer  
 The [VS setup guide](Visual-Studio-Setup) already includes this analyzer.  
-To add this to existing or older projects, rightclick project -> Manage NuGet packages then search for `Mal.Mdk2.Analyzers` and install it, done!
+To add this to existing or older projects, rightclick project -> Manage NuGet packages then search for `Mal.Mdk2.ModAnalyzers` and install it, done!
 
 - [SE Whitelist Diagnostic](https://github.com/WhitePhoera/SEWhitelistDiagnostic#readme)  
+No longer maintained.
