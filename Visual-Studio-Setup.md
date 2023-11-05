@@ -24,7 +24,7 @@ The .NET standard/core one:
 
 ![](Assets/NewProject.png)
 
-You might've noticed we're not making a .NET Framework project, that's because we also want the newer .NET SDK .csproj format which is nicer to use in some ways, but it also makes it way easier to use the MDK2 analyzer.
+You might've noticed we're not making a .NET Framework project, that's because we also want the newer .NET SDK .csproj format which is nicer to use in some ways, but it also makes it way easier to use the MDK2 mod analyzer.
 
 2. ## In the 2nd window it's up to you
 
@@ -57,7 +57,7 @@ Once project is created and loaded, double-click the project to open the .csproj
 
 ![](Assets/DoubleClickProject.png)
 
-Note that it will automatically download the latest version of MDK2 analyzer through NuGet, if you don't want it you can remove its ItemGroup from the XML.
+Note that it will automatically download the latest version of MDK2 mod analyzer through NuGet, if you don't want it you can remove its ItemGroup from the XML.
 
 Then replace its contents with:
 
@@ -75,7 +75,7 @@ Then replace its contents with:
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mal.Mdk2.Analyzers" Version="*" />
+    <PackageReference Include="Mal.Mdk2.ModAnalyzers" Version="*" />
   </ItemGroup>
 
   <ItemGroup>
