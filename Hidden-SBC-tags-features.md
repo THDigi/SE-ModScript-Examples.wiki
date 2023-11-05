@@ -17,7 +17,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Block TypeId conveyor/LCD support](#blocktype-support)
 - [Common block tags explained](#common-block-tags)
 - [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
-- [Undeclared tags on TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
+- [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
 - [Undeclared tags for Radio Antenna](#undeclared-radioantenna)
 - [Undeclared tags on Decoy](#undeclared-decoy)
@@ -349,7 +349,7 @@ NOTE: this flag seems to be automatically added if the missile is not destroyed 
 ---
 
 <a id="undeclared-targetlockingcomp"></a>
-## Undeclared tags on TargetLockingComponent (EntityComponents.sbc)
+## TargetLockingComponent (EntityComponents.sbc)
 ([Back to top](#top))
 
 **EDIT:** v203 added all the tags to the sbc alongside adding `Character`-suffixed ones.
@@ -393,35 +393,52 @@ While the opening/closing is synchronized, it does not offer a way to open/close
 
 Here's all the tags the definition supports with their defaults and comments from testing and digging in game code:
 ```xml
-<DetectorName></DetectorName> <!-- if nothing entered it uses the first detector_maintenance empty it finds -->
-<SubpartName></SubpartName> <!-- if nothing entered it uses the first subpart_ empty it finds -->
-<SimpleOpen>false</SimpleOpen> <!-- false is rotation mode, true is translation mode (linear movement); true seems currently broken -->
+<EntityComponent xsi:type="MyObjectBuilder_MaintenancePanelComponentDefinition">
+  <Id>
+    <TypeId>MaintenancePanelComponent</TypeId>
+    <SubtypeId>SomeSubtypeIdHere</SubtypeId>
+  </Id>
 
-<!-- Number values on OpenDirection depend on the mode that SimpleOpen is in:
-SimpleOpen=false -> 0=AxisX, 1=AxisY, 2=AxisZ, 3=CustomAxis
-SimpleOpen=true  -> 0=Forward, 1=Backward, 2=Left, 3=Right, 4=Up, 5=Down
--->
-<OpenDirection>0</OpenDirection>
+  <!-- if nothing entered it uses the first detector_maintenance empty it finds -->
+  <DetectorName></DetectorName>
 
-<CloseSpeed>1</CloseSpeed>
-<OpenSpeed>1</OpenSpeed>
-<SpinUpSpeed>0</SpinUpSpeed> <!-- supposedly accelerating as it opens, seems to actually do nothing. -->
-<MinPosition>0</MinPosition> <!-- degrees in rotation mode, meters in translation mode -->
-<MaxPosition>0</MaxPosition>
-<DefaultOpeningDirectionRevert>false</DefaultOpeningDirectionRevert> <!-- seems to only be used by rotation mode, uncertain what it actually does, seems nothing -->
-<HingePosition> <!-- supposedly used in rotation mode by CustomAxis (OpenDirection=3), but does not seem to open at all -->
-    <X>0</X>
-    <Y>0</Y>
-    <Z>0</Z>
-</HingePosition>
-<UseObjectPositionMultipliers> <!-- offset to UseObject's position (the detector empty) -->
-    <X>0</X>
-    <Y>0</Y>
-    <Z>0</Z> <!-- this axis is flipped, positive values go front instead of back -->
-</UseObjectPositionMultipliers>
+  <!-- if nothing entered it uses the first subpart_ empty it finds -->
+  <SubpartName></SubpartName>
 
-<!-- available on all components; setting it to false allows this component to exist multiple times on the same entity -->
-<RemoveExistingComponentOnNewInsert>true</RemoveExistingComponentOnNewInsert>
+  <!-- false is rotation mode, true is translation mode (linear movement); true seems currently broken -->
+  <SimpleOpen>false</SimpleOpen>
+
+  <!-- Number values on OpenDirection depend on the mode that SimpleOpen is in:
+    SimpleOpen=false -> 0=AxisX, 1=AxisY, 2=AxisZ, 3=CustomAxis
+    SimpleOpen=true  -> 0=Forward, 1=Backward, 2=Left, 3=Right, 4=Up, 5=Down -->
+  <OpenDirection>0</OpenDirection>
+
+  <CloseSpeed>1</CloseSpeed>
+  <OpenSpeed>1</OpenSpeed>
+  <SpinUpSpeed>0</SpinUpSpeed> <!-- supposedly accelerating as it opens, seems to actually do nothing. -->
+  <MinPosition>0</MinPosition> <!-- degrees in rotation mode, meters in translation mode -->
+  <MaxPosition>0</MaxPosition>
+
+  <!-- seems to only be used by rotation mode, uncertain what it actually does, seems nothing -->
+  <DefaultOpeningDirectionRevert>false</DefaultOpeningDirectionRevert>
+
+  <!-- supposedly used in rotation mode by CustomAxis (OpenDirection=3), but does not seem to open at all -->
+  <HingePosition>
+      <X>0</X>
+      <Y>0</Y>
+      <Z>0</Z>
+  </HingePosition>
+
+  <!-- offset to UseObject's position (the detector empty) -->
+  <UseObjectPositionMultipliers>
+      <X>0</X>
+      <Y>0</Y>
+      <Z>0</Z> <!-- this axis is flipped, positive values go front instead of back -->
+  </UseObjectPositionMultipliers>
+
+  <!-- available on all components; setting it to false allows this component to exist multiple times on the same entity -->
+  <RemoveExistingComponentOnNewInsert>true</RemoveExistingComponentOnNewInsert>
+</EntityComponent>
 ```
 
 ---
