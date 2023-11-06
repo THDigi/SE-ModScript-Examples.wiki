@@ -953,19 +953,21 @@ Here's a practical example from game's usage of it:
 
 <br>
 
-`CouplingTag` and `AllowCouplingWithItself` are new in v203 but I've not yet experimented with them.
+`CouplingTag` can be any string you want or empty to disable.  
+If has a string, it's used to check the other block mountpoint's `CouplingTag` by checking if
 
-They however have code comments provided by Keen which I'll paste here:
+If not empty makes the mountpoint only mountable to other mountpoints that contain this string in their `CouplingTag`, or vice-versa.  
 
-`CouplingTag`
-> Tag to enforce coupling constraints.  
-> If at least one of mounts from the pair has non-null tag, then mount A must contain mount B as a substring, or vice versa.  
-> This is intended to make mounts allowing attachment to only specific mount.
+Example, BlockA has `CouplingTag="Water Ice Fire"` and:
+- BlockB has `CouplingTag="Fire"` then they can mount, because B's tag is contained in A's tag.  
+- BlockB has `CouplingTag="Fire Ice"` then they cannot mount, because it does not process the string in any way.  
+- BlockB has `CouplingTag=""` (same as undeclared) then they also cannot mount.  
 
-`AllowCouplingWithItself`
-> If `CouplingTag` is used, setting to true would allow connection to the same mount  
-> (i.e. to the block of the same type).
 
+`AllowCouplingWithItself` allows mounting the same block ID to itself with this mount, false does not allow that.  
+Only works if `CouplingTag` is not empty.
+
+NOTE: Conveyor/upgrade/etc ports do not care about mountpoints.  
 
 ---
 
