@@ -86,12 +86,12 @@ And save the file.
 
 If you have issues with `Mal.Mdk2.References`, first please contact Malware about it and in the meantime you can use the older guide which has references directly in the .csproj: [Visual Studio Setup (old)](Visual-Studio-Setup-(old))
 
-7. ## Reload solution
+6. ## Reload solution
 
 It might ask by itself or might not, but better safe and just reload the solution: File -> Close solution, then pick the solution again in the window that pops up (or File -> Start window if it doesn't pop up).
 
 
-8. ## (Optional) Test whitelist checker
+7. ## (Optional) Test whitelist checker
 
 If you want to test the whitelist checker, type `System.Threading.Thread t;` in a class and see if it complains.
 
