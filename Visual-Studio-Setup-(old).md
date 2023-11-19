@@ -132,7 +132,7 @@ Then replace its contents with:
 
 Don't save yet, see next step.
 
-7. ## Input SE's install folder
+6. ## Input SE's install folder
 
 Find-and-replace (Ctrl+H) all the paths from `<HintPath>` to point to your SE install folder.
 
@@ -142,12 +142,12 @@ Also optionally change `<RootNamespace>` as it affects the namespace of newly cr
 
 Now save the .csproj file (Ctrl+S).
 
-8. ## Reload solution
+7. ## Reload solution
 
 It might ask by itself or might not, but better safe and just reload the solution: File -> Close solution, then pick the solution again in the window that pops up (or File -> Start window if it doesn't pop up).
 
 
-9. ## (Optional) Test whitelist checker
+8. ## (Optional) Test whitelist checker
 
 If you want to test the whitelist checker, type `System.Threading.Thread t;` in a class and see if it complains.
 
