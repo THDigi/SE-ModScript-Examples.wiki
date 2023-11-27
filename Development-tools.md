@@ -70,11 +70,9 @@ For modders, allows LCDs to be cloned onto subparts.
 
 * [Text HUD API](https://steamcommunity.com/workshop/filedetails/?id=758597413)  
 For C#/script mods to draw text and textures on HUD and 3D.  
-(available in PluginLoader allowing your mod to be usable there aswell, if you want to submit it).
 
 * [Rich HUD Master](https://steamcommunity.com/sharedfiles/filedetails/?id=1965654081)  
 For C#/script mods, an UI framework.  
-(not available via PluginLoader).
 
 * [Definition Extension API](https://steamcommunity.com/workshop/filedetails/?id=2756894170)  
 For C#/script mods to be configurable by other mods via extra tags in .sbc or even standalone .xml.
