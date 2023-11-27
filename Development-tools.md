@@ -4,10 +4,10 @@ A list of useful tools for the various aspects of SE modding:
 An alternative game build of the game with profiling tools and a debug menu (<kbd>F12</kbd>, or <kbd>Alt</kbd>+<kbd>F12</kbd> to avoid steam screenshot) which allows you to see and tweak a lot of various things, like force a specific LOD level (Render -&gt; Lodding), properly edit hand positions on hand items, play around with planet atmosphere, environment light settings, etc.  
 **WARNING:** there are some buttons that allow you to save changes (like hand items), these will overwrite game files, backup your game's Data folder before using those save buttons!
 
-* (Program) a proper integrated development environment (IDE)
+* (Program) A proper integrated development environment (IDE)  
 For Programmable Block and/or C# mod development, any IDE that supports adding .dll references for getting the API context.  
 Most commonly used is [Visual Studio community edition](https://visualstudio.microsoft.com/vs/) which is free (not to be confused with Visual Studio Code which is very different and wildly harder to configure).  
-Programming in SE is C# 6 & .NET 4.8. Also careful with AI assists, they might make things worse as they're not entirely aware of SE's imposed limits nor best practices (even though there are some chatbots that claim they use SE's best practices when they clearly don't xD).
+Programming in SE is C# 6 & .NET Framework 4.8. Also careful with AI assists, they might make things worse as they're not entirely aware of SE's imposed limits nor best practices (even though there are some chatbots that claim they use SE's best practices when they clearly don't xD).
 
 * (Visual Studio addon) [MDK / Malware's Development Kit](https://github.com/malware-dev/MDK-SE/wiki)  
 For Programmable Block development, a VS addon that streamlines project creation, whitelist checking, merging files into one string, a minifier and more! The wiki is also very useful for guides for PB regardless if you use MDK or not.
@@ -19,7 +19,7 @@ For Programmable Block development, a plugin that allows debugging using Visual 
 For Programmable Block development, a mod that allows you to draw things in 3D, print things to chat/HUD and measure parts of the code.
 
 * (Mod) [Programmable Block auto-reload](https://steamcommunity.com/sharedfiles/filedetails/?id=2999829512)  
-For Programmable Block development, a mod to quickly replace a PB script automatically when file contents change.
+For Programmable Block development, a mod to automatically replace a PB's script when a file changes.
 
 * (Program) [Sprite Builder](https://gitlab.com/whiplash141/spritebuilder/-/wikis/home)  
 For Programmable Block development, a tool to help users design composite sprites and simplify the process of creating the code for displaying them. Using this tool, you can visually layout sprites how you want, then export your layout to C# boilerplate code.
