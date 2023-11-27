@@ -16,7 +16,10 @@ For Programmable Block development, a VS addon that streamlines project creation
 For Programmable Block development, a plugin that allows debugging using Visual Studio, designed for MDK projects.
 
 * (Mod) [Programmable Block DebugAPI](https://steamcommunity.com/sharedfiles/filedetails/?id=2654858862)  
-For Programmable Block development, a mod that allows you to draw things in 3D aswell as print things to chat/HUD, for debugging purposes.
+For Programmable Block development, a mod that allows you to draw things in 3D, print things to chat/HUD and measure parts of the code.
+
+* (Mod) [Programmable Block auto-reload](https://steamcommunity.com/sharedfiles/filedetails/?id=2999829512)  
+For Programmable Block development, a mod to quickly replace a PB script automatically when file contents change.
 
 * (Program) [Sprite Builder](https://gitlab.com/whiplash141/spritebuilder/-/wikis/home)  
 For Programmable Block development, a tool to help users design composite sprites and simplify the process of creating the code for displaying them. Using this tool, you can visually layout sprites how you want, then export your layout to C# boilerplate code.
