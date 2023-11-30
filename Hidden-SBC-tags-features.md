@@ -782,7 +782,7 @@ Additive with <VolumeVariation> and it can't be smaller than 0 or larger than 1 
 Then is added to <Volume> (or custom volume) and capped between 0 and 1. -->
     <VolumeVariation>0</VolumeVariation>
 
-<!-- Whether the sound can be looped -->
+<!-- Whether the sound will play <Loop> forever until stopped -->
     <Loopable>true</Loopable>
 
 <!-- Max distance that the sound will be heard from -->
@@ -837,7 +837,8 @@ Sound = audio definition subtypeId to play (same rules with Arc/Real prefix as e
 <!-- Time (in game ticks) that this same sound cannot be played again within.
 When 2+ sounds play at the same time synchronized their volume increases, this is to mitigate that.
 -1 to disable, 0 to prevent this sound from playing again within 16.667ms of starting, 2 = 33.333ms, etc.
-Because game runs at 60 ticks per game second. -->
+Because game runs at 60 ticks per game second.
+NOTE: Might not do anything if multiple sounds come from the same position. -->
     <PreventSynchronization>-1</PreventSynchronization> <!-- integer -->
 
 <!-- Prevents this sound from having this many active playbacks at once, 0 = infinite. -->
