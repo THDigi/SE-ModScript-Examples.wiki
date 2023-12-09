@@ -37,7 +37,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [Fatal error compiling / MyBlacklistSyntaxVisitor.VisitAttribute](#MyBlacklistSyntaxVisitor.VisitAttribute)
 * [ArgumentNullException / MyDefinitionManager.InitBlockGroups](#ArgumentNullException-MyDefinitionManager.InitBlockGroups)
 * [NullReferenceException / MyBlockBuilderBase.AddFastBuildModelWithSubparts](#NullReferenceException-MyBlockBuilderBase.AddFastBuildModelWithSubparts)
-
+* [Input string was not in a correct format. / StringBuilder.FormatError / MyBlueprintDefinitionBase.ToString](#StringBuilder-FormatError-MyBlueprintDefinitionBase-ToString)
 
 
 # The known crashes/exceptions:
@@ -406,3 +406,29 @@ Thread:   1 ->  Exception occurred: System.NullReferenceException: Object refere
 ```
 
 One known cause for this is `<MirroringBlock>` not being the same type as the held block.
+
+
+---
+<a id="StringBuilder-FormatError-MyBlueprintDefinitionBase-ToString"></a>
+## Input string was not in a correct format. / StringBuilder.FormatError / MyBlueprintDefinitionBase.ToString
+([Back to top](#top))
+
+
+```
+MOD_CRITICAL_ERROR: <ModName>, in file: <File>
+MOD PARTIALLY SKIPPED, LOADED ONLY 2/6 PHASES, Following Error occured:
+Input string was not in a correct format.
+mscorlib
+   at System.Text.StringBuilder.FormatError()
+   at System.Text.StringBuilder.AppendFormatHelper(IFormatProvider provider, String format, ParamsArray args)
+   at System.String.FormatHelper(IFormatProvider provider, String format, ParamsArray args)
+   at Sandbox.Definitions.MyBlueprintDefinitionBase.ToString()
+   at System.String.Concat(Object[] args)
+   at Sandbox.Definitions.MyDefinitionManager.InitBlueprints(MyModContext context, Dictionary2 output, DefinitionDictionary1 blueprintsByResult, MyObjectBuilder_BlueprintDefinition[] blueprints, Boolean failOnDebug)
+   at Sandbox.Definitions.MyDefinitionManager.LoadPhase1(MyObjectBuilder_Definitions objBuilder, MyModContext context, DefinitionSet definitionSet, Boolean failOnDebug)
+   at Sandbox.Definitions.MyDefinitionManager.LoadDefinitions(List1 contexts, List1 definitionSets, Boolean failOnDebug, Boolean isPreload)
+...
+```
+
+Caused by having `{` or `}` in the `<DisplayName>` of a blueprint that has same result as another blueprint, causing the game to print a message in log and that's where it crashes, because it weirdly mixes formatting techniques causing a format exception from the presence of those characters (which are used for the formatting).  
+It's a game bug and only way around it is to not use `{` and `}` characters in *any* blueprint names, or use `{{` and `}}` instead but that might result in it showing up as `{Real Blueprint Name}`.
