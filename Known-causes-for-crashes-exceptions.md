@@ -431,4 +431,11 @@ mscorlib
 ```
 
 Caused by having `{` or `}` in the `<DisplayName>` of a blueprint that has same result as another blueprint, causing the game to print a message in log and that's where it crashes, because it weirdly mixes formatting techniques causing a format exception from the presence of those characters (which are used for the formatting).  
-It's a game bug and only way around it is to not use `{` and `}` characters in *any* blueprint names, or use `{{` and `}}` instead but that might result in it showing up as `{Real Blueprint Name}`.
+TL;DR it's a game bug.  
+
+Solutions:
+- Remove `{` and `}` from the blueprint `<DisplayName>`.
+- Replace `{` and `}` with `{{` and `}}` which will show up as `{Actual Blueprint Name}` in-game.
+- Use a localization script to load .resx and then you can use localization keys directly without surrounding `{LOC:` and `}`, just like Keen uses them.
+
+
