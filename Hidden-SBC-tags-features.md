@@ -955,9 +955,7 @@ Here's a practical example from game's usage of it:
 <br>
 
 `CouplingTag` can be any string you want or empty to disable.  
-If has a string, it's used to check the other block mountpoint's `CouplingTag` by checking if
-
-If not empty makes the mountpoint only mountable to other mountpoints that contain this string in their `CouplingTag`, or vice-versa.  
+If not empty, makes the mountpoint only mountable to other mountpoints that contain this string in their `CouplingTag`, or vice-versa.  
 
 Example, BlockA has `CouplingTag="Water Ice Fire"` and:
 - BlockB has `CouplingTag="Fire"` then they can mount, because B's tag is contained in A's tag.  
