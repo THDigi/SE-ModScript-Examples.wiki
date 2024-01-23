@@ -542,7 +542,7 @@ I'm just gonna post all of them, with their types and default values:
 <Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null. Infinite streaming means it can't find prefab. -->
 <!-- Side Note: prefabs that get spawned will generate a .sbcB5 (in downloaded mods too) and then subsequent loads will read only the sbcB5 -->
 
-<CooldownSeconds>0</CooldownSeconds> <!-- integer value, cooldown is per-player, tracked serverside. -->
+<CooldownSeconds>0</CooldownSeconds> <!-- integer value, see details below on how cooldown works. -->
 <SpawnWithDefaultItems>true</SpawnWithDefaultItems> <!-- character spawns with welder/grinder/etc; world setting forces this off on all respawnships -->
 
 <PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- float, meters. Used for any kind of planetary spawn (including SpawnPosition). -->
@@ -578,8 +578,14 @@ If a planet is near the position it will spawn on the surface of that planet fro
 ```
 
 Note that planet-supporting respawnships don't show up individually in the respawn screen.  
-The planets themselves show up and when you click Respawn on it will pick a random respawn ship that is eligible for that planet and not currently on cooldown for you.  
-While space respawnships all show up individually.
+The planets themselves show up and when you click Respawn it picks a random respawnship that is usable on that planet.  
+While space respawnships all show up individually.  
+
+#### How cooldowns work
+If enabled in world settings (default is disabled), when you spawn with any respawnship it triggers cooldown on absolutely all of them (tracked per player).  
+
+For planets that have multiple respawn ships it will use the earliest cooldown ([Visual example](https://cdn.discordapp.com/attachments/126460115204308993/1199207323651018762/image.png)), but once that planet becomes available it will still give you a random ship! Not just the shorter cooldown one.
+
 
 #### How game picks which seat on the ship
 It picks from a sorted list of functional (built above red line) seats on all grids, the way they sort them:
