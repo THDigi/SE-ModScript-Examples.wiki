@@ -10,6 +10,7 @@
     * [Visual Studio Setup](Visual-Studio-Setup)
     * [Whitelist and checking it](Whitelist-and-checking-it-outside-of-the-game)
     * [Whitelist Overview](Whitelist-Overview)
+    * [Save & Sync ways](Save-&-Sync-ways)
 
 * **SBC**
     * [Hidden SBC tags/features](Hidden-SBC-tags-features)
