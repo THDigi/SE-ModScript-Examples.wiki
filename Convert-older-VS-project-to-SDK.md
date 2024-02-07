@@ -45,7 +45,11 @@ Global
 EndGlobal
 ```
 
-6. Still in the .sln find-and-replace `YOUR_GUID_HERE` with your GUID from the Project right above `EndProject`.
-An example GUID format: `9A19103F-16F7-4668-BE54-9A1E7A4F7556`.
+6. Still in the .sln find-and-replace `YOUR_GUID_HERE` with your GUID at the **end** of the Project() line.  
+For example:  
+`Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaintGun", "PaintGun.csproj", "{385E79A8-1D69-47D1-975D-8C653CA37322}`  
+You'd use the 2nd one, `385E79A8-1D69-47D1-975D-8C653CA37322`.  
+
+***
 
 And you're done!
