@@ -1151,7 +1151,7 @@ So TL;DR my recomandation for linking CloudLayer textures:
 ---
 
 <a id="contracts"></a>
-## Contact custom icon/header
+## Contract custom icon/header
 ([Back to top](#top))
 
 They expect exactly 2 textures:
@@ -1223,23 +1223,21 @@ If this tag is not defined on a block it will fall back to the settings from Ses
 Now to explain how it works.  
 
 ### For `<PlacementMode>` values:  
-- `None` = never placeable regardless of voxels, not really useful.  
+- `None` = can't be placed regardless of voxels.  
 - `Both` = fully permissive, allowed both inside and outside of voxels.  
 - `InVoxel` = can only be placed if any boundingbox corner is inside voxels.  
 - `OutsideVoxel` = can only be placed if none of its boundingbox corners are inside voxels.  
   NOTE: it can still be placed inside with its middle if the block is large enough, if you wish for any part to not touch voxels use Volumetric with both min and max as 0 instead.  
-- `Volumetric` = volume ratio required to allow placement, configured using `<MinAllowed>`/`<MaxAllowed>` tags.
+- `Volumetric` = determines how much inside or outside voxels it can be, configured using `<MinAllowed>`/`<MaxAllowed>` tags, see blow for details.
 
 
 ### For the `<MinAllowed>`/`<MaxAllowed>` tags:
 Only used if `<PlacementMode>Volumetric</PlacementMode>`.  
-Determines the min and max volume ratio required to allow placement.  
-This can either prevent block from going too much inside a voxel or can require it to be a certain amount inside.  
 Range for these tags are 0.0 to 1.0 equivalent to 0% to 100% of block's volume intersecting voxels.  
-**NOTE:** the code calculating volume ratio only gets to 0.5-0.75 max in base case (it jitters between those), but with cubebuilder raycasting to surface it realistically goes up to 0.5.  
-- Max is how much to allow inside voxels before preventing placement.
-- Min is how much is required be inside voxels, 0 allows placement outside.
-Both 0 will act similar to `OutsideVoxel` but with volumetric check instead of corner check, which is more accurate but slower.
+**NOTE:** the code calculating volume ratio only gets to 0.5-0.75 tops (jitters between these) in best case scenario, but with cubebuilder raycasting to surface it realistically goes up to 0.5.  
+- Min is how much is required be inside voxels meaning it can't be placed outside of voxels if this is above 0.  
+- Max is how much to allow inside voxels.  
+Both 0 will act similar to `OutsideVoxel` but with a volume check instead of checking corners.
 
 
 ### What the `<StaticMode>` vs `<DynamicMode>` mean:  
