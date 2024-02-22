@@ -10,11 +10,11 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 ## Contents
 - [Referencing assets from other mods](#referencing-assets-from-mods)
 - [Multiple Icons (stacked)](#multiple-icons)
+- [Conveyor & LCD support by block TypeID](#blocktype-support)
 - [Remove definition](#remove-definition)
 - [Remove Blueprint from BlueprintClass](#remove-blueprints-from-bpclass)
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
-- [Block TypeId conveyor/LCD support](#blocktype-support)
 - [Common block tags explained](#common-block-tags)
 - [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
 - [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
@@ -1251,12 +1251,12 @@ I recommend to not care about the distinction between Static or Dynamic and set 
 ---
 
 <a id="blocktype-support"></a>
-## Block TypeId conveyor/LCD support
+## Conveyor & LCD support by block TypeID
 ([Back to top](#top))
 
 Only specific block types can connect to conveyor network and can have LCDs.
 
-As of SE v202 those are:  
+As of SE v203 those are:  
 
 **Conveyor** = Can connect to conveyor network (if model has conveyor ports).  
 **LCD** = Supports having LCDs.  
@@ -1299,7 +1299,7 @@ As of SE v202 those are:
 | Gyro | - | LCD ModFix |
 | HeatVentBlock | - | LCD ModFix+Caution |
 | HydrogenEngine | Conveyor | LCD ModFix+Caution |
-| InteriorLight | - | LCD ModFix |
+| InteriorLight | - | LCD ModFix+Caution |
 | InteriorTurret | - | LCD ModFix+Caution |
 | Jukebox | - | LCD |
 | JumpDrive | - | LCD ModFix |
