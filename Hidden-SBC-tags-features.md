@@ -16,6 +16,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
 - [Common block tags explained](#common-block-tags)
+- [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
 - [Undeclared tags on Ammo (Ammos.sbc)](#undeclared-ammo)
 - [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
@@ -275,9 +276,42 @@ false = makes block not airtight at all
 <IsAirTight>false</IsAirTight>
 ```
 
-Tags that do absolutely nothing.  
-These exist in game code and might be in some SBCs, just listing them here in case people search:  
-`<DamageThreshold>`, `<DetonateChance>`
+#### Tags that do nothing
+These exist in game code and might be in some SBCs, they however do absolutely nothing.  
+As of SE v203 those are: `<DamageThreshold>`, `<DetonateChance>`  
+
+
+---
+
+<a id="WheelPlacementCollider"></a>
+## `<WheelPlacementCollider>` explained
+([Back to top](#top))
+
+Even though this is declared for all blocks, it's only used by blocks attached to MotorSuspension.  
+This defines a fake collision cylinder for determining what other blocks can be placed nearby as well as if the wheel can spawn when surrounded by blocks.  
+This is used instead of the actual wheel collider because that one has to be a sphere for performance and smoothness reasons.  
+
+Defaults to blank, instead I'm showing the possible tags and their defaults.  
+
+You can also see the fake collider by activating F11's Debug Draw (also turn on draw physics then off again to fix shenanigans) and try to place other blocks near suspension wheels.
+```xml
+<WheelPlacementCollider>
+  <!-- fake wheel diameter, ratio of largest between X and Z from the metric boundingbox -->
+  <ColliderDiameter>1.0</ColliderDiameter>
+  <!-- fake wheel thickness, ratio of Y from the metric boundingbox -->
+  <ColliderHeight>1.0</ColliderHeight>
+  <!-- fake wheel offset on Y axis, ratio of Y from the metric boundingbox -->
+  <ColliderOffset>0.0</ColliderOffset>
+</WheelPlacementCollider>
+```
+Basically if Diameter and Height are both 1 and offset 0, then the fake wheel will perfectly fit inside the block boundingbox.
+
+If the explanations don't make sense, here's an example of the math involved:  
+Given a wheel block that is `LargeGrid 3x1x3`, its metric boundingbox would be `2.5*3 = 7.5m` X and Z, with `2.5*1 = 2.5m` Y.  
+Which means:
+- `ColliderDiameter` of `0.5` would be `7.5 * 0.5 = 3.75m` for the fake wheel diameter
+- `ColliderHeight` of `0.25` would be `2.5 * 0.25 = 0.625m` for the fake wheel thickness
+
 
 ---
 
