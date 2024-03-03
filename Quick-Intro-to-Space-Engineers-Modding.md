@@ -15,6 +15,8 @@ Simply create this path: **%appdata%/SpaceEngineers/Mods/\<YourModName\>/Data** 
 
 Now in the Mods window in-game you can see this mod with a folder icon. That's also where you can upload mods to workshop (but don't do that until you've actually tested it locally first).
 
+If you're here to make a mod collection/empty mod, see: [Making mod collections and Custom world templates](Making-mod-collections-and-Custom-world-templates).
+
 
 <a id="sbc"></a>
 # SBC (definition files)
