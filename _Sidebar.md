@@ -15,6 +15,8 @@
 * **SBC**
     * [Hidden SBC tags/features](Hidden-SBC-tags-features)
 
+* **[Making mod collections and Custom world templates](Making-mod-collections-and-Custom-world-templates)**
+
 * **Modding-relevant SE changes**
     * [SE v203](SE-v203-modding-&-scripting-changes)
     * [SE v202](SE-v202-modding-&-scripting-changes)
