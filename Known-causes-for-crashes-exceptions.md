@@ -38,6 +38,7 @@ If you are a modder and the error is not in the list, you should ask in [Keen's 
 * [ArgumentNullException / MyDefinitionManager.InitBlockGroups](#ArgumentNullException-MyDefinitionManager.InitBlockGroups)
 * [NullReferenceException / MyBlockBuilderBase.AddFastBuildModelWithSubparts](#NullReferenceException-MyBlockBuilderBase.AddFastBuildModelWithSubparts)
 * [Input string was not in a correct format. / StringBuilder.FormatError / MyBlueprintDefinitionBase.ToString](#StringBuilder-FormatError-MyBlueprintDefinitionBase-ToString)
+* [ArgumentNullException / FirstOrDefault() at PostprocessRadialMenus()](#ArgumentNullException-FirstOrDefault-PostprocessRadialMenus)
 
 
 # The known crashes/exceptions:
@@ -438,4 +439,19 @@ Solutions:
 - Replace `{` and `}` with `{{` and `}}` which will show up as `{Actual Blueprint Name}` in-game.
 - Use a localization script to load .resx and then you can use localization keys directly without surrounding `{LOC:` and `}`, just like Keen uses them.
 
+---
+<a id="ArgumentNullException-FirstOrDefault-PostprocessRadialMenus"></a>
+## ArgumentNullException / FirstOrDefault() at PostprocessRadialMenus()
+([Back to top](#top))
 
+```
+Thread:   1 ->  Error: Error during loading session:System.ArgumentNullException: Value cannot be null.
+Parameter name: source
+   at System.Linq.Enumerable.FirstOrDefault[TSource](IEnumerable`1 source)
+   at Sandbox.Definitions.MyDefinitionManager.PostprocessRadialMenus()
+   at Sandbox.Definitions.MyDefinitionManager.LoadPostProcess()
+   at Sandbox.Definitions.MyDefinitionManager.LoadData(List`1 mods)
+...
+```
+
+This is caused by a block that does not have any `<Icon>` defined.
