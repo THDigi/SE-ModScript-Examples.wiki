@@ -617,6 +617,8 @@ Note that planet-supporting respawnships don't show up individually in the respa
 The planets themselves show up and when you click Respawn it picks a random respawnship that is usable on that planet.  
 While space respawnships all show up individually.  
 
+Creative Mode or Scenario Mode would not show any respawnships, same as disabling EnableRespawnShips world setting.
+
 #### How cooldowns work
 If enabled in world settings (default is disabled), when you spawn with any respawnship it triggers cooldown on absolutely all of them (tracked per player).  
 
