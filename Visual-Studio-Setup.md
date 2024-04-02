@@ -31,8 +31,8 @@ You might've noticed we're not making a .NET Framework project, that's because w
 
 A few things to be aware of:
 - VS will create a folder as the project name in the Location.
-- Compiling generates some .cs files in the obj folder which will trigger the game's whitelist, preventing your mod from compiling. To avoid this you should not have the project in _Data\\Scripts\\_, you can have it in mod's root folder or somewhere else entirely if you want to set up some post-build copying or something.
 - You can simply create the project elsewhere then move the contents to your mod or somewhere else too.
+- Compiling *could* generate some .cs files in the obj folder (current .csproj provided does not do this) which will trigger the game's whitelist, preventing your mod from compiling. To avoid this you should not have the project in _Data\\Scripts\\_, you can have it in mod's root folder or somewhere else entirely if you want to set up some post-build copying or something.
 
 3. ## In the 3rd window just continue
 
@@ -66,12 +66,12 @@ Then replace its contents with:
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>YourName.ModName</RootNamespace>
     <TargetFramework>net48</TargetFramework>
     <Platforms>x64</Platforms>
     <LangVersion>6</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateNeutralResourcesLanguageAttribute>false</GenerateNeutralResourcesLanguageAttribute>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute> 
   </PropertyGroup>
 
   <ItemGroup>
