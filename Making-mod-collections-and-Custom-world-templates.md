@@ -1,3 +1,13 @@
+***
+### Moved to SE Wiki
+
+[Mod Collection](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Creating_Mod_Collections)
+
+[Custom World Templates](https://spaceengineers.wiki.gg/wiki/Modding/Tutoriasl/Creating_Custom_World_Templates)
+
+***
+
+
 ## Making a mod collection
 
 A mod collection that you can actually add to worlds involves making an empty mod then using the workshop's "Required items" (dependencies) feature to make it pull in any mods you wish.  
