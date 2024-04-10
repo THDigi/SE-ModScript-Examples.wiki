@@ -1,3 +1,14 @@
+
+
+***
+
+###  Moved to SE WIKI
+
+https://spaceengineers.wiki.gg/wiki/Modding/Tools
+
+***
+
+
 A list of useful tools for the various aspects of SE modding:
 
 * (Game build) [Profiler Build](https://github.com/malware-dev/MDK-SE/wiki/Advanced-Profiling-The-Game)  
