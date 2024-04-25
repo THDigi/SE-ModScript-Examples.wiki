@@ -1,3 +1,11 @@
+
+***
+
+Moved to SE Wiki https://spaceengineers.wiki.gg/wiki/Fixing_Download_Corruption
+
+***
+
+
 If a working mod doesn't work for you in particular it's very possible the locally downloaded files either weren't updated or renamed/deleted files weren't removed.
 
 Complicated script-containing mods are particularily sensitive to this as they have multiple files and if any is left duplicated or missing then the whole thing can't compile.
