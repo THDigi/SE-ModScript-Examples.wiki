@@ -30,6 +30,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 - [Audio.sbc tags explained](#audio-sbc)
+- [Audio.sbc using sounds from game folder](#audio-game-folder)
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
@@ -943,6 +944,27 @@ Both of these names can be invented from what I can tell, aside from that I don'
 A few other things worth mentioning about sounds in SE:  
 - Can use either .wav or .xwm, wav is not compressed while .xwm is but it's not ideal for seamless loops because the compression leaves some empty sound at the end.
 - If you want to use .xwm then use the xWMAencode.exe that comes with SE or SE SDK, don't use Skyrim's or whatever else.
+
+
+---
+
+<a id="audio-game-folder"></a>
+## Audio.sbc using sounds from game folder
+([Back to top](#top))
+
+This is already mentioned above but I felt it was important to have separate too and with examples.
+
+You may've noticed that the game has sounds in Audio folder but the path in SBC does not include that, and you may've tried to add that Audio\ to the path and noticed it still doesn't work... No, you are not insane, the system is.
+
+Without copying the sounds, I did find a workaround that only works for .wav files, but you may get away with renaming a .xwm to .wav too.  
+That fix involves removing the .wav suffix which makes the game automatically add Audio\ prefix and the .wav suffix and finds it in the proper place.  
+Example:
+```xml
+<Start>ARC\WEP\ArcWepRifleShotStart3d_01</Start>
+```
+
+This will add a warning in the log and F11 menu but that's fine.
+
 
 ---
 
