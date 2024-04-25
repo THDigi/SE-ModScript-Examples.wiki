@@ -956,7 +956,7 @@ This is already mentioned above but I felt it was important to have separate too
 
 You may've noticed that the game has sounds in Audio folder but the path in SBC does not include that, and you may've tried to add that Audio\ to the path and noticed it still doesn't work... No, you are not insane, the system is.
 
-Without copying the sounds, I did find a workaround that only works for .wav files, but you may get away with renaming a .xwm to .wav too.  
+Without copying the sounds, I did find a workaround but only works for .wav files.  
 That fix involves removing the .wav suffix which makes the game automatically add Audio\ prefix and the .wav suffix and finds it in the proper place.  
 Example:
 ```xml
