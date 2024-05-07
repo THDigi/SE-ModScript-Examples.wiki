@@ -599,7 +599,8 @@ Note that the popup is not visible for planets that have more than 1 respawnship
 <UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
 <MinimalAirDensity>0.7</MinimalAirDensity> <!-- only used if above tag is true; this is the required Atmosphere Density at spawn position. -->
 
-<!-- only spawns on these planets and ignores the above UseFor* rules. Defaults to all planets if undeclared -->
+<!-- only spawns on these planets. Defaults to all planets if undeclared.
+NOTE: It requires UseForPlanetsWithoutAtmosphere and UseForPlanetsWithAtmosphere to be true and MinimalAirDensity to be 0 for the code to add them to a temporary list where it checks PlanetTypes, it's silly yes. -->
 <PlanetTypes>
   <PlanetType>SomePlanetSubtype</PlanetType>
   <PlanetType>SomeOtherSubtype</PlanetType>
