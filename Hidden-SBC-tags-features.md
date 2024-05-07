@@ -576,13 +576,17 @@ TL;DR, the math is all weird and wrong in places, what I suggest is:
 
 I'm just gonna post all of them, with their types and default values:
 ```xml
-<Prefab></Prefab> <!-- prefab SubTypeId (never file name), defaults to null. Infinite streaming means it can't find prefab. -->
-<!-- Side Note: prefabs that get spawned will generate a .sbcB5 (in downloaded mods too) and then subsequent loads will read only the sbcB5 -->
+<!-- prefab SubTypeId (never file name), defaults to null. Infinite streaming means it can't find prefab.
+Side Note: prefabs that get spawned will generate a .sbcB5 (in downloaded mods too) and then subsequent loads will read only the sbcB5 -->
+<Prefab></Prefab>
 
-<CooldownSeconds>0</CooldownSeconds> <!-- integer value, see details below on how cooldown works. -->
-<SpawnWithDefaultItems>true</SpawnWithDefaultItems> <!-- character spawns with welder/grinder/etc; world setting forces this off on all respawnships -->
+<!-- integer value, see details below on how cooldown works. -->
+<CooldownSeconds>0</CooldownSeconds>
+<!-- character spawns with welder/grinder/etc; world setting forces this off on all respawnships -->
+<SpawnWithDefaultItems>true</SpawnWithDefaultItems>
 
-<PlanetDeployAltitude>500</PlanetDeployAltitude> <!-- float, meters. Used for any kind of planetary spawn (including SpawnPosition). -->
+<!-- float, meters. Used for any kind of planetary spawn (including SpawnPosition). -->
+<PlanetDeployAltitude>500</PlanetDeployAltitude>
 
 <!-- starting movement and rotational velocities, relative to grid orientation (see pivot in info tab for its orientation) -->
 <InitialLinearVelocity x="0" y="0" z="0" />
@@ -597,10 +601,16 @@ Note that the popup is not visible for planets that have more than 1 respawnship
 <UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
 
 <UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
-<MinimalAirDensity>0.7</MinimalAirDensity> <!-- only used if above tag is true; this is the required Atmosphere Density at spawn position. -->
+<!-- only used if above tag is true; this is checked slightly differently in 2 different spots:
+- First to even show up it requires to be multiplied by 0.95 of the planet's Atmosphere.Density.
+e.g. if planet has 0.6 then this has to be 0.6*0.95 = 0.57 or lower.
+- Second is used to compare with the air density at the spawn position, which is usually smaller.
+(even at ground level, likely why they multiply it above) -->
+<MinimalAirDensity>0.7</MinimalAirDensity>
 
-<!-- only spawns on these planets. Defaults to all planets if undeclared.
-NOTE: It requires UseForPlanetsWithoutAtmosphere and UseForPlanetsWithAtmosphere to be true and MinimalAirDensity to be 0 for the code to add them to a temporary list where it checks PlanetTypes, it's silly yes. -->
+<!-- If declared it only spawn on these planet SubtypeIDs. Defaults to undeclared which means this filter is ignored.
+NOTE: It requires UseForPlanetsWithoutAtmosphere and UseForPlanetsWithAtmosphere to be true and MinimalAirDensity to be 0 for
+  the code to add them to a temporary list where it then checks PlanetTypes and keeps only the right ones, it's silly yes. -->
 <PlanetTypes>
   <PlanetType>SomePlanetSubtype</PlanetType>
   <PlanetType>SomeOtherSubtype</PlanetType>
