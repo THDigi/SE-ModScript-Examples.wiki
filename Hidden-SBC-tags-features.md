@@ -601,11 +601,9 @@ Note that the popup is not visible for planets that have more than 1 respawnship
 <UseForPlanetsWithoutAtmosphere>false</UseForPlanetsWithoutAtmosphere>
 
 <UseForPlanetsWithAtmosphere>false</UseForPlanetsWithAtmosphere>
-<!-- only used if above tag is true; this is checked slightly differently in 2 different spots:
-- First to even show up it requires to be multiplied by 0.95 of the planet's Atmosphere.Density.
-e.g. if planet has 0.6 then this has to be 0.6*0.95 = 0.57 or lower.
-- Second is used to compare with the air density at the spawn position, which is usually smaller.
-(even at ground level, likely why they multiply it above) -->
+<!-- Only used if UseForPlanetsWithAtmosphere is true. The required air density at ground level which is usually smaller.
+Planet's Atmosphere.Density is multiplied by 0.95 before being checked if it's larger or equal to MinimalAirDensity.
+e.g. if the planet has Density 0.6 then MinimalAirDensity has to be 0.6*0.95 = 0.57 or lower. -->
 <MinimalAirDensity>0.7</MinimalAirDensity>
 
 <!-- If declared it only spawn on these planet SubtypeIDs. Defaults to undeclared which means this filter is ignored.
