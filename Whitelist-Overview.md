@@ -1,3 +1,12 @@
+---
+
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScriptWhitelist
+
+---
+
+
+
+
 ### Content
 * [mscorlib.dll](#mscorlibdll)
 * [ProtoBuf.Net.Core.dll](#ProtoBufNetCoredll)
