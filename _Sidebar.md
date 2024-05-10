@@ -1,24 +1,18 @@
 * **[Quick Intro to Space Engineers Modding](Quick-Intro-to-Space-Engineers-Modding)**
+* **[Development Tools (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Tools)**
+* **[Known causes for crashes/exceptions (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/Known_Solutions_to_crashes_or_errors)**
+* **[Fix download corruption (SEwiki)](https://spaceengineers.wiki.gg/wiki/Fixing_Download_Corruption)**
 
-* **[Development Tools](Development-tools)**
-
-* **[Known causes for crashes/exceptions](Known-causes-for-crashes-exceptions)**
-
-* **[Fix download corruption](Fix-download-corruption)**
-
-* **Scripts/Programming**
-    * [Visual Studio Setup](Visual-Studio-Setup)
-    * [Whitelist and checking it](Whitelist-and-checking-it-outside-of-the-game)
-    * [Whitelist Overview](Whitelist-Overview)
+* **Scripts/Programming**    
+    * [Mod Scripting basics (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScripting)
+    * [Visual Studio Setup (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Setup_Visual_Studio)
+    * [Whitelist Overview (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScriptWhitelist)
     * [Save & Sync ways](Save-&-Sync-ways)
 
 * **SBC**
+    * [SBC basics (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC)
     * [Hidden SBC tags/features](Hidden-SBC-tags-features)
 
-* **[Making mod collections and Custom world templates](Making-mod-collections-and-Custom-world-templates)**
-
-* **Modding-relevant SE changes**
-    * [SE v203](SE-v203-modding-&-scripting-changes)
-    * [SE v202](SE-v202-modding-&-scripting-changes)
-    * [SE v201](SE-v201-modding-&-scripting-changes)
-    * [SE v200](SE-v200-modding-&-scripting-changes)
+* **[Making mod collections (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Creating_Mod_Collections)**
+* **[Custom world templates (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Creating_Custom_World_Templates)**
+* **[Modding-relevant SE changes (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/Overview_of_Modding-Relevant_Changes_in_Game_Patches)**
