@@ -632,7 +632,7 @@ Creative Mode or Scenario Mode would not show any respawnships, same as disablin
 #### How cooldowns work
 If enabled in world settings (default is disabled), when you spawn with any respawnship it triggers cooldown on absolutely all of them (tracked per player).  
 
-For planets that have multiple respawn ships it will use the earliest cooldown ([Visual example](https://cdn.discordapp.com/attachments/126460115204308993/1199207323651018762/image.png)), but once that planet becomes available it will still give you a random ship! Not just the shorter cooldown one.
+For planets that have multiple respawn ships it will use the earliest cooldown ([Visual example](https://i.imgur.com/COwvCKg.png)), but once that planet becomes available it will still give you a random ship! Not just the shorter cooldown one.
 
 
 #### How game picks which seat on the ship
