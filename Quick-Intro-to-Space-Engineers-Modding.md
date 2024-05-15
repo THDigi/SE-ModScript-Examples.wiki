@@ -1,3 +1,12 @@
+***
+
+Most of this information was moved to https://spaceengineers.wiki.gg/wiki/Modding
+
+This page will remain as-is to have an overview but it is not maintained anymore.
+
+***
+
+
 <a id="top"></a>
 * [Creating a local mod](#create-local-mod)
 * [SBC (definition files)](#sbc)
@@ -46,14 +55,6 @@ Some other things to know:
 
 * The names of the .sbc files do not matter, what matters is ending in .sbc and its content. You can have all of the definitions in a single file if you so wish or you can have each definition in its own file aswell. (Warning: don't close and re-open the first 2-level tags in the same file, like \<Definitions\>, \<CubeBlocks\>, \<Blueprints\>, etc).
 
-For more detailed guides you can look at guides on Steam hub for this game or SEMREF wiki, here's a few:
-* [(SEMREF) Modding introduction](https://semref.atlassian.net/wiki/spaces/tutorials/pages/6161108/Modding+Introduction)
-* [Starters guide to making SBC Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2292841964)
-* [Planets](https://web.archive.org/web/20220805181816/https://steamcommunity.com/sharedfiles/filedetails/?id=566387835)
-* [Weather](https://steamcommunity.com/sharedfiles/filedetails/?id=2139821766) + has links to modding weather at the bottom.
-* [Progression](https://steamcommunity.com/sharedfiles/filedetails/?id=1649148662)
-* [SpaceEngineers Wiki: Modding](https://spaceengineers.wiki.gg/wiki/Modding)
-
 
 
 <a id="assets"></a>
@@ -68,7 +69,7 @@ The game requires SBC definitions to point to assets. Adding a model/sound/textu
 * Model textures, model LODs, subparts, interactive areas, conveyor ports (and a few other specific things) are referenced by the model itself.
 * Other textures can be linked by its relevant SBC like: icons, camera/turret overlays, spotlight beams, flares, HUD layouts, planetary clouds, etc.
 
-To make models with Blender, a big workflow help would be the [SEUT addon](https://semref.atlassian.net/wiki/spaces/tools/pages/33261/Space+Engineers+Utilities).
+To make models with Blender, a big workflow help would be the [SEUT addon](https://spaceengineers.wiki.gg/wiki/Modding/Tools/Space_Engineers_Utilities).
 
 The game supports .wav and .xwm for audio. SDK/Tools/xWMAencode.exe allows you to convert between these two formats.  
 Perfect-loop sounds should be .wav, because the .xwm compression leaves gaps at the end.
@@ -84,7 +85,7 @@ For general help with assets, SBC or SEUT, ask in the *#modding-art-sbc* channel
 If you know at least the basics of C# language you can create scripts that can do all sorts of things to the game.
 
 > This does not cover Programmable Block as that is not modding. Mod scripts have control over the entire game world while PB is just an ingame computer, as well as significant difference in how they're "installed".  
-> If you are looking to make PB scripts then refer to a different wiki: [Quick Introduction to Ingame Scripts](https://github.com/malware-dev/MDK-SE/wiki/Quick-Introduction-to-Space-Engineers-Ingame-Scripts).
+> If you are looking to make PB scripts then refer to SE's wiki on ingame scripting: [Ingame Scripting](https://spaceengineers.wiki.gg/wiki/Scripting).
 
 ### A few key things
 * Scripts in mods must reside in *\<Mod\>/Data/Scripts/\<AnyFolderHere\>/\*.cs* and the game compiles the found .cs files upon world load.  
@@ -112,7 +113,7 @@ For help finding your way around the API and other questions, ask in *#modding-p
 ### A few good-to-know things:
 
 * You'll likely need to dig around the game code to see how things actually function (from the lack of detail in the docs).  
-You can do so by using [ILspy or dnSpy](https://github.com/THDigi/SE-ModScript-Examples/wiki/Development-tools).  
+You can do so by using [ILspy or dnSpy](https://spaceengineers.wiki.gg/wiki/Modding/Tools).  
 Using them is just a matter of opening all .dll files from the game's Bin64 then search for something and dig around in it.  
 Can also right-click -> Analyze things to see where they're read/called/assigned from which helps track things.
 
