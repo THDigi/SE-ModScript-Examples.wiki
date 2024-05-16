@@ -693,7 +693,7 @@ Here's the formula used by thrusters:
 ```cs
 FuelPerSec = Thruster_MaxPowerConsumption / (Fuel_EnergyDensity * Thruster_Efficiency)
 ```
-The EnergyDensity is in GasProperties.sbc for the chosen fuel.
+The EnergyDensity for Hydrogen is `0.001556`, see GasProperties.sbc.
 
 For electric thrusters, it will just be the Min/MaxPowerConsumption tags in MW.
 
