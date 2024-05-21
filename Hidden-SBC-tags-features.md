@@ -1159,29 +1159,56 @@ You might've seen these tags on some blocks:
     <unsignedInt>240</unsignedInt>
 </TieredUpdateTimes>
 ```
+What it affects is how frequent the block updates depending if the grid is present for any player or in some cases if other grids are nearby.  
+This of course impacts performance so if you're uncertain then don't change them.  
 
-What it affects is how frequent the block updates server-side depending on player-nearby-ness (in case server is also player) and if grid is streamed to any MP client. This of course impacts performance so if you're uncertain then don't change them.
+If the tag is missing, they have hardcoded defaults (which so far seems to match the ones from vanilla SBC).
 
-You also don't need to declare them, they have defaults per block type.
+The numbers are ticks between updates (game runs at 60 ticks per game second).  
+Value 0 can be used to completely pause the block's update, only if it supports this system of course.
 
-The `<unsignedInt>` tags in order are the tiers:
-1. Normal - local player is nearby or grid streamed to at least one player.
-2. Tier1 - local player not nearby and grid is not streamed to anyone.
-3. Tier2 - same as Tier1 but 10 minutes passed since that turned to Tier1.
+Then the game computes two things per grid:
+* **Player Presence Tier**:
+  * Normal - grid synchronized to at least one player. **NOTE:** Single-player or player hosted will always have this set to Normal.
+  * Tier1 - grid is no longer synchronized to anyone.
+  * Tier2 - grid has been Tier1 for ~10 minutes.
+* **Grid Presence**: true when another grid is within ~3km (hardcoded distance; checked every ~16.6s), false otherwise.
 
-Some block types will also care if any other grid is within 3km of its own grid, a few cases I found (SE v202):
-* Regular turrets: if a grid is nearby they use Normal instead
-* Thrusts: if they're on Tier2 and a grid is nearby, they'll use Tier1 instead
-* Connector: if a grid is nearby they use Normal instead
+I will now refer to the `<unsignedInt>` in order as Value1, Value2 and Value3.
 
-The values are ticks between updates (game runs at 60 ticks per game second), and 0 can be used to completely pause the block's update, only if it supports this system of course.
+### Behavior on a block type basis (SE v204):  
+"_Standard_" means it the values match 1:1 with Player Presence Tier (Value1 for normal, Value2 for tier1, Value3 for tier2), and it ignores Grid Presence.
 
-So for the above snippet, the refinery updates once per second if any player is within sync distance.
+* **Gatling/Missile/Interior Turrets**:
+  * Value1 used if PlayerPresenceTier is Normal **or** GridPresence is true
+  * Otherwise Value2 is used (Value3 is not used)
+* **Thrusters**:
+  * if PlayerPresenceTier is Normal, Value1 is used
+  * Otherwise (Tier1 or Tier2), GridPresence decides if Value2 (true) is used or Value3 (false)
+* **Connector**:
+  * Value1 if PlayerPresenceTier is Normal **or** GridPresence is true
+  * Value2 if PlayerPresenceTier is Tier2 **and** GridPresence is false
+  * Value3 otherwise
+* **Projector**: PlayerPresenceTier Normal is required for projection to be spawned.
+* **Searchlight**: Always uses Value1
+* **Reactors**: _Standard_
+* **Refinery/Assembler/SurvivalKit**: _Standard_
+* **GasGenerator**: _Standard_
+* **Custom Turret Controller**: _Standard_
 
-In SE v202 the following block types use this system:  
-* 3 values: TurretControlBlock, Reactor, Thrust, Refinery, Assembler, SurvivalKit, GasGenerator, Connector  
-* 2 values: All regular turrets  
-* 1 value: Searchlight  
+What the updates actually affect on these block types is way more work to dig through.  
+
+And bringing it all together into an example:  
+If the XML snippet above is from a Refinery then it will update once per second in singleplayer/player host or if any player is roughly within sync distance of its grid in DS.  
+Otherwise, in DS if there's no players online or nobody within sync distance, then it will update once every 2 seconds for the first 10 minutes and then once every 4 seconds past that.
+
+<details>
+<summary>For digging through code to update this knowledge:</summary>
+
+- `MyFunctionalBlock.TiersChanged()` for the amount of values used + check overrides for types using it
+- `MyFunctionalBlock.GetTimerTime()` for extras that might be using it without Tiers (currently searchlight)
+- `MySessionComponentSmartUpdater.UpdateBeforeSimulation()` for grid presence tier
+
 </details>
 
 ---
