@@ -1172,7 +1172,7 @@ Then the game computes two things per grid:
   * Normal - grid synchronized to at least one player. **NOTE:** Single-player or player hosted will always have this set to Normal.
   * Tier1 - grid is no longer synchronized to anyone.
   * Tier2 - grid has been Tier1 for ~10 minutes.
-* **Grid Presence**: true when another grid is within ~3km (hardcoded distance; checked every ~16.6s), false otherwise.
+* **Grid Presence**: true when another grid is within ~3km (hardcoded distance; checked every ~16.6s), false otherwise. This includes ship's own attached grids like rotors, pistons, wheels
 
 I will now refer to the `<unsignedInt>` in order as Value1, Value2 and Value3.
 
