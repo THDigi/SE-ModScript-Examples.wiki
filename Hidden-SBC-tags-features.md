@@ -329,8 +329,13 @@ Straightforward, here's all the tags available to ammo.
 <MaxTrajectory>0</MaxTrajectory> <!-- (both) max travel distance before it self-detonates/vanishes -->
 <BackkickForce>0</BackkickForce> <!-- (both) newtons applied as impulse to ship/player in opposite direction (can be negative to flip direction) -->
 <PhysicalMaterial></PhysicalMaterial> <!-- (both) subtypeId from PhysicalMaterials.sbc, also see MaterialProperties.sbc for behaviors -->
-<ExplosiveDamageMultiplier>1</ExplosiveDamageMultiplier> <!-- (both) as a magazine in a container, this determines if that container explodes when destroyed -->
+
+<!-- (both) as a magazine in a container, this affects the damage this item contributes to the block explosion when it's destroyed.
+formula used per item: damage += volumeInLiters * ammoDef.ExplosiveDamageMultiplier * gameDef.ExplosionDamagePerLiter
+gameDef's values can be found in Data/Game/Game.sbc at the end, ExplosionDamagePerLiter is 1 currently. -->
+<ExplosiveDamageMultiplier>1</ExplosiveDamageMultiplier>
 <IsExplosive>false</IsExplosive> <!-- not used by game code -->
+
 <EndOfLifeEffect></EndOfLifeEffect> <!-- particle subtypeId that triggers when projectile/missile reaches its end of travel without hitting anything -->
 <EndOfLifeSound></EndOfLifeSound> <!-- same trigger as above but an audio subtypeId instead -->
 ```
