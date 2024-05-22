@@ -4,6 +4,8 @@ Moved to SE Wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScrip
 
 ***
 
+<details>
+<summary>Old contents</summary>
 
 ## What is the whitelist
 
@@ -36,3 +38,4 @@ To add this to existing or older projects, rightclick project -> Manage NuGet pa
 
 - [SE Whitelist Diagnostic](https://github.com/WhitePhoera/SEWhitelistDiagnostic#readme)  
 No longer maintained.
+</details>
