@@ -1,3 +1,10 @@
+***
+
+Moved to SE Wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScripting
+
+***
+
+
 ## What is the whitelist
 
 The mod scripts obey a whitelist of types (and in some cases specific methods in types) so that they cannot access things outside of the game context or mess around with too many game internals. This list is pretty complicated.
