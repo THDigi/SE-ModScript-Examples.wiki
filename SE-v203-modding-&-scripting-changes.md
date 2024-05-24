@@ -1,6 +1,8 @@
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/Patch_Changes/1.203
+
+<details>
+<summary>Old content</summary>
 I compared the decompiled Space Engineers' game code for v203.505 against v202.124 and this is what I found that is relevant to modding and scripting (including PB).
-
-
 
 ## For server admins (affects ModAPI too):
  - v203.505
@@ -128,3 +130,4 @@ I compared the decompiled Space Engineers' game code for v203.505 against v202.1
  - `MyDefinitionBase` got `CheckDefinitionDLCs()`.
  - `BoundingBox` got `IsBetween()`.
  - `MyDynamicAABBTreeD` got `GetAproximateClustersForAabbDebug()`.
+</details>
