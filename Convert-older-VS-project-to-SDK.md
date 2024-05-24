@@ -1,3 +1,7 @@
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Convert_old_projects_to_new_SDK
+
+<details>
+<summary>Old content</summary>
 If you have an older project and you want a quick conversion.
 
 1. Have your IDE (Visual Studio, etc) closed.
@@ -53,3 +57,4 @@ You'd use the 2nd one, `385E79A8-1D69-47D1-975D-8C653CA37322`.
 ***
 
 And you're done!
+</details>
