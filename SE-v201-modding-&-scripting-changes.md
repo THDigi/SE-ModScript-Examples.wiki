@@ -1,5 +1,8 @@
-I compared the decompiled Space Engineers' game code for v201 against v200 and this is what I found that is relevant to modding and scripting (including PB).
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/Patch_Changes/1.201
 
+<details>
+<summary>Old content</summary>
+I compared the decompiled Space Engineers' game code for v201 against v200 and this is what I found that is relevant to modding and scripting (including PB).
 
 ## SBC modding/modelling (affects modAPI too)
 - Ammo got ExplosiveDamageMultiplier tag in its BasicProperties (not in the magazine)
@@ -39,3 +42,4 @@ I compared the decompiled Space Engineers' game code for v201 against v200 and t
 - IMyConfigDedicated got ChatAntiSpamEnabled, SameMessageTimeout, SpamMessagesTime, SpamMessagesTimeout
 - IMyCubeGrid got InvokeDepressurizeEffect() (synchronized)
 - Lots of interfaces got comments/xmldoc on them, some useful and some redundant xD
+</details>
