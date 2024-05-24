@@ -1,3 +1,8 @@
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/Patch_Changes/1.200
+
+<details>
+<summary>Old content</summary>
+
 I compared the decompiled Space Engineers' game code for v200 against v199 and this is what I found that is relevant to modding and scripting (including PB).
 
 ## SBC modding/modelling (affects modAPI too)
@@ -153,3 +158,4 @@ I compared the decompiled Space Engineers' game code for v200 against v199 and t
  - IMyInput (MyAPIGateway.Input) got (for gamepad): GetControl(), TryGetControl(), GetCodeForControl(), IsControlAnalog(), IsDefined(), IsControl()
  - MySpectator got OnModeChanged event
  - IMyGridTerminalSystem (MyAPIGateway.TerminalActionsHelper.GetTerminalSystemForGrid(grid)) got GroupAdded and GroupRemoved events
+</details>
