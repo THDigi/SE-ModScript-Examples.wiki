@@ -1,3 +1,9 @@
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/Known_Solutions_to_crashes_or_errors
+
+
+<details>
+<summary>Old content</summary>
+
 Whenever the game crashes it will log an exception in this format in the SE log:
 
 ```
@@ -455,3 +461,4 @@ Parameter name: source
 ```
 
 This is caused by a block that does not have any `<Icon>` defined.
+</details>
