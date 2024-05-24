@@ -1,5 +1,10 @@
 This is the previous guide to VS which has the references manually added in, kept for backwards compatibility and knowledge reference on what dlls mods would use.
 
+Highly recommended to follow the up-to-date setup guide instead: https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Setup_Visual_Studio
+
+<details>
+<summary>Old content</summary>
+
 ***
 
 # Installation
@@ -160,3 +165,4 @@ You can also make this project a template so you can speed up future projects cr
 # Next steps
 
 Go back to the [quick intro guide](Quick-Intro-to-Space-Engineers-Modding#scriptsprogramming-cs-files) to see what to do next in regards to scripting.
+</details>
