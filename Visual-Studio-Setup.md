@@ -1,12 +1,7 @@
----
-
 Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Setup_Visual_Studio
 
----
-
-
-
-
+<details>
+<summary>Old content</summary>
 
 If you landed here without first seeing [Quick Intro to SE Modding](https://github.com/THDigi/SE-ModScript-Examples/wiki/Quick-Intro-to-Space-Engineers-Modding) then I highly recommend first reading that, there's important information on the scripting section.
 
@@ -114,3 +109,4 @@ You can also make this project a template so you can speed up future projects cr
 # Next steps
 
 Go back to the [quick intro guide](Quick-Intro-to-Space-Engineers-Modding#scriptsprogramming-cs-files) to see what to do next in regards to scripting.
+</details>
