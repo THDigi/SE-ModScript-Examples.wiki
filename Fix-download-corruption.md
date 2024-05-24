@@ -1,10 +1,7 @@
-
-***
-
 Moved to SE Wiki https://spaceengineers.wiki.gg/wiki/Fixing_Download_Corruption
 
-***
-
+<details>
+<summary>Old content</summary>
 
 If a working mod doesn't work for you in particular it's very possible the locally downloaded files either weren't updated or renamed/deleted files weren't removed.
 
@@ -31,3 +28,5 @@ All done, try the mod again!
 
 If the problem persists, contact the author and provide your SE log.
 To do that go to `%appdata%/SpaceEngineers/`, sort by date modified descending and the first SpaceEngineers_\<...\>.log file is the latest one, assuming you tried the mod in your last game session, otherwise you'll need to look in the other logs for the mod, or just zip'em and send'em all =)
+
+</details>
