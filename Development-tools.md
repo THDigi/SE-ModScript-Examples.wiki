@@ -1,14 +1,7 @@
+Moved to SE Wiki: https://spaceengineers.wiki.gg/wiki/Modding/Tools
 
-
-***
-
-###  Moved to SE WIKI
-
-https://spaceengineers.wiki.gg/wiki/Modding/Tools
-
-***
-
-
+<details>
+<summary>Old content</summary>
 A list of useful tools for the various aspects of SE modding:
 
 * (Game build) [Profiler Build](https://github.com/malware-dev/MDK-SE/wiki/Advanced-Profiling-The-Game)  
@@ -124,3 +117,4 @@ For C#/script mods to add shields to characters.
 * [AiEnabled](https://steamcommunity.com/sharedfiles/filedetails/?id=2596208372)  
 It's a player mod but also has a framework for modders and C#/script mods to add new characters and behaviors.
 
+</details>
