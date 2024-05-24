@@ -1,12 +1,9 @@
-***
-### Moved to SE Wiki
+Moved to SE Wiki:
+* https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Creating_Mod_Collections
+* https://spaceengineers.wiki.gg/wiki/Modding/Tutoriasl/Creating_Custom_World_Templates
 
-[Mod Collection](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Creating_Mod_Collections)
-
-[Custom World Templates](https://spaceengineers.wiki.gg/wiki/Modding/Tutoriasl/Creating_Custom_World_Templates)
-
-***
-
+<details>
+<summary>Old content</summary>
 
 ## Making a mod collection
 
@@ -33,3 +30,4 @@ If you want to go a step further, you can add things in the Custom Worlds sectio
 The existing ones have a .scf file that can be drag&dropped into a text editor to edit (.scf is assigned by windows for something else). This file is also not required so you're free to just delete it for your own clone.
 
 Steam updates and validations of the game will not delete things so your worlds should be safe from that at least, but of course back up anything you don't want to lose from the plethora of ways one can lose files.
+</details>
