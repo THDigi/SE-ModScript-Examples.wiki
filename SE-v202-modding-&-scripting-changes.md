@@ -1,3 +1,7 @@
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/Patch_Changes/1.202
+
+<details>
+<summary>Old content</summary>
 I compared the decompiled Space Engineers' game code for v202.124 against v201.014 and this is what I found that is relevant to modding and scripting (including PB).
 
 
@@ -154,3 +158,4 @@ I compared the decompiled Space Engineers' game code for v202.124 against v201.0
  - Billboard reflections now work:
     - EnvAmbient.hlsli: https://cdn.discordapp.com/attachments/126460115204308993/1096347778453610536/image.png
     - Billboards.hlsl  https://cdn.discordapp.com/attachments/126460115204308993/1096348684041592912/image.png
+</details>
