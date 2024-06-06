@@ -329,7 +329,7 @@ Straightforward, here's all the tags available to ammo.
 <DesiredSpeed>0</DesiredSpeed> <!-- (both) max speed -->
 <SpeedVariance>0</SpeedVariance> <!-- (projectiles) acts as +/- random to DesiredSpeed, only positive numbers work. -->
 <MaxTrajectory>0</MaxTrajectory> <!-- (both) max travel distance before it self-detonates/vanishes -->
-<BackkickForce>0</BackkickForce> <!-- (both) newtons applied as impulse to ship/player in opposite direction (can be negative to flip direction) -->
+<BackkickForce>0</BackkickForce> <!-- (both) newtons applied as impulse to shooter ship/player in opposite direction (can be negative to flip direction) -->
 <PhysicalMaterial></PhysicalMaterial> <!-- (both) subtypeId from PhysicalMaterials.sbc, also see MaterialProperties.sbc for behaviors -->
 
 <!-- (both) as a magazine in a container, this affects the damage this item contributes to the block explosion when it's destroyed.
@@ -351,7 +351,7 @@ gameDef's values can be found in Data/Game/Game.sbc at the end, ExplosionDamageP
 <ProjectileMassDamage>0</ProjectileMassDamage> <!-- damage to everything else -->
 <ProjectileExplosionDamage>0</ProjectileExplosionDamage>
 <ProjectileExplosionRadius>0</ProjectileExplosionRadius> <!-- meters -->
-<ProjectileHitImpulse>0</ProjectileHitImpulse> <!-- in newton-seconds; half to everythong except characters which get x50. just keen things -->
+<ProjectileHitImpulse>0</ProjectileHitImpulse> <!-- in newton-seconds; half to everything except characters which get x50. just keen things -->
 <ProjectileOnHitEffectName>Hit_BasicAmmoSmall</ProjectileOnHitEffectName> <!-- particle subtypeId -->
 <ProjectileTrailColor x="1" y="1" z="1" /> <!-- X/Y/Z == R/G/B, can go past 1 to create glow/bloom -->
 <ProjectileTrailMaterial></ProjectileTrailMaterial> <!-- transparent material subtypeId, if empty then uses ProjectileTrailLine -->
