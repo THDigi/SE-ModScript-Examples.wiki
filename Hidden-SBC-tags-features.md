@@ -9,9 +9,9 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 
 ## Moved to SE wiki
 - [Conveyor & LCD support by block TypeID](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/BlockTypeSupport)
+- [Modifying mods by other creators](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Modifying_Mods_by_Other_Creators) (the `Referencing assets in other mods` part)
 
 ## Contents
-- [Referencing assets from other mods](#referencing-assets-from-mods)
 - [Multiple Icons (stacked)](#multiple-icons)
 - [Remove definition](#remove-definition)
 - [Remove Blueprint from BlueprintClass](#remove-blueprints-from-bpclass)
@@ -40,39 +40,6 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Planet CloudLayers and fake errors](#planet-cloudlayers)
 - [Contract custom icon/header](#contracts)
 - [Block `<VoxelPlacement>` explained](#voxelplacement)
-
----
-
-<a id="referencing-assets-from-mods"></a>
-## Referencing assets from other mods
-([Back to top](#top))
-
-Paths inside SBCs that lead to an asset can take advantage of `..\` to go back one folder into the workshop, from there you can go into anoher mod's folder and reference one of its models, icons, sounds, etc, this works because mods are stored there under their workshopId as their folder name.
-
-An example: `<Model>..\WorkshopId\Models\SomeThing.mwm</Model>` where WorkshopId is the id (from the link) of the mod you're relying on.
-
-This is very useful if you want to make small tweaks to a mod without having to reupload *any* of its assets, but instead adding it as a dependency.
-
-To test this locally you will have to temporarily copy the other mod's folder to your `%appdata%/SpaceEngineers/Mods/`, without renaming it!
-
-A more real example, if one were to change volume of my [PaintGun](https://steamcommunity.com/sharedfiles/filedetails/?id=500818376) item, it would have:
-```xml
-<Icon>Textures\UI\PaintGun.dds</Icon>
-<Model>Models\PaintGun.mwm</Model>
-```
-that would look inside the new mod, but one can change those to:
-```xml
-<Icon>..\500818376\Textures\UI\PaintGun.dds</Icon>
-<Model>..\500818376\Models\PaintGun.mwm</Model>
-```
-(see the `id=500818376` in the mod link)
-So that they're still looking for them in the original mod.
-
-This of course requires the PaintGun mod to be added as a dependency so it's automatically used whenever the item sbc mod is.
-
-**NOTE:** this is for Steam workshop, I don't know if this works for mod.io ones, I've been told they're as .zip in `%appdata%/SpaceEngineers/cache/` so it might work, experiment and tell me so I can update this notice.
-
-This technique should work for console aswell (mind the above note), however for PC there's a way to do partial definition edits with this script mod: [Mod Adjuster V2](https://steamcommunity.com/sharedfiles/filedetails/?id=3017795356).
 
 ---
 
