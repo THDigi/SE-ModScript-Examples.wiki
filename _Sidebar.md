@@ -7,7 +7,7 @@
     * [Mod Scripting basics (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScripting)
     * [Visual Studio Setup (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Setup_Visual_Studio)
     * [Whitelist Overview (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/ModScriptWhitelist)
-    * [Save & Sync ways](Save-&-Sync-ways)
+    * [Save & Sync ways (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/Save_and_Sync)
 
 * **SBC**
     * [SBC basics (SEwiki)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC)
