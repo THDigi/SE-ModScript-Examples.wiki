@@ -9,7 +9,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 
 ## Moved to SE wiki
 - [Conveyor & LCD support by block TypeID](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/BlockTypeSupport)
-- [Modifying mods by other creators](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Modifying_Mods_by_Other_Creators) (the `Referencing assets in other mods` part)
+- [Modifying mods by other creators - Referencing assets in other mods](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Modifying_Mods_by_Other_Creators#Referencing_assets_in_other_mods)
 
 ## Contents
 - [Multiple Icons (stacked)](#multiple-icons)
