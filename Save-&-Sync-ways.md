@@ -1,3 +1,7 @@
+Moved to SE wiki: https://spaceengineers.wiki.gg/wiki/Modding/Reference/Save_and_Sync
+
+<details>
+<summary>Old content</summary>
 This is merely a summary of the ways one can store data persistently per block and synchronize it in multiplayer.  
 
 First off, it's kind of complicated, which is why there's no example scripts for these yet, if you don't count the published mod I link at the end.  
@@ -37,3 +41,4 @@ The gist is:
 - Using [IsSerialized](https://github.com/THDigi/GravityCollector/blob/master/Data/Scripts/GravityCollector/GravityCollector.cs#L545-L547) override as an event for when the game wants the block to be serialized for me to convert the settings to string.
 - Every time a relevant property changes I [schedule a sync event](https://github.com/THDigi/GravityCollector/blob/master/Data/Scripts/GravityCollector/GravityCollector.cs#L527) to avoid spamming from sliders and such.
 - The `SyncSettings()` below that is being called continuously (update100 would be more enough but I needed update10 for other purposes) which if scheduled will send the settings to server, which then relays them to everyone else if desired (behavior offered by my networking class, same one as in the example).
+</details>
