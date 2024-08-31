@@ -298,20 +298,21 @@ Straightforward, here's all the tags available to ammo.
 
 **Shared tags (`<BasicProperties>`):**
 ```xml
-<DesiredSpeed>0</DesiredSpeed> <!-- (both) max speed -->
-<SpeedVariance>0</SpeedVariance> <!-- (projectiles) acts as +/- random to DesiredSpeed, only positive numbers work. -->
-<MaxTrajectory>0</MaxTrajectory> <!-- (both) max travel distance before it self-detonates/vanishes -->
-<BackkickForce>0</BackkickForce> <!-- (both) newtons applied as impulse to shooter ship/player in opposite direction (can be negative to flip direction) -->
-<PhysicalMaterial></PhysicalMaterial> <!-- (both) subtypeId from PhysicalMaterials.sbc, also see MaterialProperties.sbc for behaviors -->
+<DesiredSpeed>0</DesiredSpeed> <!-- max speed -->
+<SpeedVariance>0</SpeedVariance> <!-- only for projectiles; acts as +/- random to DesiredSpeed, only positive numbers work. -->
+<MaxTrajectory>0</MaxTrajectory> <!-- max travel distance before it self-detonates/vanishes -->
+<BackkickForce>0</BackkickForce> <!-- newtons applied as impulse to shooter ship/player in opposite direction (can be negative to flip direction) -->
+<PhysicalMaterial></PhysicalMaterial> <!-- subtypeId from PhysicalMaterials.sbc, also see MaterialProperties.sbc for behaviors -->
 
-<!-- (both) as a magazine in a container, this affects the damage this item contributes to the block explosion when it's destroyed.
+<!-- as a magazine in a container, this affects the damage this item contributes to the block explosion when it's destroyed.
 formula used per item: damage += volumeInLiters * ammoDef.ExplosiveDamageMultiplier * gameDef.ExplosionDamagePerLiter
 gameDef's values can be found in Data/Game/Game.sbc at the end, ExplosionDamagePerLiter is 1 currently. -->
 <ExplosiveDamageMultiplier>1</ExplosiveDamageMultiplier>
-<IsExplosive>false</IsExplosive> <!-- not used by game code -->
 
 <EndOfLifeEffect></EndOfLifeEffect> <!-- particle subtypeId that triggers when projectile/missile reaches its end of travel without hitting anything -->
 <EndOfLifeSound></EndOfLifeSound> <!-- same trigger as above but an audio subtypeId instead -->
+
+<IsExplosive>false</IsExplosive> <!-- not used by game code -->
 ```
 
 **Projectile ammo (`<ProjectileProperties>`):**
@@ -345,7 +346,7 @@ gameDef's values can be found in Data/Game/Game.sbc at the end, ExplosionDamageP
 <!-- these are defaults if null or undeclared; see explanations below. -->
 <ExplosionFlags>AFFECT_VOXELS APPLY_FORCE_AND_DAMAGE CREATE_DECALS CREATE_SHRAPNELS APPLY_DEFORMATION CREATE_PARTICLE_DEBRIS</ExplosionFlags>
 ```
-These flags affect the explosion caused by `<MissileExplosionDamage>`. Penetration pool (`<MissileHealthPool>`) is not affected by these flags.  
+The flags in `<ExplosionFlags>` affect the explosion caused by `<MissileExplosionDamage>`. Penetration pool (`<MissileHealthPool>`) is not affected by these flags.  
 
 All possible values: `CREATE_DEBRIS` `AFFECT_VOXELS` `APPLY_FORCE_AND_DAMAGE` `CREATE_DECALS` `FORCE_DEBRIS` `CREATE_PARTICLE_EFFECT` `CREATE_SHRAPNELS` `APPLY_DEFORMATION` `CREATE_PARTICLE_DEBRIS` `FORCE_CUSTOM_END_OF_LIFE_EFFECT`  
 
