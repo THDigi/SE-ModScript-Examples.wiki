@@ -198,10 +198,13 @@ NOTE: If HasPhysics is false then IsStandAlone should also be false! Otherwise y
 <!--
 This is one of those that has multiple purposes:
 - Damage from other thrusters: if it's <= 0.25 then the block doesn't get damaged by SmallGrid thrusters (LargeGrid ones damage everything).
-- For volumetric explosions: this multiplied by GeneralDamageMultiplier is used to divide block's integrity by it and then checks
-    against some  damage value (unclear if the raw one) before deciding if it gets deleted.
-    Also this is before DamageMultiplierExplosion is applied to the damage (which considering its default value makes it important).
-- For armor deformations: gets used as a multiplier of sorts.
+- For armor deformations: gets used as a multiplier of sorts, needs more research.
+- For volumetric explosions: affects if deformable armor gets instantly wiped.
+    In detail: as mentioned before only deformable armor is affected by this logic.
+    First it multiplies DeformationRatio by all the general damage stuff (from block definition, from block, from grid, etc; but not explosive multiplier).
+    Then block's current health is divided by the above value, and if the resulting number is smaller than the damage, the block is erased.
+    NOTE: Direct hits and some other unclear cases also erase blocks.
+    Only if the block survives all this, then the damage is multiplied by DamageMultiplierExplosion and applied to the block.
 -->
 <DeformationRatio>1</DeformationRatio>
 
@@ -211,7 +214,9 @@ This is one of those that has multiple purposes:
 <!-- a multiplier to all damage dealt to this block -->
 <GeneralDamageMultiplier>1</GeneralDamageMultiplier>
 
-<!-- a multiplier to explosion damage in some cases, see DeformationRatio's explanation above. -->
+<!-- a multiplier to explosion damage this block receives.
+  Does nothing for deformable armor.
+  Also see the explanation on DeformationRatio above regarding explosions. -->
 <DamageMultiplierExplosion>7.0</DamageMultiplierExplosion>
 
 <!-- changes how subparts are targetted by using mostly detector area for line intersection... easier to see it in action in game -->
