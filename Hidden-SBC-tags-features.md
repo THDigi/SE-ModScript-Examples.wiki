@@ -1195,7 +1195,7 @@ Otherwise, in DS if there's no players online or nobody within sync distance, th
 Simplified and moved to SE wiki: https://spaceengineers.wiki.gg/wiki/How_to_create_your_own_planet#6.8.1_Modded_CloudLayer_issues
 
 <details>
-<summary>Old info</summary>
+<summary>In more detail</summary>
 
 CloudLayers section from planet definitions is such a nightmare, let me break it down:
 
