@@ -10,6 +10,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 ## Moved to SE wiki
 - [Conveyor & LCD support by block TypeID](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/BlockTypeSupport)
 - [Modifying mods by other creators - Referencing assets in other mods](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Modifying_Mods_by_Other_Creators#Referencing_assets_in_other_mods)
+- [Planet CloudLayers and fake errors](#planet-cloudlayers)
 
 ## Contents
 - [Multiple Icons (stacked)](#multiple-icons)
@@ -37,7 +38,6 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
 - [`<TieredUpdateTimes>` explained](#tieredupdatetimes-explained)
-- [Planet CloudLayers and fake errors](#planet-cloudlayers)
 - [Contract custom icon/header](#contracts)
 - [Block `<VoxelPlacement>` explained](#voxelplacement)
 
@@ -1192,6 +1192,11 @@ Otherwise, in DS if there's no players online or nobody within sync distance, th
 ## Planet CloudLayers and fake errors
 ([Back to top](#top))
 
+Simplified and moved to SE wiki: https://spaceengineers.wiki.gg/wiki/How_to_create_your_own_planet#6.8.1_Modded_CloudLayer_issues
+
+<details>
+<summary>Old info</summary>
+
 CloudLayers section from planet definitions is such a nightmare, let me break it down:
 
 - You're supposed to give it a `Path\TextureName.dds` and it automatically looks for `Path\TextureName_cm.dds` and `Path\TextureName_alphamask.dds`.
@@ -1221,6 +1226,7 @@ So TL;DR my recomandation for linking CloudLayer textures:
   - Game folder: just have the texture name as normal (without the suffixes), you can't avoid the missing texture error though, just ignore it and test it visually.
   - Mod folder: you **must** add a fake texture (a renamed empty .txt file works) so that the game finds it and appends the mod folder path to its path internally, otherwise it remains relative and looks in game folder. Bonus that the missing texture error will be gone too.
 
+</details>
 
 ---
 
