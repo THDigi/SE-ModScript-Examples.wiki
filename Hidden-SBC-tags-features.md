@@ -16,6 +16,7 @@ NOTE: Boolean values should always be lower case, a `False` or `True` will throw
 - [Multiple Icons (stacked)](#multiple-icons)
 - [Remove definition](#remove-definition)
 - [Remove Blueprint from BlueprintClass](#remove-blueprints-from-bpclass)
+- [Tags for Blueprint (Blueprints.sbc)](#tags-blueprint)
 - [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
 - [Common block tags explained](#common-block-tags)
@@ -101,6 +102,56 @@ An example removing the gravity generator component blueprint from the assembler
 ```
 
 The tag ending with `/>` means it self-closes, so a `<Tag />` == `<Tag></Tag>`, but in this case `<Enabled>` has to go inside the `<Entry>` tag therefore it should not self-close, like shown above.
+
+---
+
+<a id="tags-blueprint"></a>
+## Tags for Blueprint (Blueprints.sbc)
+([Back to top](#top))
+
+Most of them are shown in the game sbcs but some are not, here's all of them with their defaults and explanations:
+
+```xml
+<Blueprint>
+    <Id>
+        <TypeId>BlueprintDefinition</TypeId> <!-- not editable -->
+        <SubtypeId></SubtypeId> <!-- unique subtype for the blueprint -->
+    </Id>
+
+    <DisplayName></DisplayName> <!-- name to be shown in production GUI when hovering, supports new lines and localization. -->
+    <Icon></Icon> <!-- path to .dds or .png icon file to be shown in production GUI. tag can be repeated to overlay (untested if it actually works for the production GUI though). -->
+
+    <!-- list of items required to produce. amounts might be modified by world settings and also refinery computation.
+         defaults to empty but it should not be that, instead here's an example item: -->
+    <Prerequisites>
+        <Item Amount="1000" TypeId="Ore" SubtypeId="Stone" />
+        <!-- can add more if needed... -->
+    </Prerequisites>
+
+    <!-- list of items that will be produced.
+         defaults to empty but it should not be that, instead here's an example item: -->
+    <Results>
+        <Item Amount="15" TypeId="Ingot" SubtypeId="Stone" />
+        <!-- can add more if needed... -->
+    </Results>
+
+    <!-- time it takes to build this, before any modifiers provided by production blocks -->
+    <BaseProductionTimeInSeconds>1</BaseProductionTimeInSeconds>
+
+    <!-- true will make this blueprint to be found when the game looks up blueprint by result, commonly used by assembler's disassembly mode.
+         if none of the blueprints that make the same item have this true (or only one exists), it will just use the first.
+     -->
+    <IsPrimary>false</IsPrimary>
+
+    <!-- affects ordering in the production GUI, higher numbers are sorted higher.
+         for blueprints that have identical Priority, the second sorting criteria is SubtypeId. -->
+    <Priority>0</Priority>
+
+    <!-- older way of declaring a single result, still works but not recommended.
+         also mind the difference with <Result vs <Item if you go around converting. -->
+    <Result Amount="14" TypeId="Ingot" SubtypeId="Stone" />
+</Blueprint>
+```
 
 ---
 
