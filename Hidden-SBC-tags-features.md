@@ -5,7 +5,7 @@ Feel free to ask me in the Keen discord about
 
 NOTE: All numbers are float (can have decimal points) unless otherwise specified in the comment next to it.
 
-NOTE: Boolean values should always be lower case, a `False` or `True` will throw XML errors.
+NOTE: Boolean values should either be `true` or `false`, any capitalized letters will cause XML errors.
 
 ## Moved to SE wiki
 - [Conveyor & LCD support by block TypeID](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/BlockTypeSupport)
