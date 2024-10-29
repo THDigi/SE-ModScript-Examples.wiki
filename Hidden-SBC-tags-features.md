@@ -17,13 +17,18 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Audio.sbc tags explained](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Audio_Definition)
 
 ## Contents
+- Generic block things:
+  - [Mountpoint features](#mountpoints)
+  - [Disabling all mountpoints](#disabling-mountpoints)
+  - [Different mountpoints on build stages](#buildstage-mountpoints)
+  - [`<TieredUpdateTimes>` explained](#tieredupdatetimes-explained)
+  - [Block `<VoxelPlacement>` explained](#voxelplacement)
+  - [Make a block unbuildable](#make-block-unbuildable)
 - [Multiple Icons (stacked)](#multiple-icons)
 - [Remove definition](#remove-definition)
 - [Remove Blueprint from BlueprintClass](#remove-blueprints-from-bpclass)
 - [Tags for Blueprint (Blueprints.sbc)](#tags-blueprint)
-- [Make a block unbuildable](#make-block-unbuildable)
 - [Random model for droppable item / change ore model](#random-model-for-item)
-- [Common block tags explained](#common-block-tags)
 - [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
 - [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
@@ -36,12 +41,7 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
-- [Mountpoint features](#mountpoints)
-- [Disabling all mountpoints](#disabling-mountpoints)
-- [Different mountpoints on build stages](#buildstage-mountpoints)
-- [`<TieredUpdateTimes>` explained](#tieredupdatetimes-explained)
 - [Contract custom icon/header](#contracts)
-- [Block `<VoxelPlacement>` explained](#voxelplacement)
 
 ---
 
