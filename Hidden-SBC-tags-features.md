@@ -11,7 +11,8 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Conveyor & LCD support by block TypeID](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/BlockTypeSupport)
 - [Modifying mods by other creators - Referencing assets in other mods](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/Modifying_Mods_by_Other_Creators#Referencing_assets_in_other_mods)
 - [Planet CloudLayers and fake errors](#planet-cloudlayers)
-- Undeclared tags on Ammo (Ammos.sbc) to [ProjectileAmmo Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/ProjectileAmmo_Definition) and [MissileAmmo Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/MissileAmmo_Definition).
+- Undeclared tags on Ammo (Ammos.sbc) to [ProjectileAmmo Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/ProjectileAmmo_Definition) and [MissileAmmo Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/MissileAmmo_Definition)
+- [Audio.sbc tags explained](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Audio_Definition)
 
 ## Contents
 - [Multiple Icons (stacked)](#multiple-icons)
@@ -33,8 +34,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
-- [Audio.sbc tags explained](#audio-sbc)
-- [Audio.sbc using sounds from game folder](#audio-game-folder)
 - [Mountpoint features](#mountpoints)
 - [Disabling all mountpoints](#disabling-mountpoints)
 - [Different mountpoints on build stages](#buildstage-mountpoints)
