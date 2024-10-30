@@ -15,6 +15,11 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - Undeclared tags on Ammo (Ammos.sbc) to [ProjectileAmmo Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/ProjectileAmmo_Definition) and [MissileAmmo Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/MissileAmmo_Definition)
 - [Common block tags explained](#common-block-tags)
 - [Audio.sbc tags explained](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Audio_Definition)
+- [PhysicalItem Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Items/PhysicalItem_Definition)
+- "Multiple Icons (stacked)" is now mentioned at **&lt;Icons&gt;** in [DefinitionBase](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/DefinitionBase)
+- "Remove definition" now mentioned at **Enabled** attribute in [DefinitionBase](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/DefinitionBase)
+- "Random model for droppable item / change ore model" now mentioned at **&lt;Models&gt;** in [PhysicalItem Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Items/PhysicalItem_Definition)
+
 
 ## Contents
 - Generic block things:
@@ -24,11 +29,8 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
   - [`<TieredUpdateTimes>` explained](#tieredupdatetimes-explained)
   - [Block `<VoxelPlacement>` explained](#voxelplacement)
   - [Make a block unbuildable](#make-block-unbuildable)
-- [Multiple Icons (stacked)](#multiple-icons)
-- [Remove definition](#remove-definition)
 - [Remove Blueprint from BlueprintClass](#remove-blueprints-from-bpclass)
 - [Tags for Blueprint (Blueprints.sbc)](#tags-blueprint)
-- [Random model for droppable item / change ore model](#random-model-for-item)
 - [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
 - [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
@@ -42,44 +44,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 - [Contract custom icon/header](#contracts)
-
----
-
-<a id="multiple-icons"></a>
-## Multiple Icons (stacked)
-([Back to top](#top))
-
-You can stack multiple icons for the same block, item, etc.
-This should work on anything that has the `<Icon>` tag (which is all definitions, but not all of them actually use it).
-To do it, simply declare `<Icon>` multiple times, no wrapping tag or anything, example:
-```xml
-<Icon>Textures\Icons\SomeIcon.dds</Icon>
-<Icon>Textures\Icons\SomeOverlayedIcon.dds</Icon>
-```
-
----
-
-<a id="remove-definition"></a>
-## Remove definition
-([Back to top](#top))
-
-Mind that this might not always work or it can cause crashes because other things refer to the definition you've removed.
-It can work in some cases, like respawn ships.  
-For blocks it depends where else it's referenced, like it might crash if they were referenced in radial menu, which is most vanilla blocks. See below in [Make a block unbuildable](#make-block-unbuildable) for hiding blocks efficiently instead.
-
-Using it is simply adding `Enabled="false"` inside the opening tag of the definition.
-
-Here's an example:
-```xml
-    <Ship Enabled="false">
-      <Id>
-        <TypeId>RespawnShipDefinition</TypeId>
-        <SubtypeId>RespawnSpacePod</SubtypeId>
-      </Id>
-...
-```
-
-NOTE: do not strip the definition of other tags, they still have to be validly processed and loaded before they're getting removed =) I know, it's weird.
 
 ---
 
@@ -188,31 +152,6 @@ For the deconstruction, from battery block definition as an example:
 ```
 The tag ending with `/>` means it self-closes, so a `<Tag />` == `<Tag></Tag>`, but in this case `<DeconstructId>` has to go *inside* the `<Component>` tag therefore it should not self-close, like shown above.
 
-
----
-
-<a id="random-model-for-item"></a>
-## Random model for a droppable item
-([Back to top](#top))
-
-Only works for items.  
-
-Usage example:
-```xml
-<Models>
-    <Model>Models\SomeModel1.mwm</Model>
-    <Model>Models\SomeModel2.mwm</Model>
-    <Model>Models\SomeModelWhatever.mwm</Model>
-</Models>
-```
-
-If this list is declared, `<Model>` tag gets ignored.
-
-### Changing ore models
-Using this `<Models>` tag on Ore TypeId will replace their dynamic model feature (which uses DebrisModels.sbc, only `<Type>Voxel</Type>` ones).
-
-Also the game will shader crash with a normal model, remove all textures from your material or see RockDebris .fbx and .xml from SDK.  
-The game will assign the textures from the voxel material to these models.
 
 ---
 
