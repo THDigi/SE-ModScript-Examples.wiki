@@ -19,7 +19,7 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - "Multiple Icons (stacked)" is now mentioned at **&lt;Icons&gt;** in [DefinitionBase](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/DefinitionBase)
 - "Remove definition" now mentioned at **Enabled** attribute in [DefinitionBase](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/DefinitionBase)
 - "Random model for droppable item / change ore model" now mentioned at **&lt;Models&gt;** in [PhysicalItem Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Items/PhysicalItem_Definition)
-
+- [HydrogenEngine Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/HydrogenEngine_Definition) and [Reactor Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/Reactor_Definition)
 
 ## Contents
 - Generic block things:
@@ -39,7 +39,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Undeclared tags on ship welder & grinder](#undeclared-welder-grinder)
 - [Undeclared tags for Medical Room](#undeclared-medicalroom)
 - [Undeclared tags for Respawn Ships](#undeclared-respawnships)
-- [Undeclared Ratio for reactor + reactor&engine fuel formula](#undeclared-reactor)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
@@ -540,42 +539,6 @@ It picks from a sorted list of functional (built above red line) seats on all gr
 Picks first seat from the first group it can find, for example if there's 0 main, 2 regular, 2 cryos, it goes with one of the regular ones, likely first declared in sbc (it's up to the sorting algorithm really).
 
 If it fails to find a cockpit, it probably spawns character near the ship.
-
----
-
-<a id="undeclared-reactor"></a>
-## Undeclared Ratio for reactor
-([Back to top](#top))
-
-In reactors' `<FuelInfo>` tag you can also have a `<Ratio>` tag:
-```xml
-<FuelInfos>
-    <FuelInfo>
-        <Id>
-            <TypeId>Ingot</TypeId>
-            <SubtypeId>Uranium</SubtypeId>
-        </Id>
-        <Ratio>1</Ratio>
-    </FuelInfo>
-</FuelInfos>
-```
-There's also `<FuelProductionToCapacityMultiplier>` that is default 3600 if undeclared (which is not declared for reactor).
-
-And while we're here...
-Reactor fuel formula:
-```cs
-MaxFuelPerSecond = ((MaxPowerOutput / FuelProductionToCapacityMultiplier * Ratio) / FuelItem_Mass)
-```
-These are all in reactor's definition except for `FuelItem_Mass` which is the physical item's `<Mass>`. Ingots have 1kg and it's best to not mess with that because the game was designed with ores and ingots amounts being equivalent to mass.
-
-Hydrogen engine fuel formula:
-```cs
-MaxFuelPerSecond = MaxPowerOutput / FuelProductionToCapacityMultiplier
-```
-
-Both of these scale with current power output percentage.
-
-Also NOTE: even though `<FuelInfos>` supports more than one fuel, hydrogen engine only uses the first declared.
 
 ---
 
