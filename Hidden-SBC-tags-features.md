@@ -20,6 +20,7 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - "Remove definition" now mentioned at **Enabled** attribute in [DefinitionBase](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/DefinitionBase)
 - "Random model for droppable item / change ore model" now mentioned at **&lt;Models&gt;** in [PhysicalItem Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Items/PhysicalItem_Definition)
 - [HydrogenEngine Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/HydrogenEngine_Definition) and [Reactor Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/Reactor_Definition)
+- Inventory size, railgun charge, etc all found at [EntityComponents](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/EntityComponents)
 
 ## Contents
 - Generic block things:
@@ -40,7 +41,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Undeclared tags for Medical Room](#undeclared-medicalroom)
 - [Undeclared tags for Respawn Ships](#undeclared-respawnships)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
-- [Inventory size? Railgun charge? EntityComponents.sbc!](#entity-components)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 - [Contract custom icon/header](#contracts)
 
@@ -555,52 +555,6 @@ FuelPerSec = Thruster_MaxPowerConsumption / (Fuel_EnergyDensity * Thruster_Effic
 The EnergyDensity for Hydrogen is `0.001556`, see GasProperties.sbc.
 
 For electric thrusters, it will just be the Min/MaxPowerConsumption tags in MW.
-
----
-
-<a id="entity-components"></a>
-## Inventory size? Railgun charge? EntityComponents.sbc!
-([Back to top](#top))
-
-EntityComponents.sbc is just a declaration of components, the EntityContainers.sbc is what links entities (blocks, characters, etc) to entity components.
-
-Some vanilla cargo containers have their inventory volume declared there aswell as railguns' charge and capacity.
-
-For inventories the `<Size x="0.4" y="1" z="1" />` tag is simply 3D volume, it will get the final volume from `X * Y * Z` which in this case is 0.4 m3.
-
-And here's all the tags supported by MyObjectBuilder_InventoryComponentDefinition:
-```xml
-<Size x="1" y="1" z="1" /> <!-- nullable Vector3, defaults to null -->
-<Volume>3.40282347e+38</Volume> <!-- default is float.MaxValue; if Size is declared then it will override this -->
-<Mass>3.40282347e+38</Mass> <!-- default is float.MaxValue -->
-<RemoveEntityOnEmpty>false</RemoveEntityOnEmpty> <!-- used by temporary inventories like dead character's backpack -->
-
-<!-- turning this off *should* prevent volume and mass from being affected by multiplier (ship or character, depending on which it's applied to) -->
-<MultiplierEnabled>true</MultiplierEnabled>
-<MaxItemCount>2147483647</MaxItemCount> <!-- default is int.MaxValue -->
-
-<!-- this defaults to null which means allow all items. instead I'll just show all the possible options: -->
-<InputConstraint Whitelist="true" Description="Tooltip here" Icon="Texture\SomeIcon.dds">
-    <!-- example of all magazines regardless of subtypes -->
-    <Entry Type="AmmoMagazine" />
-
-    <!-- example of a specific type+subtype -->
-    <Entry>
-        <TypeId>Component</TypeId>
-        <SubtypeId>SteelPlate</SubtypeId>
-    </Entry>
-</InputConstraint>
-```
-
-The railgun component (MyObjectBuilder_EntityCapacitorComponentDefinition) already shows both its tags in vanilla sbc.
-
-Speaking of railguns, here's some handy formulas to calculate one of Capacity/RechargeDraw/Time by inputting the other 2:
-```
-Time = (Capacity * 60 * 60) / (RechargeDraw * 0.8)
-Capacity = (RechargeDraw * 0.8) * (Time / 60 / 60)
-RechargeDraw = ((Capacity * 60 * 60) / Time) * (1 / 0.8)
-```
-The 0.8 being the charge loss which is hardcoded.
 
 ---
 
