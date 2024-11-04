@@ -24,6 +24,7 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Undeclared tags for Radio Antenna](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/RadioAntenna_Definition)
 - [Undeclared tags on Decoy](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/Decoy_Definition)
 - [Undeclared tags on ship welder & grinder](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/ShipTool_Definition)
+- [Remove Blueprint from BlueprintClass](https://spaceengineers.wiki.gg/wiki/Modding/Tutorials/SBC/BlueprintClasses#Remove_blueprints_from_existing_classes)
 
 ## Contents
 - Generic block things:
@@ -43,29 +44,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 - [Contract custom icon/header](#contracts)
-
----
-
-<a id="remove-blueprints-from-bpclass"></a>
-## Remove Blueprint from BlueprintClass
-([Back to top](#top))
-
-It seems it is possible to remove an Entry from `<BlueprintClassEntries>` but the Enabled is a normal tag instead of an attribute.
-
-An example removing the gravity generator component blueprint from the assembler:
-
-```xml
-<?xml version="1.0"?>
-<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <BlueprintClassEntries>
-        <Entry Class="Components" BlueprintSubtypeId="GravityGeneratorComponent">   <!-- mind the ending with > not /> -->
-            <Enabled>false</Enabled>
-        </Entry>
-    </BlueprintClassEntries>
-</Definitions>
-```
-
-The tag ending with `/>` means it self-closes, so a `<Tag />` == `<Tag></Tag>`, but in this case `<Enabled>` has to go inside the `<Entry>` tag therefore it should not self-close, like shown above.
 
 ---
 
