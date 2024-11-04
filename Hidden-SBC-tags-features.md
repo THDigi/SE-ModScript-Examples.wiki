@@ -21,6 +21,9 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - "Random model for droppable item / change ore model" now mentioned at **&lt;Models&gt;** in [PhysicalItem Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Items/PhysicalItem_Definition)
 - [HydrogenEngine Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/HydrogenEngine_Definition) and [Reactor Definition](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/Reactor_Definition)
 - Inventory size, railgun charge, etc all found at [EntityComponents](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/EntityComponents)
+- [Undeclared tags for Radio Antenna](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/RadioAntenna_Definition)
+- [Undeclared tags on Decoy](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/Decoy_Definition)
+- [Undeclared tags on ship welder & grinder](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/ShipTool_Definition)
 
 ## Contents
 - Generic block things:
@@ -35,9 +38,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
 - [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Animated panels (MaintenancePanelComponent, EntityComponents.sbc)](#maintenance-panel-component)
-- [Undeclared tags for Radio Antenna](#undeclared-radioantenna)
-- [Undeclared tags on Decoy](#undeclared-decoy)
-- [Undeclared tags on ship welder & grinder](#undeclared-welder-grinder)
 - [Undeclared tags for Medical Room](#undeclared-medicalroom)
 - [Undeclared tags for Respawn Ships](#undeclared-respawnships)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
@@ -371,44 +371,6 @@ Here's all the tags the definition supports with their defaults and comments fro
   <!-- available on all components; setting it to false allows this component to exist multiple times on the same entity -->
   <RemoveExistingComponentOnNewInsert>true</RemoveExistingComponentOnNewInsert>
 </EntityComponent>
-```
-
----
-
-<a id="undeclared-radioantenna"></a>
-## Undeclared tags on Radio Antenna
-([Back to top](#top))
-
-and their defaults:
-```xml
-<MaxBroadcastRadius>50000</MaxBroadcastRadius>
-<LightningRodRadiusLarge>10</LightningRodRadiusLarge>
-<LightningRodRadiusSmall>2</LightningRodRadiusSmall>
-```
-The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
-
----
-
-<a id="undeclared-decoy"></a>
-## Undeclared tags on Decoy
-([Back to top](#top))
-
-```xml
-<LightningRodRadiusLarge>50</LightningRodRadiusLarge>
-<LightningRodRadiusSmall>10</LightningRodRadiusSmall>
-```
-The way LightningRod ones work is it simply chooses the one that matches the grid size, there's nothing fancy about it.
-
----
-
-<a id="undeclared-welder-grinder"></a>
-## Undeclared tags on ship welder & grinder
-([Back to top](#top))
-
-```xml
-<!-- Shifts center of welding/grinding sphere forwards/backwards.
-If model's detector_shiptool is scaled this will get affected by it (making it no longer in meters) -->
-<SensorOffset>0</SensorOffset>
 ```
 
 ---
