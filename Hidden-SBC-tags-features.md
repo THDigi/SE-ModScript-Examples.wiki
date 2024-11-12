@@ -29,6 +29,7 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Undeclared tags for Medical Room](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/MedicalRoom_Definition)
 - [Tags for Blueprint (Blueprints.sbc)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Blueprints/Blueprint_Definition)
 - [TargetLockingComponent (EntityComponents.sbc)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/EntityComponents/TargetLockingComponent_Definition)
+- [Contract custom icon/header](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/ContractType_Definition)
 
 <a id="top"></a>
 ## Contents
@@ -39,7 +40,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
-- [Contract custom icon/header](#contracts)
 
 ---
 
@@ -275,52 +275,6 @@ So TL;DR my recomandation for linking CloudLayer textures:
   - Mod folder: you **must** add a fake texture (a renamed empty .txt file works) so that the game finds it and appends the mod folder path to its path internally, otherwise it remains relative and looks in game folder. Bonus that the missing texture error will be gone too.
 
 </details>
-
----
-
-<a id="contracts"></a>
-## Contract custom icon/header
-([Back to top](#top))
-
-They expect exactly 2 textures:
-```xml
-<Icon>Textures\GUI\Icons\Contracts\RepairContract.dds</Icon> <!-- actual icon -->
-<Icon>Textures\GUI\Icons\Contracts\RepairContractHeader.dds</Icon> <!-- banner when selected -->
-```
-
-However the game does not properly load icons from contracts. They need to be preloaded by something else and as Patrick found the ideal way is a fake item per icon (because it only preloads its first icon).
-
-Example:  
-```xml
-<?xml version="1.0"?>
-<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <PhysicalItems>
-        <PhysicalItem xsi:type="MyObjectBuilder_PhysicalItemDefinition">
-            <Id>
-                <TypeId>PhysicalObject</TypeId>
-                <SubtypeId>YourModName_ContractA_Icon</SubtypeId>
-            </Id>
-            <Icon>Textures\Icons\ContractA_Icon.dds</Icon>
-            <DisplayName>Contract Icon Preloader</DisplayName>
-            <Public>false</Public>
-            <CanPlayerOrder>false</CanPlayerOrder>
-            <CanSpawnFromScreen>false</CanSpawnFromScreen>
-        </PhysicalItem>
-        <PhysicalItem xsi:type="MyObjectBuilder_PhysicalItemDefinition">
-            <Id>
-                <TypeId>PhysicalObject</TypeId>
-                <SubtypeId>YourModName_ContractA_Header</SubtypeId>
-            </Id>
-            <Icon>Textures\Icons\ContractA_Header.dds</Icon>
-            <DisplayName>Contract Icon Preloader</DisplayName>
-            <Public>false</Public>
-            <CanPlayerOrder>false</CanPlayerOrder>
-            <CanSpawnFromScreen>false</CanSpawnFromScreen>
-        </PhysicalItem>
-        <!-- etc... -->
-    </PhysicalItems>
-</Definitions>
-```
 
 ---
 
