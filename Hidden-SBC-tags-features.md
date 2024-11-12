@@ -27,6 +27,8 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Animated panels / MaintenancePanel](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/EntityComponents/MaintenancePanelComponent_Definition)
 - [Mountpoint features, Disabling all mountpoints, Different mountpoints on build stages](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/MountPoints)
 - [Undeclared tags for Medical Room](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/MedicalRoom_Definition)
+- [Tags for Blueprint (Blueprints.sbc)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Blueprints/Blueprint_Definition)
+- [TargetLockingComponent (EntityComponents.sbc)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/EntityComponents/TargetLockingComponent_Definition)
 
 <a id="top"></a>
 ## Contents
@@ -34,62 +36,10 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
   - [`<TieredUpdateTimes>` explained](#tieredupdatetimes-explained)
   - [Block `<VoxelPlacement>` explained](#voxelplacement)
   - [Make a block unbuildable](#make-block-unbuildable)
-- [Tags for Blueprint (Blueprints.sbc)](#tags-blueprint)
 - [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
-- [TargetLockingComponent (EntityComponents.sbc)](#undeclared-targetlockingcomp)
 - [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 - [Contract custom icon/header](#contracts)
-
----
-
-<a id="tags-blueprint"></a>
-## Tags for Blueprint (Blueprints.sbc)
-([Back to top](#top))
-
-Most of them are shown in the game sbcs but some are not, here's all of them with their defaults and explanations:
-
-```xml
-<Blueprint>
-    <Id>
-        <TypeId>BlueprintDefinition</TypeId> <!-- not editable -->
-        <SubtypeId></SubtypeId> <!-- unique subtype for the blueprint -->
-    </Id>
-
-    <DisplayName></DisplayName> <!-- name to be shown in production GUI when hovering, supports new lines and localization. -->
-    <Icon></Icon> <!-- path to .dds or .png icon file to be shown in production GUI. tag can be repeated to overlay (untested if it actually works for the production GUI though). -->
-
-    <!-- list of items required to produce. amounts might be modified by world settings and also refinery computation.
-         defaults to empty but it should not be that, instead here's an example item: -->
-    <Prerequisites>
-        <Item Amount="1000" TypeId="Ore" SubtypeId="Stone" />
-        <!-- can add more if needed... -->
-    </Prerequisites>
-
-    <!-- list of items that will be produced.
-         defaults to empty but it should not be that, instead here's an example item: -->
-    <Results>
-        <Item Amount="15" TypeId="Ingot" SubtypeId="Stone" />
-        <!-- can add more if needed... -->
-    </Results>
-
-    <!-- time it takes to build this, before any modifiers provided by production blocks -->
-    <BaseProductionTimeInSeconds>1</BaseProductionTimeInSeconds>
-
-    <!-- true will make this blueprint to be found when the game looks up blueprint by result, commonly used by assembler's disassembly mode.
-         if none of the blueprints that make the same item have this true (or only one exists), it will just use the first.
-     -->
-    <IsPrimary>false</IsPrimary>
-
-    <!-- affects ordering in the production GUI, higher numbers are sorted higher.
-         for blueprints that have identical Priority, the second sorting criteria is SubtypeId. -->
-    <Priority>0</Priority>
-
-    <!-- older way of declaring a single result, still works but not recommended.
-         also mind the difference with <Result vs <Item if you go around converting. -->
-    <Result Amount="14" TypeId="Ingot" SubtypeId="Stone" />
-</Blueprint>
-```
 
 ---
 
@@ -155,40 +105,6 @@ Given a wheel block that is `LargeGrid 3x1x3`, its metric boundingbox would be `
 Which means:
 - `ColliderDiameter` of `0.5` would be `7.5 * 0.5 = 3.75m` for the fake wheel diameter
 - `ColliderHeight` of `0.25` would be `2.5 * 0.25 = 0.625m` for the fake wheel thickness
-
-
----
-
-<a id="undeclared-targetlockingcomp"></a>
-## TargetLockingComponent (EntityComponents.sbc)
-([Back to top](#top))
-
-**EDIT:** v203 added all the tags to the sbc alongside adding `Character`-suffixed ones.
-
-This for some unknown reason has no tags declared in the SBC, but the definition actually has 4 tags that one can edit:
-```xml
-<LockingModifierSmallGrid>2</LockingModifierSmallGrid>
-<LockingModifierLargeGrid>1</LockingModifierLargeGrid>
-<LockingModifierCharacter>2</LockingModifierCharacter>
-
-<LockingTimeMin>1</LockingTimeMin> <!-- seconds -->
-<LockingTimeMax>10</LockingTimeMax>
-<LockingTimeMinCharacter>1</LockingTimeMinCharacter>
-<LockingTimeMaxCharacter>10</LockingTimeMaxCharacter>
-
-<LockingModifierDistance>10</LockingModifierDistance>
-<LockingModifierDistanceCharacter>10</LockingModifierDistanceCharacter>
-```
-The other component, TargetFocusComponent, does have both its tags mentioned in that file.
-
-The way these are used, pseudocode:
-```
-DistanceRatio = DistanceBetweenShips / TargetFocusComponent.FocusSearchMaxDistance
-SizeModifier = LockingModifierSmallGrid or LockingModifierSmallGrid depending on target grid size
-
-TimeToLock = (DistanceRatio * LockingModifierDistance * SizeModifier) and limited between LockingTimeMin and LockingTimeMax, inclusive
-```
-Use the Character-suffixed ones if the target is not a grid (code does not specifically check for character here, but it probably limits it elsewhere).
 
 ---
 
