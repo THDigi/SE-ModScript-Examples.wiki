@@ -30,6 +30,7 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
 - [Tags for Blueprint (Blueprints.sbc)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/Blueprints/Blueprint_Definition)
 - [TargetLockingComponent (EntityComponents.sbc)](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/EntityComponents/TargetLockingComponent_Definition)
 - [Contract custom icon/header](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/ContractType_Definition)
+- [Thrusters can only use one resource + fuel formula](https://spaceengineers.wiki.gg/wiki/Modding/Reference/SBC/CubeBlocks/Thrust_Definition)
 
 <a id="top"></a>
 ## Contents
@@ -38,7 +39,6 @@ NOTE: Boolean values should either be `true` or `false`, any capitalized letters
   - [Block `<VoxelPlacement>` explained](#voxelplacement)
   - [Make a block unbuildable](#make-block-unbuildable)
 - [`<WheelPlacementCollider>` explained](#WheelPlacementCollider)
-- [Thrusters can only use one resource + fuel formula](#thrusters)
 - [Change render distance on multi-LCD blocks](#change-multilcd-renderdistance)
 
 ---
@@ -105,22 +105,6 @@ Given a wheel block that is `LargeGrid 3x1x3`, its metric boundingbox would be `
 Which means:
 - `ColliderDiameter` of `0.5` would be `7.5 * 0.5 = 3.75m` for the fake wheel diameter
 - `ColliderHeight` of `0.25` would be `2.5 * 0.25 = 0.625m` for the fake wheel thickness
-
----
-
-<a id="thrusters"></a>
-## Thrusters can only use one resource
-([Back to top](#top))
-
-For example, hydrogen thrusters *only* consume hydrogen, they do not (and cannot) consume electricity.
-
-Here's the formula used by thrusters:
-```cs
-FuelPerSec = Thruster_MaxPowerConsumption / (Fuel_EnergyDensity * Thruster_Efficiency)
-```
-The EnergyDensity for Hydrogen is `0.001556`, see GasProperties.sbc.
-
-For electric thrusters, it will just be the Min/MaxPowerConsumption tags in MW.
 
 ---
 
