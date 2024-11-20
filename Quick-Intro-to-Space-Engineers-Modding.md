@@ -1,11 +1,7 @@
-***
-
 Most of this information was moved to https://spaceengineers.wiki.gg/wiki/Modding
 
-This page will remain as-is to have an overview but it is not maintained anymore.
-
-***
-
+<details>
+<summary>Old content</summary>
 
 <a id="top"></a>
 * [Creating a local mod](#create-local-mod)
@@ -204,3 +200,4 @@ Go to your mod's mod.io page and on the right side there's a `Resource ID`, repl
 * `REPLACE_YourSteamId`  
 Either look to another one of your modinfo.sbmi or use a site like [SteamIdFinder](https://www.steamidfinder.com/) and copy the `steamID64 (Dec)`.
 
+</details>
